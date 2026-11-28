@@ -37,7 +37,12 @@ export function contacts(g) {
 }
 export function contact(g, id) {
   if (id.startsWith('press:')) return journo(g, id.slice(6));
-  return allContacts(g).find(c => c.id === id) || { id, name: id, role: '', color: '#667', kind: 'adv' };
+  const known = allContacts(g).find(c => c.id === id);
+  if (known) return known;
+  // Líder de un partido que no está entre los 6 rivales principales (p. ej. en notificaciones o llamadas antiguas).
+  if (id.startsWith('p:') && g.defs?.[id.slice(2)]) { const pid = id.slice(2); return { id, name: leaderName(g, pid), role: 'Líder de ' + g.defs[pid].short, color: g.defs[pid].color, pid, kind: 'rival' }; }
+  const label = id.startsWith('sec') ? 'Secretaría de Organización' : id.startsWith('exec:') ? 'Ejecutiva' : 'Contacto';
+  return { id, name: label, role: '', color: '#667', kind: 'adv' };
 }
 
 /** Estado del contacto: escribiendo, en línea o última conexión (determinista según la hora de juego). */

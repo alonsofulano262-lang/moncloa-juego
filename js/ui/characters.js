@@ -23,8 +23,10 @@ export { exprFromMood, outfitFor };
 export const S_GLB = new Set();
 let probed = false;
 /** Lee assets/models/manifest.json (lista de claves con modelo). Si no existe, se queda en modo 2.5D. */
+/** Modo GLB desactivado: el repositorio no incluye assets/models ni vendor/three. Ponlo a true solo si se despliegan ambos. */
+const GLB_ENABLED = false;
 export async function probeModels() {
-  if (probed) return; probed = true;
+  if (probed || !GLB_ENABLED) return; probed = true;
   try { const r = await fetch('assets/models/manifest.json', { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); (j.models || []).forEach(k => S_GLB.add(k)); } catch (e) { /* sin modelos */ }
 }
 const mounted = new WeakSet();
