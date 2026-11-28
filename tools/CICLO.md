@@ -18,11 +18,18 @@ valoraciones de personas reales. Sin APIs de pago. Todo en español.
 Mira las capturas (Read) y `summary.json`. Metas: 0 errores, 0 bloqueos, MENOS pulsar "Continuar" sin decidir
 (avgPctContinuar), MÁS decisiones con consecuencia visible.
 
-## 2. Elegir y aplicar mejoras (máx. 5 archivos, cambios pequeños)
-Prioridad: diversión, personajes (sin tocar los reales), animaciones cinematográficas, inmersión, sencillez, debates,
-mítines, decisiones y consecuencias visibles. Ideas: menos pantallas de "Continuar", consecuencias visibles tras decidir,
-transiciones y animaciones CSS, feedback visual en la cabecera al cambiar los números, mejoras de legibilidad.
-Verifica en el código antes de tocar. Revisa `node --check` de cada .js modificado.
+## 2. Elegir y aplicar mejoras (AMBICIOSAS)
+Ya están hechos los arreglos de clics y errores técnicos: NO pierdas el ciclo en eso. Cada ciclo debe entregar UNA mejora
+grande y visible de experiencia de juego (hasta 12 archivos, puedes crear JS/CSS nuevos). Objetivos, por orden:
+1. Bajar el % de pasos de solo "Continuar" (hoy ~0,55): fusiona pantallas de resultado con la siguiente escena,
+   elimina confirmaciones innecesarias, haz que el resultado de una decisión se vea en la propia escena.
+2. Mítines y debates más cinematográficos: cámara lenta/zoom (CSS), barras de cine, música/sonido ya existentes en assets/audio,
+   reacciones del público animadas, subtítulos dinámicos.
+3. Personajes: animaciones de entrada, respiración, expresiones y reacciones sobre los retratos existentes (SIN cambiar nombres,
+   caras ni imágenes de personas reales; las animaciones se aplican por CSS/JS a lo que ya hay).
+4. Consecuencias visibles: números de cabecera que cuentan, flashes de color, titulares de noticias tras cada decisión.
+5. Que el bot pueda llegar al final de una partida (elecciones o resultado): si se atasca, arregla el bloqueo del juego.
+Valida con `node --check` y mirando las capturas (Read). Si algo empeora, revierte.
 
 ## 3. Medir DESPUÉS y comparar
 `node tools/bot/suite.mjs --out ciclos/NNN/despues --steps 60` y
