@@ -36,3 +36,6 @@
 .rbanner{position:relative;height:92px;border-radius:14px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}.rbanner .bd{position:absolute;inset:0}.rbanner h2{position:absolute;left:18px;bottom:8px;z-index:3;margin:0;font-size:1.2em}
 .n-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;padding:10px 16px;align-items:start}
 .nmap svg{max-height:340px}.night .n-hemi .hemi{max-height:170px}.night .n-hemi{margin-top:8px;padding:4px}.night .sc-ui{overflow:auto}
+/* Teléfono flotante abierto durante una escena: deja libre la columna derecha de las opciones de decisión */
+#overlay:has(.phone-wrap.float) .sh-opts{width:min(880px,calc(100% - 330px));margin:0 0 8px 16px}
+@media (max-width:760px){#overlay:has(.phone-wrap.float) .sh-opts{width:auto;margin:0 16px 8px}.phone-wrap.float{top:56px;bottom:auto}.phone-wrap.float .phone{height:min(52vh,420px)}}
