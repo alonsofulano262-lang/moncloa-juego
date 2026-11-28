@@ -1,0 +1,113 @@
+{
+  "url": "http://localhost:8765/index.html",
+  "at": "2026-11-28T20:40:15.987Z",
+  "runs": [
+    {
+      "strategy": "primera",
+      "seed": 1,
+      "steps": 60,
+      "stuck": false,
+      "errors": [],
+      "decisions": 16,
+      "pctDecision": 0.27,
+      "pctPulsarContinuar": 0.48,
+      "hudChanges": 9,
+      "repeatedDecisions": 1,
+      "scenesSeen": 21,
+      "finalHud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ]
+    },
+    {
+      "strategy": "ultima",
+      "seed": 2,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+      ],
+      "decisions": 17,
+      "pctDecision": 0.28,
+      "pctPulsarContinuar": 0.62,
+      "hudChanges": 9,
+      "repeatedDecisions": 0,
+      "scenesSeen": 14,
+      "finalHud": [
+        "2,6",
+        "649 k€",
+        "53"
+      ]
+    },
+    {
+      "strategy": "aleatoria",
+      "seed": 3,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+      ],
+      "decisions": 18,
+      "pctDecision": 0.3,
+      "pctPulsarContinuar": 0.6,
+      "hudChanges": 12,
+      "repeatedDecisions": 0,
+      "scenesSeen": 14,
+      "finalHud": [
+        "2,5",
+        "649 k€",
+        "55"
+      ]
+    },
+    {
+      "strategy": "aleatoria",
+      "seed": 4,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+      ],
+      "decisions": 19,
+      "pctDecision": 0.32,
+      "pctPulsarContinuar": 0.53,
+      "hudChanges": 11,
+      "repeatedDecisions": 0,
+      "scenesSeen": 20,
+      "finalHud": [
+        "2,8",
+        "649 k€",
+        "58"
+      ]
+    },
+    {
+      "strategy": "cauta",
+      "seed": 5,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+      ],
+      "decisions": 15,
+      "pctDecision": 0.25,
+      "pctPulsarContinuar": 0.53,
+      "hudChanges": 9,
+      "repeatedDecisions": 3,
+      "scenesSeen": 14,
+      "finalHud": [
+        "2,6",
+        "969 k€",
+        "60"
+      ]
+    }
+  ],
+  "totals": {
+    "runs": 5,
+    "crashed": 0,
+    "stuck": 0,
+    "uniqueErrors": 1,
+    "avgPctDecision": 0.28,
+    "avgPctContinuar": 0.55,
+    "avgScenes": 16.6
+  }
+}

@@ -95,3 +95,5 @@ body.navc .nv em{display:none}body.navc .nv{justify-content:center;padding:10px 
 .meters{display:grid;gap:8px;margin:10px 0}.mt{display:grid;grid-template-columns:170px 1fr 36px;gap:10px;align-items:center;font-size:.9em}.mt b{text-align:right}
 .advr{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}.advr p{margin:2px 0;font-style:italic}
 .atk{background:linear-gradient(90deg,#3a1015,#1a0d1a);border:1px solid var(--bad);border-radius:14px;padding:12px 16px;margin-bottom:10px;animation:fadeUp .4s}.atk b{display:flex;gap:8px;align-items:center}.atk p{margin:6px 0}
+/* Ciclo 002: capas decorativas de transición y de noticia de última hora nunca capturan el puntero */
+.trans,.trans *,.breaking .bk-bg,.breaking .bk-bg *{pointer-events:none}

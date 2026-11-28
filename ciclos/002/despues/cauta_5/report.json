@@ -1,0 +1,793 @@
+{
+  "url": "http://localhost:8765/index.html",
+  "strategy": "cauta",
+  "seed": 5,
+  "startedAt": "2026-11-28T20:43:49.678Z",
+  "errors": [
+    "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "ch-ok:Empezar ▸"
+      ],
+      "chosen": "ch-ok:Empezar ▸"
+    },
+    {
+      "n": 2,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Comenzar jornada"
+      ],
+      "chosen": "cx-go:Comenzar jornada"
+    },
+    {
+      "n": 3,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Subir en las encuestas",
+        "gd-opt:Cuidar la imagen en los medios",
+        "gd-opt:Cerrar filas en el partido"
+      ],
+      "chosen": "gd-opt:Cuidar la imagen en los medios"
+    },
+    {
+      "n": 4,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 5,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 6,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Desmentirlo con firmeza",
+        "gd-opt:Reconocer el debate y restarle importancia",
+        "gd-opt:No comentar"
+      ],
+      "chosen": "gd-opt:Reconocer el debate y restarle importancia"
+    },
+    {
+      "n": 7,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 8,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 9,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Aceptar: voy al plató",
+        "gd-opt:Aplazarla unos días",
+        "gd-opt:Rechazar"
+      ],
+      "chosen": "gd-opt:Aplazarla unos días"
+    },
+    {
+      "n": 10,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 11,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 12,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "ev-opt:Exigir explicaciones y dimisiones",
+        "ev-opt:Mostrar prudencia: presunción de inocencia",
+        "ev-opt:Convertirlo en tema central de campaña"
+      ],
+      "chosen": "ev-opt:Mostrar prudencia: presunción de inocencia"
+    },
+    {
+      "n": 13,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 14,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 15,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Entendido: ¿y ahora?"
+      ],
+      "chosen": "gd-opt:Entendido: ¿y ahora?"
+    },
+    {
+      "n": 16,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-agenda:Reunir a la ejecutiva",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 17,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-agenda:Reunir a la ejecutiva"
+      ],
+      "chosen": "cx-agenda:Reunir a la ejecutiva"
+    },
+    {
+      "n": 18,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "ej-opt:Informar y consultar a la ejecutiva antes de decidir",
+        "ej-opt:Dar un golpe de efecto: presentar una nueva iniciativa estre",
+        "ej-opt:Recordar la disciplina de voto y cerrar filas"
+      ],
+      "chosen": "ej-opt:Dar un golpe de efecto: presentar una nueva iniciativa estre"
+    },
+    {
+      "n": 19,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "ej-close:Cerrar"
+      ],
+      "chosen": "ej-close:Cerrar"
+    },
+    {
+      "n": 20,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [],
+      "chosen": null
+    },
+    {
+      "n": 21,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 22,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "ch-ok:Continuar ▸"
+      ],
+      "chosen": "ch-ok:Continuar ▸"
+    },
+    {
+      "n": 23,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 24,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "nt-ok:Entendido"
+      ],
+      "chosen": "nt-ok:Entendido"
+    },
+    {
+      "n": 25,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "ch-ok:Continuar ▸"
+      ],
+      "chosen": "ch-ok:Continuar ▸"
+    },
+    {
+      "n": 26,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 27,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-open:Aceptar entrevista"
+      ],
+      "chosen": "gd-open:Aceptar entrevista"
+    },
+    {
+      "n": 28,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Aceptar: voy al plató",
+        "gd-opt:Aplazarla unos días",
+        "gd-opt:Rechazar"
+      ],
+      "chosen": "gd-opt:Aplazarla unos días"
+    },
+    {
+      "n": 29,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 30,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "sg-opt:Llamarles y escucharles",
+        "sg-opt:Responder en redes con firmeza",
+        "sg-opt:Restar importancia públicamente"
+      ],
+      "chosen": "sg-opt:Responder en redes con firmeza"
+    },
+    {
+      "n": 31,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 32,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 33,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "ph-reject:",
+        "ph-answer:"
+      ],
+      "chosen": "ph-answer:"
+    },
+    {
+      "n": 34,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "ph-callopt:Aceptar la donación sin preguntas",
+        "ph-callopt:Aceptar solo una donación legal y transparente",
+        "ph-callopt:Rechazar la oferta"
+      ],
+      "chosen": "ph-callopt:Aceptar la donación sin preguntas"
+    },
+    {
+      "n": 35,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 36,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "gd-open:Recibir al líder rival"
+      ],
+      "chosen": "gd-open:Recibir al líder rival"
+    },
+    {
+      "n": 37,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Recibirle ahora",
+        "gd-opt:Aplazar la reunión",
+        "gd-opt:Rechazarla"
+      ],
+      "chosen": "gd-opt:Aplazar la reunión"
+    },
+    {
+      "n": 38,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 39,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "sg-opt:Atacarle con dureza",
+        "sg-opt:Ignorarle y centrarte en tu agenda",
+        "sg-opt:Retarle a un debate"
+      ],
+      "chosen": "sg-opt:Ignorarle y centrarte en tu agenda"
+    },
+    {
+      "n": 40,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 41,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 42,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "gd-open:Aceptar entrevista"
+      ],
+      "chosen": "gd-open:Aceptar entrevista"
+    },
+    {
+      "n": 43,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "gd-opt:Aceptar: voy al plató",
+        "gd-opt:Aplazarla unos días",
+        "gd-opt:Rechazar"
+      ],
+      "chosen": "gd-opt:Aplazarla unos días"
+    },
+    {
+      "n": 44,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 45,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "sg-opt:Convocar tú el congreso antes de que lo pidan",
+        "sg-opt:Pedir que muestren las firmas",
+        "sg-opt:Ofrecer cargos a los más moderados"
+      ],
+      "chosen": "sg-opt:Pedir que muestren las firmas"
+    },
+    {
+      "n": 46,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 47,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 48,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "ph-reject:",
+        "ph-answer:"
+      ],
+      "chosen": "ph-answer:"
+    },
+    {
+      "n": 49,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "ph-callopt:Llamarle y tratar de convencerle",
+        "ph-callopt:Dejarle marchar con elegancia",
+        "ph-callopt:Convocar a la ejecutiva de urgencia"
+      ],
+      "chosen": "ph-callopt:Llamarle y tratar de convencerle"
+    },
+    {
+      "n": 50,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 51,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "ev-opt:Proponer una ley para proteger a ambas partes",
+        "ev-opt:Defender a las familias vulnerables",
+        "ev-opt:Defender la propiedad y acelerar los desalojos de ocupas"
+      ],
+      "chosen": "ev-opt:Defender a las familias vulnerables"
+    },
+    {
+      "n": 52,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "59"
+      ],
+      "options": [
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 53,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "sg-opt:Aceptar sus condiciones",
+        "sg-opt:Cambiar de estrategia y salir a la calle"
+      ],
+      "chosen": "sg-opt:Cambiar de estrategia y salir a la calle"
+    },
+    {
+      "n": 54,
+      "hud": [
+        "2,5",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 55,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 56,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "gd-open:Aceptar entrevista"
+      ],
+      "chosen": "gd-open:Aceptar entrevista"
+    },
+    {
+      "n": 57,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Aceptar: voy al plató",
+        "gd-opt:Aplazarla unos días",
+        "gd-opt:Rechazar"
+      ],
+      "chosen": "gd-opt:Aplazarla unos días"
+    },
+    {
+      "n": 58,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 59,
+      "hud": [
+        "2,6",
+        "809 k€",
+        "60"
+      ],
+      "options": [
+        "ph-reject:",
+        "ph-answer:"
+      ],
+      "chosen": "ph-answer:"
+    },
+    {
+      "n": 60,
+      "hud": [
+        "2,6",
+        "969 k€",
+        "60"
+      ],
+      "options": [
+        "ph-callopt:Aceptar la donación sin preguntas",
+        "ph-callopt:Aceptar solo una donación legal y transparente",
+        "ph-callopt:Rechazar la oferta"
+      ],
+      "chosen": "ph-callopt:Aceptar la donación sin preguntas"
+    }
+  ],
+  "seenActions": {
+    "ch-ok": 3,
+    "cx-go": 22,
+    "gd-opt": 22,
+    "res-ok": 14,
+    "ev-opt": 6,
+    "cx-agenda": 2,
+    "ej-opt": 3,
+    "ej-close": 1,
+    "nt-ok": 1,
+    "gd-open": 4,
+    "sg-opt": 11,
+    "ph-reject": 3,
+    "ph-answer": 3,
+    "ph-callopt": 9
+  },
+  "stopped": false,
+  "stuck": false,
+  "finishedAt": "2026-11-28T20:44:47.730Z"
+}
