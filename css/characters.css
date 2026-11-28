@@ -1,0 +1,42 @@
+/* Personajes 2.5D: respiración, balanceo, gesticulación, paralaje, iluminación y expresiones simuladas */
+.char{position:relative;display:inline-block;height:var(--h,260px);aspect-ratio:3/8;--mx:0;--my:0}.char.v-face{aspect-ratio:3/5;height:var(--h,220px)}
+.char .rig{position:absolute;inset:0;transform-origin:50% 100%;animation:breathe 4.2s ease-in-out infinite;transform:translate(calc(var(--mx,0)*6px),calc(var(--my,0)*3px))}
+.char .cimg{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:10px;display:block;filter:contrast(1.04) saturate(1.05) drop-shadow(0 12px 18px #000a);-webkit-mask-image:linear-gradient(#000 84%,#0000);mask-image:linear-gradient(#000 84%,#0000)}
+.char.v-face .cimg{border:1px solid #ffffff2a;-webkit-mask-image:none;mask-image:none;box-shadow:0 14px 30px #000a}
+.char .glow{position:absolute;inset:-6% -30% 0;background:radial-gradient(60% 55% at 50% 45%,color-mix(in srgb,var(--pc) 55%,transparent),transparent 70%);opacity:.55;transform:translate(calc(var(--mx,0)*-10px),calc(var(--my,0)*-5px));pointer-events:none;transition:opacity .4s}
+.char .rim{position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 55%,transparent),inset -10px 0 22px -12px var(--pc);pointer-events:none}
+.char .shadow{position:absolute;left:8%;right:8%;bottom:-6px;height:12px;border-radius:50%;background:radial-gradient(#000c,#0000 70%)}
+.char.speaking .glow{opacity:1;animation:talkglow 1.1s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translate(calc(var(--mx,0)*6px),calc(var(--my,0)*3px)) scale(1,1)}50%{transform:translate(calc(var(--mx,0)*6px),calc(var(--my,0)*3px)) scale(1.012,1.018)}}
+@keyframes talkglow{50%{filter:brightness(1.35)}}
+/* animaciones por actividad (todo el cuerpo: balanceo y gesticulación aproximada) */
+.char.a-talk .rig{animation:breathe 4.2s ease-in-out infinite,sway 5s ease-in-out infinite}.char.a-speech .rig,.char.a-rally .rig{animation:breathe 3.4s ease-in-out infinite,speechbob .9s ease-in-out infinite}
+.char.a-debate .rig{animation:breathe 3.8s ease-in-out infinite,lean 3.6s ease-in-out infinite}.char.a-interview .rig{animation:breathe 4s ease-in-out infinite,nod 3.2s ease-in-out infinite}.char.a-presser .rig{animation:breathe 4.4s ease-in-out infinite,sway 6.5s ease-in-out infinite}
+.char.a-greet .rig{animation:breathe 4s ease-in-out infinite,greet 1.6s ease-in-out 2}
+@keyframes sway{0%,100%{rotate:-.5deg}50%{rotate:.5deg}}@keyframes speechbob{0%,100%{translate:0 0;rotate:-.6deg}30%{translate:0 -3px;rotate:.8deg}60%{translate:1px 0;rotate:-.4deg}}
+@keyframes lean{0%,100%{translate:0 0}50%{translate:0 -4px}}@keyframes nod{0%,100%{translate:0 0}45%{translate:0 2px}}@keyframes greet{0%,100%{rotate:0deg}25%{rotate:-3deg}75%{rotate:3deg}}
+/* expresiones simuladas: tono de color, postura y micro-movimiento */
+.char.ex-enfado .cimg{filter:contrast(1.14) saturate(1.3) hue-rotate(-10deg) drop-shadow(0 12px 18px #000a)}.char.ex-enfado .rig{animation:breathe 2.4s infinite,tremble .18s linear infinite}.char.ex-enfado .glow{background:radial-gradient(60% 55% at 50% 45%,#e5484d88,transparent 70%)}
+.char.ex-preocupacion .cimg{filter:saturate(.62) brightness(.9) drop-shadow(0 12px 18px #000a)}.char.ex-preocupacion .rig{rotate:-1.2deg;translate:0 3px}
+.char.ex-alegria .cimg{filter:brightness(1.1) saturate(1.15) drop-shadow(0 12px 18px #000a)}.char.ex-alegria .rig{animation:breathe 3s infinite,joy 1.2s ease-in-out infinite}
+.char.ex-sorpresa .rig{animation:breathe 4s infinite,pop .5s ease-out 1;scale:1.05}.char.ex-confianza .rig{translate:0 -3px;scale:1.02}.char.ex-confianza .cimg{filter:brightness(1.06) contrast(1.06) drop-shadow(0 12px 18px #000a)}
+@keyframes tremble{0%,100%{translate:0 0}50%{translate:.8px -.5px}}@keyframes joy{50%{translate:0 -5px}}@keyframes pop{from{scale:.95}to{scale:1.05}}
+/* vestimenta: ambiente de color (los cambios reales de ropa requieren modelos GLB con variantes) */
+.char.of-campana .glow{opacity:.85}.char.of-institucional .cimg{filter:contrast(1.06) brightness(.97) drop-shadow(0 12px 18px #000a)}.char.of-casual .cimg{filter:saturate(.9) drop-shadow(0 12px 18px #000a)}
+.char.glb-on .cimg{display:none}.char canvas{width:100%;height:100%}
+/* integración */
+.stage2 .char.v-face{--h:230px}.stage2 .ch{bottom:-6px}.podiums .pod .char{--h:150px;margin-bottom:4px}.herocut2{position:absolute;right:3%;bottom:0;z-index:2}.rally .rchar{position:absolute;left:5%;bottom:150px;z-index:2}.pcard .pface,.lcard .lface{width:58px;height:78px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #ffffff33;float:right;margin-left:8px}.lcard .lface{width:64px;height:86px}
+@media (max-width:760px){.stage2 .char.v-face{--h:130px}.herocut2{display:none}}
+@media (prefers-reduced-motion:reduce){.char .rig,.char .glow{animation:none!important}}
+body.noanim .char .rig{animation:none!important}
+
+.av.avp{position:relative;overflow:hidden;border:2px solid var(--c,#556)}.av.avp img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;object-position:50% 8%;display:block}
+/* ---- cuerpo completo recortado: sin marcos, proporciones naturales ---- */
+.char.v-body{aspect-ratio:auto;width:auto}.char.v-body .rig{position:relative;inset:auto;height:100%}
+.char.v-body .cimg{height:100%;width:auto;border-radius:0;object-fit:contain;object-position:bottom;-webkit-mask-image:none;mask-image:none;display:block}
+.char.v-body .rim,.char.v-body .glow{display:none}
+.char.v-body.fb .cimg{-webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 46%,#000 60%,#0000 100%);mask-image:radial-gradient(ellipse 62% 56% at 50% 46%,#000 60%,#0000 100%)}
+.char.v-body .shadow{left:-10%;right:-10%;bottom:-2%;height:5%;background:radial-gradient(closest-side,#000b,#0000)}
+.char.v-body.seated{height:calc(var(--h) * .6);overflow:hidden}.char.v-body.seated .rig{height:calc(var(--h))}.char.v-body.seated .shadow{display:none}
+.char.v-body.fb .cimg{-webkit-mask-image:none;mask-image:none}
+.char.v-body.bustcut{height:calc(var(--h) * .42)}.char.v-body.bustcut .shadow{display:none}.char.v-body.bustcut .cimg{-webkit-mask-image:linear-gradient(#000 88%,#0000);mask-image:linear-gradient(#000 88%,#0000)}

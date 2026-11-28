@@ -1,0 +1,262 @@
+{
+ "despacho_presidencial": {
+  "path": "assets/backgrounds/despacho_presidencial.webp",
+  "w": 551,
+  "h": 239
+ },
+ "hemiciclo_congreso": {
+  "path": "assets/locations/hemiciclo_congreso.webp",
+  "w": 552,
+  "h": 239
+ },
+ "senado_sala": {
+  "path": "assets/locations/senado_sala.webp",
+  "w": 553,
+  "h": 239
+ },
+ "sede_interior": {
+  "path": "assets/backgrounds/sede_interior.webp",
+  "w": 551,
+  "h": 227
+ },
+ "plato_noticias": {
+  "path": "assets/television/plato_noticias.webp",
+  "w": 552,
+  "h": 227
+ },
+ "estudio_radio_cabina": {
+  "path": "assets/television/estudio_radio_cabina.webp",
+  "w": 553,
+  "h": 227
+ },
+ "sala_prensa_azul": {
+  "path": "assets/backgrounds/sala_prensa_azul.webp",
+  "w": 551,
+  "h": 227
+ },
+ "escenario_mitin_noche": {
+  "path": "assets/elections/escenario_mitin_noche.webp",
+  "w": 552,
+  "h": 227
+ },
+ "sala_reuniones": {
+  "path": "assets/backgrounds/sala_reuniones.webp",
+  "w": 553,
+  "h": 227
+ },
+ "despacho_biblioteca": {
+  "path": "assets/backgrounds/despacho_biblioteca.webp",
+  "w": 551,
+  "h": 224
+ },
+ "estudio_electoral_mapa": {
+  "path": "assets/elections/estudio_electoral_mapa.webp",
+  "w": 552,
+  "h": 224
+ },
+ "ayuntamiento_fachada": {
+  "path": "assets/locations/ayuntamiento_fachada.webp",
+  "w": 553,
+  "h": 224
+ },
+ "rueda_prensa_banderas": {
+  "path": "assets/backgrounds/rueda_prensa_banderas.webp",
+  "w": 552,
+  "h": 229
+ },
+ "debate_atriles": {
+  "path": "assets/television/debate_atriles.webp",
+  "w": 551,
+  "h": 229
+ },
+ "hemiciclo_clasico": {
+  "path": "assets/locations/hemiciclo_clasico.webp",
+  "w": 553,
+  "h": 229
+ },
+ "sala_crisis": {
+  "path": "assets/backgrounds/sala_crisis.webp",
+  "w": 552,
+  "h": 228
+ },
+ "sala_negociaciones": {
+  "path": "assets/backgrounds/sala_negociaciones.webp",
+  "w": 551,
+  "h": 228
+ },
+ "sala_reuniones_roja": {
+  "path": "assets/backgrounds/sala_reuniones_roja.webp",
+  "w": 553,
+  "h": 228
+ },
+ "mitin_banderas_dia": {
+  "path": "assets/events/mitin_banderas_dia.webp",
+  "w": 552,
+  "h": 227
+ },
+ "aeropuerto_avion": {
+  "path": "assets/locations/aeropuerto_avion.webp",
+  "w": 551,
+  "h": 227
+ },
+ "europarlamento_hemiciclo": {
+  "path": "assets/locations/europarlamento_hemiciclo.webp",
+  "w": 553,
+  "h": 227
+ },
+ "protesta_policia": {
+  "path": "assets/events/protesta_policia.webp",
+  "w": 552,
+  "h": 233
+ },
+ "recuento_noche": {
+  "path": "assets/elections/recuento_noche.webp",
+  "w": 551,
+  "h": 233
+ },
+ "redaccion_noche": {
+  "path": "assets/television/redaccion_noche.webp",
+  "w": 553,
+  "h": 233
+ },
+ "moncloa_exterior": {
+  "path": "assets/locations/moncloa_exterior.webp",
+  "w": 832,
+  "h": 196
+ },
+ "congreso_exterior": {
+  "path": "assets/locations/congreso_exterior.webp",
+  "w": 832,
+  "h": 196
+ },
+ "senado_exterior": {
+  "path": "assets/locations/senado_exterior.webp",
+  "w": 832,
+  "h": 178
+ },
+ "sede_exterior": {
+  "path": "assets/locations/sede_exterior.webp",
+  "w": 832,
+  "h": 178
+ },
+ "tv_exterior": {
+  "path": "assets/locations/tv_exterior.webp",
+  "w": 832,
+  "h": 181
+ },
+ "radio_exterior": {
+  "path": "assets/locations/radio_exterior.webp",
+  "w": 832,
+  "h": 181
+ },
+ "pasillo_institucional": {
+  "path": "assets/locations/pasillo_institucional.webp",
+  "w": 832,
+  "h": 187
+ },
+ "ayuntamiento_plaza": {
+  "path": "assets/locations/ayuntamiento_plaza.webp",
+  "w": 832,
+  "h": 187
+ },
+ "aeropuerto_lounge": {
+  "path": "assets/locations/aeropuerto_lounge.webp",
+  "w": 832,
+  "h": 167
+ },
+ "europarlamento_exterior": {
+  "path": "assets/locations/europarlamento_exterior.webp",
+  "w": 832,
+  "h": 167
+ },
+ "movil_mensajes": {
+  "path": "assets/hud/movil_mensajes.webp",
+  "w": 831,
+  "h": 210
+ },
+ "redes_pantalla": {
+  "path": "assets/hud/redes_pantalla.webp",
+  "w": 833,
+  "h": 210
+ },
+ "redaccion_grande": {
+  "path": "assets/television/redaccion_grande.webp",
+  "w": 831,
+  "h": 168
+ },
+ "sala_control": {
+  "path": "assets/television/sala_control.webp",
+  "w": 833,
+  "h": 168
+ },
+ "radio_vacia": {
+  "path": "assets/television/radio_vacia.webp",
+  "w": 831,
+  "h": 168
+ },
+ "radio_entrevista": {
+  "path": "assets/television/radio_entrevista.webp",
+  "w": 833,
+  "h": 168
+ },
+ "fotografos_prensa": {
+  "path": "assets/television/fotografos_prensa.webp",
+  "w": 831,
+  "h": 168
+ },
+ "camara_estudio": {
+  "path": "assets/television/camara_estudio.webp",
+  "w": 833,
+  "h": 168
+ },
+ "centro_datos": {
+  "path": "assets/elections/centro_datos.webp",
+  "w": 831,
+  "h": 195
+ },
+ "estudio_electoral_rojo": {
+  "path": "assets/elections/estudio_electoral_rojo.webp",
+  "w": 833,
+  "h": 195
+ },
+ "centro_campana": {
+  "path": "assets/elections/centro_campana.webp",
+  "w": 831,
+  "h": 230
+ },
+ "recuento_sala": {
+  "path": "assets/elections/recuento_sala.webp",
+  "w": 833,
+  "h": 230
+ },
+ "colegio_electoral": {
+  "path": "assets/elections/colegio_electoral.webp",
+  "w": 831,
+  "h": 228
+ },
+ "escenario_vacio": {
+  "path": "assets/elections/escenario_vacio.webp",
+  "w": 833,
+  "h": 228
+ },
+ "camerino": {
+  "path": "assets/elections/camerino.webp",
+  "w": 831,
+  "h": 227
+ },
+ "mitin_multitud": {
+  "path": "assets/elections/mitin_multitud.webp",
+  "w": 833,
+  "h": 227
+ },
+ "escenario_atardecer": {
+  "path": "assets/elections/escenario_atardecer.webp",
+  "w": 831,
+  "h": 232
+ },
+ "estudio_noche_electoral": {
+  "path": "assets/elections/estudio_noche_electoral.webp",
+  "w": 833,
+  "h": 232
+ }
+}

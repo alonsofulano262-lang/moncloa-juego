@@ -1,0 +1,22 @@
+/* Conversación integrada en el escenario: el interlocutor aparece delante del jugador y el diálogo se apoya en la escena. */
+.scene.talkx{background:#000}.scene.talkx:before{display:none}.scene.talkx .bd.photo img{min-height:100%;object-fit:cover}
+.tx-who{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:2;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;transition:transform .5s,filter .4s;filter:brightness(.92)}.tx-who.speak{filter:none;transform:translateX(-50%) translateY(-6px)}
+.tx-who .char{--h:64vh!important;filter:drop-shadow(0 2.4vh 3vh #000a)}.scene.talkx.sit .tx-who .char{--h:86vh!important}.tx-who .char.v-body .shadow{display:none}
+.tx-cut{height:64vh}.tx-bust{position:relative;display:grid;place-items:end center;height:52vh;width:34vh}.tx-bust>span{position:absolute;bottom:0;width:100%;height:46%;border-radius:46% 46% 0 0;filter:brightness(.85)}.tx-bust .pt{position:relative;margin-bottom:22%;width:26vh!important;height:26vh!important}
+.tx-table{position:absolute;left:-60vw;right:-60vw;bottom:0;height:15vh;background:linear-gradient(#5b3a22,#2a170c);box-shadow:0 -1.4vh 3vh #0008;border-top:2px solid #8a5a34;width:200vw}
+.tx-top{position:absolute;left:18px;top:18px;display:flex;gap:12px;align-items:center;z-index:5;background:#050a1c99;backdrop-filter:blur(6px);border-radius:99px;padding:6px 14px}.tx-top .pat i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2a355f;margin:0 2px}.tx-top .pat i.on{background:var(--gold)}
+.tx-dlg{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:7vh 6vw 3vh;background:linear-gradient(#0000,#030816b8 28%,#030816ee);max-height:58%;overflow:auto}.tx-dlg .tw,.tx-dlg>p{font-size:1.2em;margin:8px 0 12px;min-height:2.6em;max-width:1100px}.tx-dlg .dname b{font-size:1.2em}
+.tx-dlg .resp{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:1200px}.tx-dlg .rsp{background:#0b1430cc;font-size:.95em;padding:10px 14px}.tx-dlg .free{display:flex;gap:8px;margin-top:10px;max-width:1200px}.tx-dlg .free input{flex:1}
+@media (max-width:760px){.tx-dlg .resp{grid-template-columns:1fr}}
+.tx-who .char.bustcut{height:calc(var(--h) * .6)!important}
+.scene.talkx.sit .tx-who{bottom:30vh}.scene.talkx:not(.sit) .tx-who{bottom:-4vh}.tx-table{display:none}
+.scene.talkx .tx-who .char.bustcut .cimg{-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}
+/* debate: candidatos tras sus atriles, sin tarjetas */
+.podiums .pod{background:none!important;border:0!important;box-shadow:none!important;overflow:visible;position:relative;padding-bottom:0}
+.podiums .pod .char{--h:300px;position:relative;z-index:1;margin-bottom:-70px}
+.podiums .pod::after{content:'';position:absolute;left:-6%;right:-6%;bottom:0;height:30%;background:linear-gradient(#3a4a78,#161d38);border-radius:10px 10px 0 0;box-shadow:0 -4px 14px #0008,inset 0 2px 0 #ffffff33;z-index:2}
+.podiums .pod>*:not(.char){position:relative;z-index:3}
+/* cabecera de escena legible sobre fotos claras */
+.scene .sc-top{background:linear-gradient(#030816dd,#03081600);margin:-16px -20px 0;padding:14px 20px 26px;text-shadow:0 1px 6px #000}.scene .sc-top b{color:#fff!important;font-family:inherit}.scene .sc-top span{color:#dfe6fa}
+.scene .sc-body,.scene .sc-ui>.sc-body{background:#050a1ccc;backdrop-filter:blur(8px);border-radius:16px;padding:14px 18px}
+.parl-who{position:absolute;left:50%;top:10%;transform:translateX(-50%);z-index:1;pointer-events:none}.parl-who .char{--h:62vh!important;filter:drop-shadow(0 2vh 3vh #0008)}.parl-who .char.bustcut{height:calc(var(--h) * .5)!important}

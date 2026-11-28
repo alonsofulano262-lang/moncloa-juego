@@ -1,0 +1,59 @@
+// GameHUD, TimeController, SideMenu (contraíble) y EventTimeline: todos leen el estado real de la partida.
+import { S } from '../state.js';
+import { esc, f1, fmtK, fmtDate, fmtTime, weekday, WD } from '../util.js';
+import { roleLabel, playerIsPM } from '../engine/model.js';
+import { LOC } from '../engine/world.js';
+import { eName } from '../engine/time.js';
+import { ico, portrait, partyLogo } from './art.js';
+import { delta } from './components.js';
+import { unreadCount } from '../engine/phone.js';
+import { objectives } from '../engine/objectives.js';
+
+export const LOGO = `<svg class="logo2" viewBox="0 0 48 40" width="40" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 24 4l20 12M7 16v18M15 16v18M24 16v18M33 16v18M41 16v18M3 36h42M6 16h36"/></svg>`;
+export const cargo = g => (g.player.leaderOf ? (playerIsPM(g) ? 'Presidente del Gobierno' : g.gov.party !== g.pid && !g.gov.partners.includes(g.pid) ? 'Líder de la oposición' : 'Líder del partido') : roleLabel(g.player.role).replace(/^./, c => c.toUpperCase()));
+
+export function timeController(g) {
+  const paused = S.clock.speed && (g.pending.length || S.scene || S.ui.breaking);
+  return `<div class="tctl">${[[0, 'pause', 'Pausa'], [1, 'play', 'Velocidad normal'], [2, 'x2', 'Velocidad x2'], [5, 'x5', 'Velocidad x5'], [20, 'x20', 'Velocidad x20']].map(([s, ic, tt]) => `<button class="sp ${S.clock.speed === s ? 'on' : ''}" data-a="clk" data-s="${s}" title="${tt}">${ic.startsWith('x') ? ic : ico(ic, 15)}</button>`).join('')}<button class="sp wide" data-a="t-event" title="Avanzar hasta el próximo acontecimiento importante">${ico('ff', 15)}<span>Siguiente</span></button><button class="sp" data-a="t-sleep" title="Dormir hasta mañana">${ico('moon', 15)}</button>${paused ? '<em class="paused">en pausa</em>' : ''}</div>`;
+}
+
+export function hud(g) {
+  const S0 = g.parties[g.pid], d = g.defs[g.pid];
+  const hist = g.pollHist, old = hist[Math.max(0, hist.length - 5)]?.p[g.pid] ?? S0.poll;
+  const notif = g.notifs.filter(n => n.id !== S.ui.notifSeen).length;
+  const nx = g.elections.next[0], days = nx ? Math.max(0, nx.t - g.t) : null;
+  return `<div class="hud2 slim"><div class="who2">${partyLogo(g.pid, 38) || `<i class="ptag">${esc(d.short)}</i>`}<div><b>${esc(d.short)}</b></div></div>
+    <div class="pills"><span class="pill" ${nx ? `title="${esc(eName(nx.type))}: ${days} días"` : ''}>${ico('cal', 16)}${WD[weekday(g.t)].slice(0, 3)}, ${fmtDate(g.t, true)} · <b class="tm">${fmtTime(g.m)}</b></span></div>
+    <div class="kp"><div class="kpi"><span>${ico('bars', 20)}</span><div><small>Intención de voto</small><b>${f1(S0.poll)}%</b></div>${delta(S0.poll - old, 1)}</div><div class="kpi"><span>${ico('chart', 20)}</span><div><small>Presupuesto</small><b class="${g.party.budget < 0 ? 'bad' : ''}">${fmtK(g.party.budget)}</b></div></div><div class="kpi"><span>${ico('user', 20)}</span><div><small>Popularidad</small><b>${Math.round(g.player.pop)}%</b></div></div></div>
+    <div class="icons"><button class="ib" data-a="nf-toggle" title="Notificaciones">${ico('alert', 20)}${notif ? `<b>${Math.min(notif, 9)}</b>` : ''}</button></div></div>${notifPanel(g)}`;
+}
+
+/** Barra inferior: solo el botón de avanzar día. */
+export function dock(g) {
+  return `<button class="btn primary nextday" data-a="t-day" title="Pasar un día">${ico('ff', 16)} Avanzar día</button>`;
+}
+
+function notifPanel(g) {
+  if (!S.ui.notifOpen) return '';
+  const urgent = g.pending.length + g.crises.length, nx = g.elections.next[0];
+  const obj = objectives(g);
+  return `<div class="notifp">${obj.length ? `<h4>Objetivos</h4><div class="objs">${obj.map(o => `<button class="obj" data-a="obj-go" data-k="${o.k}"><b>${esc(o.t)}</b><small>${esc(o.sub)}</small>${o.prog !== null ? `<i style="--p:${Math.round(o.prog * 100)}%"></i>` : ''}</button>`).join('')}</div>` : ''}<h4>Notificaciones</h4>${urgent ? `<p class="urgent"><small>Pendiente</small>${urgent} asunto${urgent > 1 ? 's' : ''} requiere${urgent > 1 ? 'n' : ''} tu atención.</p>` : ''}${g.notifs.slice(-6).reverse().map(n => `<p class="${n.kind}"><small>${fmtDate(n.t, true)}</small>${esc(n.text)}</p>`).join('') || '<p class="muted">Sin avisos.</p>'}
+  ${nx ? `<p class="muted"><small>Próximas elecciones</small>${esc(eName(nx.type))}: ${fmtDate(nx.t, true)} (${Math.max(0, nx.t - g.t)} días)</p>` : ''}
+  <div class="np-t"><span>Tiempo</span>${[[0, 'pause', 'Pausa'], [1, 'play', 'Normal'], [2, 'x2', 'x2'], [5, 'x5', 'x5'], [20, 'x20', 'x20']].map(([sp, ic, tt]) => `<button class="sp ${S.clock.speed === sp ? 'on' : ''}" data-a="clk" data-s="${sp}" title="${tt}">${ic.startsWith('x') ? ic : ico(ic, 14)}</button>`).join('')}<button class="sp" data-a="t-sleep" title="Dormir hasta mañana">${ico('moon', 14)}</button><button class="sp wide" data-a="t-event" title="Avanzar hasta el próximo acontecimiento">${ico('ff', 14)}<span>Hasta evento</span></button></div>
+  <div class="row"><button class="mini" data-a="g-menu">${ico('gear', 14)} Ajustes y partida</button><button class="mini" data-a="nf-toggle">Cerrar</button></div></div>`;
+}
+
+const MAIN = [['despacho_hub', 'brief', 'Despacho'], ['escena', 'home', 'Panel'], ['actividades', 'pin', 'Actividades'], ['medios', 'news', 'Actualidad'], ['redes', 'chat', 'Redes sociales'], ['partido', 'flag', 'Partido'], ['congreso', 'scale', 'Congreso'], ['campana', 'mega', 'Elecciones'], ['gobierno', 'bld', 'Gobierno']];
+const MORE = [['mapa', 'map', 'Mapa electoral'], ['economia', 'chart', 'Economía'], ['encuestas', 'bars', 'Encuestas'], ['negociaciones', 'users', 'Pactos'], ['agenda', 'cal', 'Agenda'], ['equipo', 'brief', 'Equipo'], ['carrera', 'crown', 'Carrera política'], ['despacho', 'user', 'Asesores y legado']];
+export function nav(g) {
+  const alert = { congreso: g.congress.phase === 'investidura', partido: g.party.coh < 40, negociaciones: g.pending.some(p => p.kind === 'pacto') };
+  const cur = S.view === 'escena' ? (S.ui.hubMode === 'act' ? 'actividades' : S.ui.hubMode === 'home' ? 'escena' : 'despacho_hub') : S.view;
+  const it = ([id, ic, l]) => `<button class="nv ${cur === id ? 'on' : ''} ${alert[id] ? 'al' : ''}" data-a="${id === 'actividades' ? 'go-act' : id === 'escena' ? 'go-home' : id === 'despacho_hub' ? 'go-desk' : 'go'}" data-v="${id}" title="${l}">${ico(ic, 22)}<em>${l}</em></button>`;
+  return `<button class="nvt" data-a="nav-toggle" title="Contraer o expandir el menú"><span>${S.ui.navCollapsed ? '»' : '«'}</span></button>${MAIN.map(it).join('')}<hr>${MORE.map(it).join('')}`;
+}
+
+/** Línea de tiempo de la agenda de hoy (como en la referencia). */
+export function eventTimeline(g) {
+  const items = g.agenda.filter(a => !a.done && a.t === g.t).slice(0, 4).concat(g.agenda.filter(a => !a.done && a.t > g.t).slice(0, Math.max(0, 4 - g.agenda.filter(a => !a.done && a.t === g.t).length)));
+  return `<div class="tline">${items.map((a, i) => `<div class="tl-i ${i === 0 ? 'now' : ''}"><time>${a.t === g.t ? fmtTime(a.m) : fmtDate(a.t, true).slice(0, 6)}</time><i></i><div><b>${esc(a.title)}</b><small>${a.t === g.t ? 'Hoy' : WD[weekday(a.t)]}</small></div></div>`).join('') || '<p class="muted">Sin compromisos próximos.</p>'}</div>`;
+}
