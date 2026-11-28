@@ -19,6 +19,8 @@ Mira las capturas (Read) y `summary.json`. Metas: 0 errores, 0 bloqueos, MENOS p
 (avgPctContinuar), MÁS decisiones con consecuencia visible.
 
 ## 2. Elegir y aplicar mejoras (AMBICIOSAS)
+Lee `docs/BRIEF.md` (encargo del usuario y límites no negociables) antes de elegir. Todo ciclo debe respetar sus límites
+sobre personas reales y puntuar 1-10 las áreas tocadas SOLO con evidencia (capturas/métricas) en `notas.md`.
 Ya están hechos los arreglos de clics y errores técnicos: NO pierdas el ciclo en eso. Cada ciclo debe entregar UNA mejora
 grande y visible de experiencia de juego (hasta 12 archivos, puedes crear JS/CSS nuevos). Objetivos, por orden:
 1. Bajar el % de pasos de solo "Continuar" (hoy ~0,55): fusiona pantallas de resultado con la siguiente escena,
