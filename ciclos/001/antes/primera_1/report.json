@@ -1,0 +1,856 @@
+{
+  "url": "http://localhost:8765/index.html",
+  "strategy": "primera",
+  "seed": 1,
+  "startedAt": "2026-11-28T20:20:24.243Z",
+  "errors": [
+    "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "ch-ok:Empezar ▸"
+      ],
+      "chosen": "ch-ok:Empezar ▸"
+    },
+    {
+      "n": 2,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Comenzar jornada"
+      ],
+      "chosen": "cx-go:Comenzar jornada"
+    },
+    {
+      "n": 3,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Subir en las encuestas",
+        "gd-opt:Cuidar la imagen en los medios",
+        "gd-opt:Cerrar filas en el partido"
+      ],
+      "chosen": "gd-opt:Subir en las encuestas"
+    },
+    {
+      "n": 4,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 5,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 6,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Desmentirlo con firmeza",
+        "gd-opt:Reconocer el debate y restarle importancia",
+        "gd-opt:No comentar"
+      ],
+      "chosen": "gd-opt:Desmentirlo con firmeza"
+    },
+    {
+      "n": 7,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 8,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 9,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Aceptar: voy al plató",
+        "gd-opt:Aplazarla unos días",
+        "gd-opt:Rechazar"
+      ],
+      "chosen": "gd-opt:Aceptar: voy al plató"
+    },
+    {
+      "n": 10,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 11,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [],
+      "chosen": null
+    },
+    {
+      "n": 12,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "pr-opt:A Antes de hablar de cifras, quiero decir que a quienes tene",
+        "pr-opt:B Mi posición es firme: corrupción y justicia es una priorid",
+        "pr-opt:C Hoy el debate está en otro sitio. Sobre corrupción y justi",
+        "pr-opt:D Voy a darle datos: la confianza en las instituciones depen",
+        "pr-opt:E Es curioso que me pregunte eso quien ha defendido lo contr",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:A Antes de hablar de cifras, quiero decir que a quienes tene"
+    },
+    {
+      "n": 13,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 14,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "pr-opt:A Mi posición es firme: energía es una prioridad y no vamos ",
+        "pr-opt:B Antes de hablar de cifras, quiero decir que a quienes tene",
+        "pr-opt:C Es curioso que me pregunte eso quien ha defendido lo contr",
+        "pr-opt:D Prefiero no adelantar nada sobre energía hasta tener todos",
+        "pr-opt:E Voy a darle datos: el mix eléctrico y la red son el gran d",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:A Mi posición es firme: energía es una prioridad y no vamos "
+    },
+    {
+      "n": 15,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 16,
+      "hud": [
+        "2,7",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-opt:A Según nuestros cálculos, la protección frente a la violenc",
+        "pr-opt:B Entiendo la preocupación de la gente con igualdad. Hay fam",
+        "pr-opt:C Hoy el debate está en otro sitio. Sobre igualdad ya me pro",
+        "pr-opt:D Pregunten a quienes llevan años mareando la perdiz con igu",
+        "pr-opt:E Con total claridad: en igualdad vamos a actuar, sin excusa",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:A Según nuestros cálculos, la protección frente a la violenc"
+    },
+    {
+      "n": 17,
+      "hud": [
+        "2,7",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 18,
+      "hud": [
+        "2,7",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-opt:A Entiendo la preocupación de la gente con economía. Hay fam",
+        "pr-opt:B Según nuestros cálculos, el PIB crece un 3,2% y la inflaci",
+        "pr-opt:C Es curioso que me pregunte eso quien ha defendido lo contr",
+        "pr-opt:D Hoy el debate está en otro sitio. Sobre economía ya me pro",
+        "pr-opt:E Mi posición es firme: economía es una prioridad y no vamos",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:A Entiendo la preocupación de la gente con economía. Hay fam"
+    },
+    {
+      "n": 19,
+      "hud": [
+        "2,7",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 20,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-opt:A Pregunten a quienes llevan años mareando la perdiz con emp",
+        "pr-opt:B Antes de hablar de cifras, quiero decir que a quienes tene",
+        "pr-opt:C Mi posición es firme: empleo es una prioridad y no vamos a",
+        "pr-opt:D Me comprometo públicamente: en empleo habrá resultados med",
+        "pr-opt:E Según nuestros cálculos, la tasa de paro está en el 10,6%.",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:A Pregunten a quienes llevan años mareando la perdiz con emp"
+    },
+    {
+      "n": 21,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 22,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-opt:A Según nuestros cálculos, la presión migratoria es uno de l",
+        "pr-opt:B Prefiero no adelantar nada sobre inmigración hasta tener t",
+        "pr-opt:C Mi posición es firme: inmigración es una prioridad y no va",
+        "pr-opt:D Pregunten a quienes llevan años mareando la perdiz con inm",
+        "pr-opt:E Antes de hablar de cifras, quiero decir que a quienes tene",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:A Según nuestros cálculos, la presión migratoria es uno de l"
+    },
+    {
+      "n": 23,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 24,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-opt:A Según nuestros cálculos, las listas de espera preocupan en",
+        "pr-opt:B Con total claridad: en sanidad vamos a actuar, sin excusas",
+        "pr-opt:C Hoy el debate está en otro sitio. Sobre sanidad ya me pron",
+        "pr-opt:D Entiendo la preocupación de la gente con sanidad. Hay fami",
+        "pr-opt:E Es curioso que me pregunte eso quien ha defendido lo contr",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:A Según nuestros cálculos, las listas de espera preocupan en"
+    },
+    {
+      "n": 25,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-next:Terminar"
+      ],
+      "chosen": "pr-next:Terminar"
+    },
+    {
+      "n": 26,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-close:Cerrar"
+      ],
+      "chosen": "pr-close:Cerrar"
+    },
+    {
+      "n": 27,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "62"
+      ],
+      "options": [],
+      "chosen": null
+    },
+    {
+      "n": 28,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 29,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "ev-opt:Unirte a la marcha",
+        "ev-opt:Recibir a los convocantes en la sede",
+        "ev-opt:Criticar la politización de la protesta"
+      ],
+      "chosen": "ev-opt:Unirte a la marcha"
+    },
+    {
+      "n": 30,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 31,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 32,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "gd-opt:Entendido: ¿y ahora?"
+      ],
+      "chosen": "gd-opt:Entendido: ¿y ahora?"
+    },
+    {
+      "n": 33,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "cx-agenda:Reunir a la ejecutiva",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 34,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "cx-agenda:Reunir a la ejecutiva"
+      ],
+      "chosen": "cx-agenda:Reunir a la ejecutiva"
+    },
+    {
+      "n": 35,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "ej-opt:Informar y consultar a la ejecutiva antes de decidir",
+        "ej-opt:Dar un golpe de efecto: presentar una nueva iniciativa estre",
+        "ej-opt:Recordar la disciplina de voto y cerrar filas"
+      ],
+      "chosen": "ej-opt:Informar y consultar a la ejecutiva antes de decidir"
+    },
+    {
+      "n": 36,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "ej-close:Cerrar"
+      ],
+      "chosen": "ej-close:Cerrar"
+    },
+    {
+      "n": 37,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "63"
+      ],
+      "options": [],
+      "chosen": null
+    },
+    {
+      "n": 38,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 39,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "ch-ok:Continuar ▸"
+      ],
+      "chosen": "ch-ok:Continuar ▸"
+    },
+    {
+      "n": 40,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "ph-reject:",
+        "ph-answer:"
+      ],
+      "chosen": "ph-answer:"
+    },
+    {
+      "n": 41,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "ph-callopt:Dar una declaración breve y firme",
+        "ph-callopt:Decir que no hay comentarios"
+      ],
+      "chosen": "ph-callopt:Dar una declaración breve y firme"
+    },
+    {
+      "n": 42,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 43,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "nt-ok:Entendido"
+      ],
+      "chosen": "nt-ok:Entendido"
+    },
+    {
+      "n": 44,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "ch-ok:Continuar ▸"
+      ],
+      "chosen": "ch-ok:Continuar ▸"
+    },
+    {
+      "n": 45,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 46,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "ev-opt:Acatar y corregir la norma",
+        "ev-opt:Criticar la sentencia"
+      ],
+      "chosen": "ev-opt:Acatar y corregir la norma"
+    },
+    {
+      "n": 47,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 48,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "ph-reject:",
+        "ph-answer:"
+      ],
+      "chosen": "ph-answer:"
+    },
+    {
+      "n": 49,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "ph-callopt:Llamarle y tratar de convencerle",
+        "ph-callopt:Dejarle marchar con elegancia",
+        "ph-callopt:Convocar a la ejecutiva de urgencia"
+      ],
+      "chosen": "ph-callopt:Llamarle y tratar de convencerle"
+    },
+    {
+      "n": 50,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 51,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "gd-open:Recibir al líder rival"
+      ],
+      "chosen": "gd-open:Recibir al líder rival"
+    },
+    {
+      "n": 52,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "gd-opt:Recibirle ahora",
+        "gd-opt:Aplazar la reunión",
+        "gd-opt:Rechazarla"
+      ],
+      "chosen": "gd-opt:Recibirle ahora"
+    },
+    {
+      "n": 53,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 54,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [],
+      "chosen": null
+    },
+    {
+      "n": 55,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "tk-hist:Historial",
+        "tk-sug:A ¿Qué os haría falta para sentaros a hablar en serio?",
+        "tk-sug:B Puedo ofreceros reforma de su interés a cambio de vuestro ",
+        "tk-sug:C Reconozco vuestro trabajo en este asunto; por eso estoy aq",
+        "tk-sug:D Creo que tenemos base: propongo cerrar el acuerdo aquí.",
+        "tk-free:Decir",
+        "tk-end:Terminar la conversación"
+      ],
+      "chosen": "tk-sug:A ¿Qué os haría falta para sentaros a hablar en serio?"
+    },
+    {
+      "n": 56,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "tk-hist:Historial",
+        "tk-sug:A ¿Qué os haría falta para sentaros a hablar en serio?",
+        "tk-sug:B Puedo ofreceros reforma de su interés a cambio de vuestro ",
+        "tk-sug:C Necesito una respuesta clara hoy: ¿contamos con vosotros o",
+        "tk-sug:D Estoy dispuesto a ceder en un punto con tal de cerrar esto",
+        "tk-free:Decir",
+        "tk-end:Terminar la conversación"
+      ],
+      "chosen": "tk-sug:A ¿Qué os haría falta para sentaros a hablar en serio?"
+    },
+    {
+      "n": 57,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "tk-hist:Historial",
+        "tk-sug:A Puedo ofreceros reforma de su interés a cambio de vuestro ",
+        "tk-sug:B Reconozco vuestro trabajo en este asunto; por eso estoy aq",
+        "tk-sug:C Estoy dispuesto a ceder en un punto con tal de cerrar esto",
+        "tk-sug:D Si no hay acuerdo, tendré que explicar públicamente por qu",
+        "tk-free:Decir",
+        "tk-end:Terminar la conversación"
+      ],
+      "chosen": "tk-sug:A Puedo ofreceros reforma de su interés a cambio de vuestro "
+    },
+    {
+      "n": 58,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "tk-hist:Historial",
+        "tk-sug:A Puedo ofreceros ministerio a cambio de vuestro compromiso.",
+        "tk-sug:B Necesito una respuesta clara hoy: ¿contamos con vosotros o",
+        "tk-sug:C Estoy dispuesto a ceder en un punto con tal de cerrar esto",
+        "tk-sug:D Si no hay acuerdo, tendré que explicar públicamente por qu",
+        "tk-free:Decir",
+        "tk-end:Terminar la conversación"
+      ],
+      "chosen": "tk-sug:A Puedo ofreceros ministerio a cambio de vuestro compromiso."
+    },
+    {
+      "n": 59,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "tk-hist:Historial",
+        "tk-sug:A Estoy dispuesto a ampliar lo ofrecido en reforma de su int",
+        "tk-sug:B Necesito una respuesta clara hoy: ¿contamos con vosotros o",
+        "tk-sug:C Estoy dispuesto a ceder en un punto con tal de cerrar esto",
+        "tk-sug:D Si no hay acuerdo, tendré que explicar públicamente por qu",
+        "tk-free:Decir",
+        "tk-end:Terminar la conversación"
+      ],
+      "chosen": "tk-sug:A Estoy dispuesto a ampliar lo ofrecido en reforma de su int"
+    },
+    {
+      "n": 60,
+      "hud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "tk-hist:Historial",
+        "tk-close:Salir"
+      ],
+      "chosen": "tk-close:Salir"
+    }
+  ],
+  "seenActions": {
+    "ch-ok": 3,
+    "cx-go": 14,
+    "gd-opt": 13,
+    "res-ok": 7,
+    "pr-opt": 35,
+    "pr-custom": 7,
+    "pr-timer": 7,
+    "pr-special": 35,
+    "pr-next": 7,
+    "pr-close": 1,
+    "ev-opt": 5,
+    "cx-agenda": 2,
+    "ej-opt": 3,
+    "ej-close": 1,
+    "ph-reject": 2,
+    "ph-answer": 2,
+    "ph-callopt": 5,
+    "nt-ok": 1,
+    "gd-open": 1,
+    "tk-hist": 6,
+    "tk-sug": 20,
+    "tk-free": 5,
+    "tk-end": 5,
+    "tk-close": 1
+  },
+  "stopped": false,
+  "stuck": false,
+  "finishedAt": "2026-11-28T20:21:20.576Z"
+}

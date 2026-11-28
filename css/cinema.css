@@ -6,7 +6,7 @@ h1,h2,h3{font-family:var(--font);font-weight:800;letter-spacing:-.01em}
 .tab.on,.sp.on,.seg .on,.seg button.on{background:var(--gold);color:var(--onpc);border-color:var(--gold)}
 .nv.on{box-shadow:0 0 0 1px var(--gold) inset}
 /* Fondos fotográficos sin deformar */
-.bd.photo{position:absolute;inset:0;overflow:hidden;background:#05070f}
+.bd.photo{position:absolute;inset:0;overflow:hidden;background:#05070f;pointer-events:none}.bd.photo *{pointer-events:none}
 .bd.photo i{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(26px) brightness(.5) saturate(1.15)}
 .bd.photo img{position:absolute;left:0;top:0;width:100%;height:auto;min-height:64%;object-fit:cover;object-position:center;filter:contrast(1.05) saturate(1.05)}
 .bd.photo.zoom img{animation:cam 38s ease-in-out infinite alternate}.bd.photo .vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,#0000 40%,#030610cc 100%),linear-gradient(#0000 55%,#030610 100%)}

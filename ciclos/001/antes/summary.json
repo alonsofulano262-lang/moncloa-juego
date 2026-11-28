@@ -1,0 +1,122 @@
+{
+  "url": "http://localhost:8765/index.html",
+  "at": "2026-11-28T20:20:24.050Z",
+  "runs": [
+    {
+      "strategy": "primera",
+      "seed": 1,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+      ],
+      "decisions": 15,
+      "pctDecision": 0.25,
+      "pctPulsarContinuar": 0.45,
+      "hudChanges": 11,
+      "repeatedDecisions": 0,
+      "scenesSeen": 24,
+      "finalHud": [
+        "3,1",
+        "649 k€",
+        "61"
+      ]
+    },
+    {
+      "strategy": "ultima",
+      "seed": 2,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m",
+        "click normal fallido en res-ok: \u001b[2m      - <b class=\"vig\"></b> from <div class=\"breaking\">…</div> subtree intercepts pointer events\u001b[22m"
+      ],
+      "decisions": 18,
+      "pctDecision": 0.3,
+      "pctPulsarContinuar": 0.6,
+      "hudChanges": 5,
+      "repeatedDecisions": 0,
+      "scenesSeen": 17,
+      "finalHud": [
+        "2,6",
+        "649 k€",
+        "55"
+      ]
+    },
+    {
+      "strategy": "aleatoria",
+      "seed": 3,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+      ],
+      "decisions": 18,
+      "pctDecision": 0.3,
+      "pctPulsarContinuar": 0.6,
+      "hudChanges": 9,
+      "repeatedDecisions": 0,
+      "scenesSeen": 14,
+      "finalHud": [
+        "2,6",
+        "809 k€",
+        "56"
+      ]
+    },
+    {
+      "strategy": "aleatoria",
+      "seed": 4,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m",
+        "click normal fallido en sg-opt: \u001b[2m      - <div class=\"trans \" key=\"0.8560343628945911\">…</div> intercepts pointer events\u001b[22m"
+      ],
+      "decisions": 19,
+      "pctDecision": 0.32,
+      "pctPulsarContinuar": 0.52,
+      "hudChanges": 11,
+      "repeatedDecisions": 1,
+      "scenesSeen": 28,
+      "finalHud": [
+        "3,0",
+        "809 k€",
+        "64"
+      ]
+    },
+    {
+      "strategy": "cauta",
+      "seed": 5,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en res-ok: \u001b[2m      - <b class=\"vig\"></b> from <div class=\"breaking\">…</div> subtree intercepts pointer events\u001b[22m",
+        "click normal fallido en cx-go: \u001b[2m      - <b class=\"vig\"></b> from <div id=\"overlay\">…</div> subtree intercepts pointer events\u001b[22m",
+        "click normal fallido en ev-opt: \u001b[2m      - <b class=\"vig\"></b> from <div class=\"breaking\">…</div> subtree intercepts pointer events\u001b[22m",
+        "click normal fallido en gd-open: \u001b[2m      - <b class=\"vig\"></b> from <div id=\"overlay\">…</div> subtree intercepts pointer events\u001b[22m",
+        "click normal fallido en gd-opt: \u001b[2m      - <b class=\"vig\"></b> from <div class=\"breaking\">…</div> subtree intercepts pointer events\u001b[22m",
+        "click normal fallido en sg-opt: \u001b[2m      - <b class=\"vig\"></b> from <div class=\"breaking\">…</div> subtree intercepts pointer events\u001b[22m"
+      ],
+      "decisions": 17,
+      "pctDecision": 0.28,
+      "pctPulsarContinuar": 0.58,
+      "hudChanges": 11,
+      "repeatedDecisions": 4,
+      "scenesSeen": 14,
+      "finalHud": [
+        "2,6",
+        "649 k€",
+        "56"
+      ]
+    }
+  ],
+  "totals": {
+    "runs": 5,
+    "crashed": 0,
+    "stuck": 0,
+    "uniqueErrors": 8,
+    "avgPctDecision": 0.29,
+    "avgPctContinuar": 0.55,
+    "avgScenes": 19.4
+  }
+}
