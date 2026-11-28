@@ -6,7 +6,7 @@ valoraciones de personas reales. Sin APIs de pago. Todo en español.
 ## 0. Preparación
 1. Clona (o actualiza) el repo en /home/claude/moncloa-juego y haz `git fetch origin`.
 2. Ejecuta `bash tools/bot/check_stop.sh` desde una copia de la rama `automatizacion/herramientas`. Si devuelve 1: NO hagas nada más; informa del motivo y TERMINA (no relances ciclo).
-3. Determina el número de ciclo N = (cantidad de ramas `ciclo/*` en origin) + 1. Parte de la rama `ciclo/*` más reciente
+3. Determina el número de ciclo N = (cantidad de ramas `ciclo/NNN-*` con tres dígitos en origin) + 1. Parte de la rama `ciclo/NNN-*` más reciente
    (o de `automatizacion/herramientas` si no hay ninguna). Crea `ciclo/NNN-AAAAMMDD-HHMM` (NNN con 3 dígitos).
 4. Si no hay Chrome/Playwright (`ls /opt/npm-tools/node_modules/playwright`, `which google-chrome chromium`), intenta
    `npx playwright install chromium`. Si es imposible, escribe el bloqueo real en `ciclos/NNN/notas.md`, haz commit y push

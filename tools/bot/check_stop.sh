@@ -7,6 +7,6 @@ git fetch -q --depth=1 origin "$BR" 2>/dev/null || { echo "No se pudo leer $BR: 
 if git ls-tree --name-only FETCH_HEAD | grep -qx "STOP"; then echo "STOP remoto encontrado: PARAR"; exit 1; fi
 [ -f STOP ] && { echo "STOP local encontrado: PARAR"; exit 1; }
 MAX=$(git show FETCH_HEAD:ciclos/MAX 2>/dev/null || echo 0)
-DONE=$(git ls-remote --heads origin 'ciclo/*' | wc -l)
+DONE=$(git ls-remote --heads origin 'ciclo/[0-9][0-9][0-9]-*' | wc -l)
 if [ "$DONE" -ge "$MAX" ]; then echo "Máximo de ciclos alcanzado ($DONE/$MAX): PARAR"; exit 1; fi
 echo "Sin STOP; ciclos hechos $DONE de $MAX: seguir"; exit 0
