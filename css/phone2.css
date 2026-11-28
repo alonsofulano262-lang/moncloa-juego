@@ -81,3 +81,5 @@
 .set.slid{display:flex;align-items:center;gap:14px;justify-content:space-between}.set.slid input{flex:1;max-width:320px}.wizard h4{margin:16px 0 6px;color:var(--gold2)}.tut-l{line-height:1.6;padding-left:20px}.tut-l li{margin-bottom:10px}.tbl{width:100%;border-collapse:collapse;margin:12px 0}.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.9em}.tbl th{color:var(--gold2)}
 .home-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .cbtn.ok:hover{animation:none}
+/* Ciclo 003: el pulso del botón de contestar no cambia su caja (elemento estable) */
+.cbtn.ok{animation:cbr 1.1s infinite}@keyframes cbr{0%{box-shadow:0 8px 20px #000a,0 0 0 0 #35c46f99}100%{box-shadow:0 8px 20px #000a,0 0 0 16px #35c46f00}}

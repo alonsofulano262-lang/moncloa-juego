@@ -1,0 +1,841 @@
+{
+  "url": "http://localhost:8765/index.html",
+  "strategy": "aleatoria",
+  "seed": 4,
+  "startedAt": "2026-11-28T20:53:17.446Z",
+  "errors": [
+    "click normal fallido en ev-opt: \u001b[2m      - <div class=\"trans \" key=\"0.5071287248691002\">…</div> intercepts pointer events\u001b[22m"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "ch-ok:Empezar ▸"
+      ],
+      "chosen": "ch-ok:Empezar ▸"
+    },
+    {
+      "n": 2,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Comenzar jornada"
+      ],
+      "chosen": "cx-go:Comenzar jornada"
+    },
+    {
+      "n": 3,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Subir en las encuestas",
+        "gd-opt:Cuidar la imagen en los medios",
+        "gd-opt:Cerrar filas en el partido"
+      ],
+      "chosen": "gd-opt:Subir en las encuestas"
+    },
+    {
+      "n": 4,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 5,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 6,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Desmentirlo con firmeza",
+        "gd-opt:Reconocer el debate y restarle importancia",
+        "gd-opt:No comentar"
+      ],
+      "chosen": "gd-opt:Reconocer el debate y restarle importancia"
+    },
+    {
+      "n": 7,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 8,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 9,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Aceptar: voy al plató",
+        "gd-opt:Aplazarla unos días",
+        "gd-opt:Rechazar"
+      ],
+      "chosen": "gd-opt:Aplazarla unos días"
+    },
+    {
+      "n": 10,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 11,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 12,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "ev-opt:Aprovecharlo con un meme",
+        "ev-opt:Mostrar elegancia y no entrar"
+      ],
+      "chosen": "ev-opt:Mostrar elegancia y no entrar"
+    },
+    {
+      "n": 13,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 14,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 15,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Entendido: ¿y ahora?"
+      ],
+      "chosen": "gd-opt:Entendido: ¿y ahora?"
+    },
+    {
+      "n": 16,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-agenda:Reunir a la ejecutiva",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 17,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-agenda:Reunir a la ejecutiva"
+      ],
+      "chosen": "cx-agenda:Reunir a la ejecutiva"
+    },
+    {
+      "n": 18,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "ej-opt:Informar y consultar a la ejecutiva antes de decidir",
+        "ej-opt:Dar un golpe de efecto: presentar una nueva iniciativa estre",
+        "ej-opt:Recordar la disciplina de voto y cerrar filas"
+      ],
+      "chosen": "ej-opt:Dar un golpe de efecto: presentar una nueva iniciativa estre"
+    },
+    {
+      "n": 19,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "ej-close:Cerrar"
+      ],
+      "chosen": "ej-close:Cerrar"
+    },
+    {
+      "n": 20,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [],
+      "chosen": null
+    },
+    {
+      "n": 21,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 22,
+      "hud": [
+        "2,5",
+        "649 k€",
+        "61"
+      ],
+      "options": [
+        "ch-ok:Continuar ▸"
+      ],
+      "chosen": "ch-ok:Continuar ▸"
+    },
+    {
+      "n": 23,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 24,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "nt-ok:Entendido"
+      ],
+      "chosen": "nt-ok:Entendido"
+    },
+    {
+      "n": 25,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "ch-ok:Continuar ▸"
+      ],
+      "chosen": "ch-ok:Continuar ▸"
+    },
+    {
+      "n": 26,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "sg-opt:Atacarle con dureza",
+        "sg-opt:Ignorarle y centrarte en tu agenda",
+        "sg-opt:Retarle a un debate"
+      ],
+      "chosen": "sg-opt:Atacarle con dureza"
+    },
+    {
+      "n": 27,
+      "hud": [
+        "2,6",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 28,
+      "hud": [
+        "2,7",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 29,
+      "hud": [
+        "2,7",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-open:Aceptar entrevista"
+      ],
+      "chosen": "gd-open:Aceptar entrevista"
+    },
+    {
+      "n": 30,
+      "hud": [
+        "2,7",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "gd-opt:Aceptar: voy al plató",
+        "gd-opt:Aplazarla unos días",
+        "gd-opt:Rechazar"
+      ],
+      "chosen": "gd-opt:Aceptar: voy al plató"
+    },
+    {
+      "n": 31,
+      "hud": [
+        "2,7",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 32,
+      "hud": [
+        "2,7",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "ev-opt:Abrir una mesa con sindicatos y comunidades",
+        "ev-opt:Prometer más profesores y menos alumnos por aula",
+        "ev-opt:Exigir que se mantenga el servicio"
+      ],
+      "chosen": "ev-opt:Prometer más profesores y menos alumnos por aula"
+    },
+    {
+      "n": 33,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "pr-opt:A Prefiero no adelantar nada sobre vivienda hasta tener todo",
+        "pr-opt:B Pregunten a quienes llevan años mareando la perdiz con viv",
+        "pr-opt:C Antes de hablar de cifras, quiero decir que a quienes tene",
+        "pr-opt:D Según nuestros cálculos, el precio medio de la vivienda cr",
+        "pr-opt:E Con total claridad: en vivienda vamos a actuar, sin excusa",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:E Con total claridad: en vivienda vamos a actuar, sin excusa"
+    },
+    {
+      "n": 34,
+      "hud": [
+        "2,8",
+        "649 k€",
+        "60"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 35,
+      "hud": [
+        "2,9",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-opt:A Hoy el debate está en otro sitio. Sobre política exterior ",
+        "pr-opt:B Según nuestros cálculos, España mantiene compromisos europ",
+        "pr-opt:C Pregunten a quienes llevan años mareando la perdiz con pol",
+        "pr-opt:D Entiendo la preocupación de la gente con política exterior",
+        "pr-opt:E Con total claridad: en política exterior y defensa vamos a",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:D Entiendo la preocupación de la gente con política exterior"
+    },
+    {
+      "n": 36,
+      "hud": [
+        "2,9",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 37,
+      "hud": [
+        "2,9",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-opt:A Pregunten a quienes llevan años mareando la perdiz con eco",
+        "pr-opt:B Prefiero no adelantar nada sobre economía hasta tener todo",
+        "pr-opt:C Entiendo la preocupación de la gente con economía. Hay fam",
+        "pr-opt:D Voy a darle datos: el PIB crece un 3,2% y la inflación est",
+        "pr-opt:E Con total claridad: en economía vamos a actuar, sin excusa",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:C Entiendo la preocupación de la gente con economía. Hay fam"
+    },
+    {
+      "n": 38,
+      "hud": [
+        "2,9",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 39,
+      "hud": [
+        "2,9",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-opt:A Prefiero no adelantar nada sobre clima y medio ambiente ha",
+        "pr-opt:B Pregunten a quienes llevan años mareando la perdiz con cli",
+        "pr-opt:C Voy a darle datos: sequías, incendios e inundaciones oblig",
+        "pr-opt:D Antes de hablar de cifras, quiero decir que a quienes tene",
+        "pr-opt:E Con total claridad: en clima y medio ambiente vamos a actu",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:C Voy a darle datos: sequías, incendios e inundaciones oblig"
+    },
+    {
+      "n": 40,
+      "hud": [
+        "2,9",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 41,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-opt:A Voy a darle datos: la presión migratoria es uno de los tem",
+        "pr-opt:B Es curioso que me pregunte eso quien ha defendido lo contr",
+        "pr-opt:C Hoy el debate está en otro sitio. Sobre inmigración ya me ",
+        "pr-opt:D Entiendo la preocupación de la gente con inmigración. Hay ",
+        "pr-opt:E Mi posición es firme: inmigración es una prioridad y no va",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:D Entiendo la preocupación de la gente con inmigración. Hay "
+    },
+    {
+      "n": 42,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 43,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-opt:A Voy a darle datos: la confianza en las instituciones depen",
+        "pr-opt:B Antes de hablar de cifras, quiero decir que a quienes tene",
+        "pr-opt:C Con total claridad: en corrupción y justicia vamos a actua",
+        "pr-opt:D Pregunten a quienes llevan años mareando la perdiz con cor",
+        "pr-opt:E Prefiero no adelantar nada sobre corrupción y justicia has",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:E Prefiero no adelantar nada sobre corrupción y justicia has"
+    },
+    {
+      "n": 44,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 45,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-opt:A Según nuestros cálculos, la confianza en las instituciones",
+        "pr-opt:B Antes de hablar de cifras, quiero decir que a quienes tene",
+        "pr-opt:C Es curioso que me pregunte eso quien ha defendido lo contr",
+        "pr-opt:D Mi posición es firme: corrupción y justicia es una priorid",
+        "pr-opt:E Prefiero no adelantar nada sobre corrupción y justicia has",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:B Antes de hablar de cifras, quiero decir que a quienes tene"
+    },
+    {
+      "n": 46,
+      "hud": [
+        "3,0",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "pr-next:Siguiente pregunta →"
+      ],
+      "chosen": "pr-next:Siguiente pregunta →"
+    },
+    {
+      "n": 47,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-opt:A Con total claridad: en educación vamos a actuar, sin excus",
+        "pr-opt:B Es curioso que me pregunte eso quien ha defendido lo contr",
+        "pr-opt:C Entiendo la preocupación de la gente con educación. Hay fa",
+        "pr-opt:D Según nuestros cálculos, las comunidades llevan años pidie",
+        "pr-opt:E Hoy el debate está en otro sitio. Sobre educación ya me pr",
+        "pr-custom:Responder",
+        "pr-timer:Temporizador",
+        "pr-special:No responder"
+      ],
+      "chosen": "pr-opt:B Es curioso que me pregunte eso quien ha defendido lo contr"
+    },
+    {
+      "n": 48,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-next:Terminar"
+      ],
+      "chosen": "pr-next:Terminar"
+    },
+    {
+      "n": 49,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "62"
+      ],
+      "options": [
+        "pr-close:Cerrar"
+      ],
+      "chosen": "pr-close:Cerrar"
+    },
+    {
+      "n": 50,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "64"
+      ],
+      "options": [
+        "ev-opt:Abrir una mesa con sindicatos y comunidades",
+        "ev-opt:Prometer más profesores y menos alumnos por aula",
+        "ev-opt:Exigir que se mantenga el servicio"
+      ],
+      "chosen": "ev-opt:Prometer más profesores y menos alumnos por aula"
+    },
+    {
+      "n": 51,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "64"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 52,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 53,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "gd-open:Recibir al líder rival"
+      ],
+      "chosen": "gd-open:Recibir al líder rival"
+    },
+    {
+      "n": 54,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "gd-opt:Recibirle ahora",
+        "gd-opt:Aplazar la reunión",
+        "gd-opt:Rechazarla"
+      ],
+      "chosen": "gd-opt:Aplazar la reunión"
+    },
+    {
+      "n": 55,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 56,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "sg-opt:Aceptar sus condiciones",
+        "sg-opt:Cambiar de estrategia y salir a la calle"
+      ],
+      "chosen": "sg-opt:Aceptar sus condiciones"
+    },
+    {
+      "n": 57,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "cx-go:Continuar",
+        "res-ok:Continuar"
+      ],
+      "chosen": "res-ok:Continuar"
+    },
+    {
+      "n": 58,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "cx-go:Continuar"
+      ],
+      "chosen": "cx-go:Continuar"
+    },
+    {
+      "n": 59,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "ph-reject:",
+        "ph-answer:"
+      ],
+      "chosen": "ph-answer:"
+    },
+    {
+      "n": 60,
+      "hud": [
+        "3,2",
+        "649 k€",
+        "63"
+      ],
+      "options": [
+        "ph-callopt:Llamarle y tratar de convencerle",
+        "ph-callopt:Dejarle marchar con elegancia",
+        "ph-callopt:Convocar a la ejecutiva de urgencia"
+      ],
+      "chosen": "ph-callopt:Llamarle y tratar de convencerle"
+    }
+  ],
+  "seenActions": {
+    "ch-ok": 3,
+    "cx-go": 17,
+    "gd-opt": 16,
+    "res-ok": 10,
+    "ev-opt": 8,
+    "cx-agenda": 2,
+    "ej-opt": 3,
+    "ej-close": 1,
+    "nt-ok": 1,
+    "sg-opt": 5,
+    "gd-open": 2,
+    "pr-opt": 40,
+    "pr-custom": 8,
+    "pr-timer": 8,
+    "pr-special": 40,
+    "pr-next": 8,
+    "pr-close": 1,
+    "ph-reject": 1,
+    "ph-answer": 1,
+    "ph-callopt": 3
+  },
+  "stopped": false,
+  "stuck": false,
+  "finishedAt": "2026-11-28T20:54:42.831Z"
+}

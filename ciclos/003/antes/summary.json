@@ -1,0 +1,120 @@
+{
+  "url": "http://localhost:8765/index.html",
+  "at": "2026-11-28T20:45:02.409Z",
+  "runs": [
+    {
+      "strategy": "primera",
+      "seed": 1,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+      ],
+      "decisions": 17,
+      "pctDecision": 0.28,
+      "pctPulsarContinuar": 0.52,
+      "hudChanges": 13,
+      "repeatedDecisions": 2,
+      "scenesSeen": 19,
+      "finalHud": [
+        "2,8",
+        "649 k€",
+        "60"
+      ]
+    },
+    {
+      "strategy": "ultima",
+      "seed": 2,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m",
+        "click normal fallido en res-ok: \u001b[2m      - <div class=\"breaking\">…</div> intercepts pointer events\u001b[22m",
+        "click normal fallido en cx-go: \u001b[2m      - <div class=\"breaking\">…</div> from <div id=\"overlay\">…</div> subtree intercepts pointer events\u001b[22m",
+        "click normal fallido en ev-opt: \u001b[2m      - <div class=\"breaking\">…</div> intercepts pointer events\u001b[22m"
+      ],
+      "decisions": 18,
+      "pctDecision": 0.3,
+      "pctPulsarContinuar": 0.6,
+      "hudChanges": 7,
+      "repeatedDecisions": 0,
+      "scenesSeen": 17,
+      "finalHud": [
+        "2,7",
+        "809 k€",
+        "53"
+      ]
+    },
+    {
+      "strategy": "aleatoria",
+      "seed": 3,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m",
+        "click normal fallido en ob-close: \u001b[2m      - <b>Ana Belmonte</b> from <div id=\"overlay\">…</div> subtree intercepts pointer events\u001b[22m"
+      ],
+      "decisions": 15,
+      "pctDecision": 0.25,
+      "pctPulsarContinuar": 0.55,
+      "hudChanges": 8,
+      "repeatedDecisions": 0,
+      "scenesSeen": 22,
+      "finalHud": [
+        "2,6",
+        "649 k€",
+        "57"
+      ]
+    },
+    {
+      "strategy": "aleatoria",
+      "seed": 4,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ev-opt: \u001b[2m      - <div class=\"trans \" key=\"0.801788242326349\">…</div> intercepts pointer events\u001b[22m",
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+      ],
+      "decisions": 20,
+      "pctDecision": 0.33,
+      "pctPulsarContinuar": 0.53,
+      "hudChanges": 9,
+      "repeatedDecisions": 1,
+      "scenesSeen": 19,
+      "finalHud": [
+        "3,0",
+        "649 k€",
+        "60"
+      ]
+    },
+    {
+      "strategy": "cauta",
+      "seed": 5,
+      "steps": 60,
+      "stuck": false,
+      "errors": [
+        "click normal fallido en ph-answer: \u001b[2m      - element is not stable\u001b[22m"
+      ],
+      "decisions": 15,
+      "pctDecision": 0.25,
+      "pctPulsarContinuar": 0.53,
+      "hudChanges": 7,
+      "repeatedDecisions": 3,
+      "scenesSeen": 14,
+      "finalHud": [
+        "2,6",
+        "809 k€",
+        "59"
+      ]
+    }
+  ],
+  "totals": {
+    "runs": 5,
+    "crashed": 0,
+    "stuck": 0,
+    "uniqueErrors": 6,
+    "avgPctDecision": 0.28,
+    "avgPctContinuar": 0.55,
+    "avgScenes": 18.2
+  }
+}

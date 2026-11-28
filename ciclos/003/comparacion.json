@@ -1,0 +1,39 @@
+{
+  "antes": {
+    "runs": 5,
+    "crashed": 0,
+    "stuck": 0,
+    "uniqueErrors": 6,
+    "avgPctDecision": 0.28,
+    "avgPctContinuar": 0.55,
+    "avgScenes": 18.2
+  },
+  "despues": {
+    "runs": 5,
+    "crashed": 0,
+    "stuck": 0,
+    "uniqueErrors": 6,
+    "avgPctDecision": 0.29,
+    "avgPctContinuar": 0.56,
+    "avgScenes": 18.8
+  },
+  "metricas": {
+    "crashed": 0,
+    "stuck": 0,
+    "uniqueErrors": 0,
+    "avgPctContinuar": 0.01,
+    "avgPctDecision": 0.01,
+    "avgScenes": 0.6
+  },
+  "visual": [
+    {
+      "captura": "00_menu.png",
+      "cambio_medio_pct": 0.57
+    },
+    {
+      "captura": "final.png",
+      "cambio_medio_pct": 16.22
+    }
+  ],
+  "veredicto": "mejora"
+}

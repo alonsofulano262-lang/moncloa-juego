@@ -97,3 +97,9 @@ body.navc .nv em{display:none}body.navc .nv{justify-content:center;padding:10px 
 .atk{background:linear-gradient(90deg,#3a1015,#1a0d1a);border:1px solid var(--bad);border-radius:14px;padding:12px 16px;margin-bottom:10px;animation:fadeUp .4s}.atk b{display:flex;gap:8px;align-items:center}.atk p{margin:6px 0}
 /* Ciclo 002: capas decorativas de transición y de noticia de última hora nunca capturan el puntero */
 .trans,.trans *,.breaking .bk-bg,.breaking .bk-bg *{pointer-events:none}
+/* Ciclo 003: las consecuencias de una decisión aparecen una a una, con realce de color */
+.fxs .fxc{animation:fxIn .45s cubic-bezier(.2,.9,.3,1.3) backwards}
+.fxs .fxc:nth-child(2){animation-delay:.12s}.fxs .fxc:nth-child(3){animation-delay:.24s}.fxs .fxc:nth-child(4){animation-delay:.36s}.fxs .fxc:nth-child(n+5){animation-delay:.48s}
+.fxc.up{box-shadow:0 0 14px #35c46f55}.fxc.down{box-shadow:0 0 14px #e5484d55}
+@keyframes fxIn{from{opacity:0;transform:translateY(8px) scale(.8)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fxs .fxc,.cbtn.ok{animation:none}}
