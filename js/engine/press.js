@@ -24,6 +24,20 @@ const CTX = {
 };
 const ATTR = { firme: 'experiencia', empatico: 'carisma', ataque: 'oratoria', datos: 'experiencia', humor: 'carisma', promesa: 'oratoria', rectificar: 'negociacion', culpar: 'oratoria' };
 
+
+// Ventaja e inconveniente orientativos de cada tono (derivados de las mismas tablas que usa el motor; el resultado real varía).
+const PRO = { pop: 'Gana simpatía', cred: 'Suena creíble', rep: 'Cuida tu imagen', mob: 'Moviliza a los tuyos', trust: 'Genera confianza', press: 'Baja la presión mediática', coh: 'Une al partido', poll: 'Puede mover votos' };
+const CON = { pop: 'Puede restar simpatía', cred: 'Resta credibilidad', rep: 'Daña tu imagen', mob: 'Desanima a los tuyos', trust: 'Siembra desconfianza', press: 'Alimenta titulares en contra', coh: 'Divide al partido', poll: 'Puede costar votos' };
+const CON_FIJO = { empatico: 'Puede parecer blando', datos: 'Frío para los tuyos', firme: 'Puede sonar rígido', promesa: 'Te obliga a cumplirla', humor: 'Arriesgado si el tema es serio', rectificar: 'Admites un error' };
+const PRO_FIJO = { evasivo: 'No te compromete', silencio: 'No te compromete', tema: 'Ganas tiempo', culpar: 'Desvía el foco', abandonar: 'Cortas el asedio' };
+export function tradeOf(tone, qtype) {
+  const tb = TB[tone]; if (!tb) return null;
+  const m = CTX[qtype]?.[tone] ?? 1;
+  const v = KEYS.map((k, i) => [k, (k === 'press' ? -tb[i] : tb[i]) * m * (k === 'poll' ? 10 : 1)]);
+  const best = v.slice().sort((a, b) => b[1] - a[1])[0], worst = v.slice().sort((a, b) => a[1] - b[1])[0];
+  return { pro: best[1] > 0.15 ? PRO[best[0]] : PRO_FIJO[tone] || 'Riesgo bajo', con: worst[1] < -0.12 ? CON[worst[0]] : CON_FIJO[tone] || 'Efecto incierto' };
+}
+
 export const SPECIALS = [
   ['silencio', 'No responder'], ['abandonar', 'Abandonar la entrevista'], ['tema', 'Cambiar de tema'], ['rectificar', 'Rectificar declaraciones anteriores'], ['aclarar', 'Pedir una aclaración'],
 ];
@@ -96,9 +110,9 @@ export function optionsFor(g, q, r) {
   let tones = SET[key].slice();
   if (key === 'general' && r.chance(0.35)) tones[tones.indexOf('evasivo')] = r.pick(['humor', 'promesa']);
   if (key === 'crisis' && r.chance(0.2)) tones.push('humor');
-  tones = r.shuffle(tones).slice(0, 5);
+  tones = r.shuffle(tones).slice(0, 4); // 3-4 respuestas: más claras y más rápidas
   const T = TOPIC[q.topic];
-  return tones.map(t => ({ tone: t, label: r.pick(TXT[t])(T, g) }));
+  return tones.map(t => ({ tone: t, label: r.pick(TXT[t])(T, g), trade: tradeOf(t, q.type) }));
 }
 
 function toneFx(g, q, tone, r) {

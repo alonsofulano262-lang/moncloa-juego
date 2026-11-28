@@ -37,7 +37,10 @@ export function contacts(g) {
 }
 export function contact(g, id) {
   if (id.startsWith('press:')) return journo(g, id.slice(6));
-  return allContacts(g).find(c => c.id === id) || { id, name: id, role: '', color: '#667', kind: 'adv' };
+  const found = allContacts(g).find(c => c.id === id); if (found) return found;
+  const pid = id.startsWith('p:') ? id.slice(2) : null;
+  if (pid && g.defs[pid]) return { id, name: leaderName(g, pid), role: 'Líder de ' + g.defs[pid].short, color: g.defs[pid].color, kind: 'pol', pid };
+  return { id, name: id.replace(/^\w+:/, ''), role: '', color: '#667', kind: 'adv' };
 }
 
 /** Estado del contacto: escribiendo, en línea o última conexión (determinista según la hora de juego). */
@@ -63,7 +66,7 @@ export function pushMsg(g, cid, from, text, opts = {}) {
   const m = { id: uid(), from, text, t: o.t ?? g.t, m: o.m ?? g.m, read: from === 'me' || !!o.read };
   if (o.link) m.link = o.link; if (o.quick) m.quick = o.quick; if (o.show) m.show = o.show; if (o.sys) m.sys = true;
   th.push(m);
-  if (from !== 'me' && !m.read) { P.unread++; if (!silent) notify(g, `📱 ${contact(g, cid).name}: ${text.slice(0, 60)}`, 'info'); }
+  if (from !== 'me' && !m.read) { P.unread++; if (!silent) notify(g, `${contact(g, cid).name}: ${text.length > 78 ? text.slice(0, 78).replace(/\s+\S*$/, '') + '…' : text}`, 'info'); }
   return m;
 }
 export const unreadCount = g => Object.values(ph(g).threads).flat().filter(m => !m.read && !(m.show && m.show > Date.now())).length + ph(g).calls.filter(c => c.status === 'perdida' && !c.seen).length;

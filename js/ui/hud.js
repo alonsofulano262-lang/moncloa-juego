@@ -8,6 +8,8 @@ import { ico, portrait, partyLogo } from './art.js';
 import { delta } from './components.js';
 import { unreadCount } from '../engine/phone.js';
 import { objectives } from '../engine/objectives.js';
+import { arcOf } from '../engine/arc.js';
+import { faceUrl } from '../data/characters.js';
 
 export const LOGO = `<svg class="logo2" viewBox="0 0 48 40" width="40" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 24 4l20 12M7 16v18M15 16v18M24 16v18M33 16v18M41 16v18M3 36h42M6 16h36"/></svg>`;
 export const cargo = g => (g.player.leaderOf ? (playerIsPM(g) ? 'Presidente del Gobierno' : g.gov.party !== g.pid && !g.gov.partners.includes(g.pid) ? 'Líder de la oposición' : 'Líder del partido') : roleLabel(g.player.role).replace(/^./, c => c.toUpperCase()));
@@ -19,14 +21,20 @@ export function timeController(g) {
 
 export function hud(g) {
   const S0 = g.parties[g.pid], d = g.defs[g.pid];
-  const hist = g.pollHist, old = hist[Math.max(0, hist.length - 5)]?.p[g.pid] ?? S0.poll;
+  const hist = g.pollHist, old = hist[Math.max(0, hist.length - 5)]?.p[g.pid] ?? S0.poll, dv = S0.poll - old;
   const notif = g.notifs.filter(n => n.id !== S.ui.notifSeen).length;
-  const nx = g.elections.next[0], days = nx ? Math.max(0, nx.t - g.t) : null;
-  return `<div class="hud2 slim"><div class="who2">${partyLogo(g.pid, 38) || `<i class="ptag">${esc(d.short)}</i>`}<div><b>${esc(d.short)}</b></div></div>
-    <div class="pills"><span class="pill" ${nx ? `title="${esc(eName(nx.type))}: ${days} días"` : ''}>${ico('cal', 16)}${WD[weekday(g.t)].slice(0, 3)}, ${fmtDate(g.t, true)} · <b class="tm">${fmtTime(g.m)}</b></span></div>
-    <div class="kp"><div class="kpi"><span>${ico('bars', 20)}</span><div><small>Intención de voto</small><b>${f1(S0.poll)}%</b></div>${delta(S0.poll - old, 1)}</div><div class="kpi"><span>${ico('chart', 20)}</span><div><small>Presupuesto</small><b class="${g.party.budget < 0 ? 'bad' : ''}">${fmtK(g.party.budget)}</b></div></div><div class="kpi"><span>${ico('user', 20)}</span><div><small>Popularidad</small><b>${Math.round(g.player.pop)}%</b></div></div></div>
-    <div class="icons"><button class="ib" data-a="nf-toggle" title="Notificaciones">${ico('alert', 20)}${notif ? `<b>${Math.min(notif, 9)}</b>` : ''}</button></div></div>${notifPanel(g)}`;
+  const A = arcOf(g), ch = Math.max(1, A.ch || 1);
+  const place = S.scene ? SCN[S.scene.kind] || 'Escena' : S.ui.loc && LOC[S.ui.loc] ? LOC[S.ui.loc].n : 'Despacho';
+  const face = faceUrl(g.player.name);
+  return `<div class="dsbar"><div class="brand">${ico('moncloa', 30)}<span>MONCLOA</span></div><div class="ctx">${esc(place)}<small>${esc(d.short)}</small></div>
+    <div class="kp2"><div class="k"><small>Intención de voto</small><b>${f1(S0.poll).replace('.', ',')}%<em class="${dv >= 0 ? 'up' : 'dn'}">${dv >= 0 ? '▲' : '▼'} ${f1(Math.abs(dv)).replace('.', ',')}</em></b></div>
+    <div class="k"><small>Popularidad</small><b>${Math.round(g.player.pop)}%</b></div><div class="k"><small>Presupuesto</small><b class="${g.party.budget < 0 ? 'bad' : ''}">${fmtK(g.party.budget)}</b></div>
+    <span class="sep"></span><span class="when">${WD[weekday(g.t)].slice(0, 3)}, ${fmtDate(g.t, true)} · <b>${fmtTime(g.m)}</b></span><span class="sep"></span>
+    <div class="role"><span class="av0">${face ? `<img src="${face}" alt="">` : ico('user', 16)}</span><span>${esc(cargo(g))}</span></div>
+    <div class="lvl" title="Capítulo ${ch} de 10 del modo historia"><span>Nivel ${ch}</span><i style="--p:${Math.round(ch * 10)}%"></i></div>
+    <button class="ib" data-a="nf-toggle" title="Notificaciones y tiempo">${ico('alert', 20)}${notif ? `<b>${Math.min(notif, 9)}</b>` : ''}</button></div></div>${notifPanel(g)}`;
 }
+const SCN = { press: 'Rueda de prensa', debate: 'Debate electoral', night: 'Noche electoral', control: 'Sesión de control', bill: 'Congreso', ejec: 'Ejecutiva del partido', talk: 'Reunión privada', consejo: 'Consejo de Ministros', tvv: 'Televisión', rally: 'Mitin', crisisroom: 'Gestión de crisis' };
 
 /** Barra inferior: solo el botón de avanzar día. */
 export function dock(g) {

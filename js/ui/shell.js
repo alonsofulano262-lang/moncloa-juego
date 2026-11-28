@@ -20,7 +20,7 @@ import { startPress } from './scenes/press.js';
 import { startDebateScene } from './scenes/debate.js';
 import { startControl, startBill, startEjecutiva } from './scenes/parl.js';
 import { budgetVote } from '../engine/congress.js';
-import { guidedModal, chapterModal, finalModal } from './guide.js';
+import { guidedModal, chapterModal, finalModal, weekModal } from './guide.js';
 
 const FXL = { pop: 'Popularidad', cred: 'Credibilidad', rep: 'Reputación', mob: 'Movilización', trust: 'Confianza', press: 'Presión mediática', coh: 'Cohesión interna', poll: 'Voto' };
 export const fxChips = fx => Object.entries(FXL).filter(([k]) => fx && Math.abs(fx[k] || 0) >= 0.15).map(([k, l]) => `<span class="fxc ${(k === 'press' ? -fx[k] : fx[k]) > 0 ? 'up' : 'down'}">${l} ${sgn(fx[k], k === 'poll' ? 2 : 1)}</span>`).join('');
@@ -76,6 +76,7 @@ export function modal(g) {
   const p = g.pending[0];
   if (!p) return S.ui.daily ? dailyModal(g) : '';
   if (p.kind === 'capitulo') return chapterModal(g, p);
+  if (p.kind === 'semana') return weekModal(g, p);
   if (p.kind === 'final') return finalModal(g, p);
   if (p.kind === 'guided') return S.ui.gOpen === p.id ? guidedModal(g, p) : '';
   if (p.kind === 'llamada') return callModal(g, p);

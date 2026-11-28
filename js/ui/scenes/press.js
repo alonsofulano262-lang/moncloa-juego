@@ -11,10 +11,10 @@ import { ico } from '../art.js';
 import { fxChips } from '../shell.js';
 
 export const FMT = {
-  rueda: { label: 'Rueda de prensa', bd: 'rueda', n: 5, mins: 55, where: 'Sala de prensa' }, tv: { label: 'Entrevista en televisión', bd: 'plato', n: 7, mins: 70, where: 'Plató de Nacional TV' },
-  larga: { label: 'Entrevista larga en televisión', bd: 'plato', n: 12, mins: 100, where: 'Plató de Nacional TV' },
+  rueda: { label: 'Rueda de prensa', bd: 'rueda', n: 4, mins: 55, where: 'Sala de prensa' }, tv: { label: 'Entrevista en televisión', bd: 'plato', n: 4, mins: 70, where: 'Plató de Nacional TV' },
+  larga: { label: 'Entrevista larga en televisión', bd: 'plato', n: 7, mins: 100, where: 'Plató de Nacional TV' },
   control: { label: 'Sesión de control', bd: 'congreso', n: 4, mins: 90, where: 'Congreso de los Diputados' },
-  radio: { label: 'Entrevista en radio', bd: 'radio', n: 6, mins: 60, where: 'Estudio de Radio Ágora' }, calle: { label: 'Entrevista callejera', bd: 'calle', n: 3, mins: 30, where: 'A pie de calle' },
+  radio: { label: 'Entrevista en radio', bd: 'radio', n: 4, mins: 60, where: 'Estudio de Radio Ágora' }, calle: { label: 'Entrevista callejera', bd: 'calle', n: 3, mins: 30, where: 'A pie de calle' },
   mitin: { label: 'Discurso en el mitin', bd: 'mitin', n: 3, mins: 40, where: 'Pabellón del mitin' },
 };
 
@@ -36,7 +36,7 @@ export function pressView(g) {
     const ol = q.outlet ? OUTLET[q.outlet] : null;
     const sub = `${sc.clar ? `<p class="clar">${esc(sc.clar)}</p>` : ''}${q.type === 'insistencia' ? '<span class="tag">REPREGUNTA</span>' : q.type === 'detalle' ? '<span class="tag">PIDE DETALLES</span>' : q.type === 'ataque' ? '<span class="tag">INSISTE</span>' : ''}`;
     const free = `<textarea data-b="pr.custom" placeholder="O escribe tu propia respuesta…" rows="1">${esc(S.ui.f['pr.custom'] || '')}</textarea>${btn('Responder', 'pr-custom', {}, { cls: 'primary' })}<button class="mini ${sc.timer ? 'on' : ''}" data-a="pr-timer">Temporizador</button>${SPECIALS.filter(([k]) => !(k === 'aclarar' && sc.usedClar)).map(([k, l]) => `<button class="mini" data-a="pr-special" data-k="${k}">${l}</button>`).join('')}${sc.timer ? '<div class="timer"><div id="ptbar" style="width:100%"></div></div>' : ''}`;
-    body = sceneHud({ badge: inst ? 'SESIÓN EN CURSO' : 'EN DIRECTO', kind: inst ? 'inst' : 'direct', venue: `${ico(inst ? 'bld' : 'mic', 15)} ${esc(F.where)}`, chan: esc(q.outletName || ''), right: `Pregunta ${Math.min(sc.i + 1, sc.qs.length)}/${sc.qs.length} <span class="vw">${ico('user', 14)} ${view} M</span>`, who: `<span class="qp">${portrait(q.who, ol?.color || '#667', { size: 30, ring: false })}</span> ${esc(q.who)}${q.hostile > 0.5 ? ' · tono hostil' : ''}`, q: esc(q.text), sub, opts: sc.opts.map((o, i) => ({ a: 'pr-opt', d: { i }, t: esc(o.label) })), free, ticker: esc(last?.title || 'Sin novedades') });
+    body = sceneHud({ badge: inst ? 'SESIÓN EN CURSO' : 'EN DIRECTO', kind: inst ? 'inst' : 'direct', venue: `${ico(inst ? 'bld' : 'mic', 15)} ${esc(F.where)}`, chan: esc(q.outletName || ''), right: `Pregunta ${Math.min(sc.i + 1, sc.qs.length)}/${sc.qs.length} <span class="vw">${ico('user', 14)} ${view} M</span>`, who: `<span class="qp">${portrait(q.who, ol?.color || '#667', { size: 30, ring: false })}</span> ${esc(q.who)}${q.hostile > 0.5 ? ' · tono hostil' : ''}`, q: esc(q.text), sub, opts: sc.opts.map((o, i) => ({ a: 'pr-opt', d: { i }, t: esc(o.label) + (o.trade ? `<span class="trade"><em class="up">▲ ${esc(o.trade.pro)}</em><em class="dn">▼ ${esc(o.trade.con)}</em></span>` : '') })), free, ticker: esc(last?.title || 'Sin novedades') });
   } else if (sc.phase === 'react') {
     const R = sc.res;
     body = `<div class="react"><p class="quote">${esc(trunc(R.quote, 220))}</p><p class="beat">${esc(R.beats[0].text)}</p>
@@ -78,7 +78,7 @@ Object.assign(H, {
   'pr-next': () => act((g, r) => {
     const sc = S.scene;
     const fu = sc.res.end ? null : followUp(g, r, sc.qs[sc.i], sc.res);
-    if (fu && sc.qs.length < 16) sc.qs.splice(sc.i + 1, 0, fu);
+    if (fu && sc.qs.length < FMT[sc.fmt].n + 2) sc.qs.splice(sc.i + 1, 0, fu);
     if (sc.res.end || sc.i + 1 >= sc.qs.length) { sc.phase = 'end'; stopT(); return; }
     sc.i++; sc.phase = 'ask'; sc.clar = null; sc.usedClar = false; sc.opts = optionsFor(g, sc.qs[sc.i], r); sc.t0 = Date.now(); if (sc.timer) startT();
   }),

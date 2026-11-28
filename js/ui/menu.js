@@ -1,4 +1,5 @@
 // Pantalla de inicio: menú principal, asistente de nueva partida, cargar/importar.
+import { ASSETS } from '../data/assets.js';
 import { S, rerender, toast, setSetting, saveNow } from '../state.js';
 import { H } from './core.js';
 import { PARTIES, PRESETS, ATTRS } from '../data/parties.js';
@@ -9,6 +10,7 @@ import { listSaves, getSave, delSave, exportJSON, parseImport, putSave, loadAllG
 import { RA } from './audio.js';
 import { esc, fmtDate, f1, sum, fmtN, R } from '../util.js';
 import { btn, bar, chip } from './components.js';
+import { ico } from './art.js';
 import { faceUrl, PARTY_CHAR } from '../data/characters.js';
 
 const ROLES = [
@@ -31,14 +33,36 @@ export function menuView() {
   return home();
 }
 
+// Pantalla de título: escenarios reales que se suceden con movimiento lento, título tipográfico y menú en texto (sin tarjetas).
+const TITLE_BG = ['despacho_presidencial', 'moncloa_exterior', 'hemiciclo_congreso', 'estudio_noche_electoral'];
+const TITLE_NEWS = ['El Gobierno pierde una votación clave por un solo voto', 'Los socios exigen un gesto antes del viernes', 'Un audio filtrado sacude la ejecutiva', 'Las encuestas dibujan un empate técnico', 'Noche de pactos en el Congreso'];
 function home() {
-  const saves = S.saves;
-  return `<div class="home">
-    <div class="home-hero" style="background:linear-gradient(#050a18b0,#050a18f0),url(assets/backgrounds/despacho_fp.webp) center/cover"><div class="logo">⚖️</div><h1>MONCLOA <em>El precio del poder</em></h1><p>Dirige un partido, gana elecciones, negocia pactos y gobierna desde tu despacho. Tus decisiones —y tus palabras— tienen memoria. <small>Simulación ficticia: las personas y declaraciones del juego son inventadas.</small></p>
-    <div class="home-btns">${saves.length ? btn('▶ Continuar', 'm-load', { id: saves[0].id }, { cls: 'primary big' }) : ''}${btn('✦ Nueva partida', 'm-new', {}, { cls: (saves.length ? '' : 'primary ') + 'big' })}${btn('📂 Cargar / importar', 'm-import', {}, { cls: 'big' })}${btn('📊 Estadísticas', 'm-stats', {}, { cls: 'big' })}${btn('❓ Tutorial', 'm-tut', {}, { cls: 'big' })}${btn('⚙ Configuración', 'm-settings', {}, { cls: 'big' })}${btn('© Créditos', 'm-credits', {}, { cls: 'big' })}</div>
-    <input type="file" id="imp" accept="application/json" hidden></div>
-    <div class="saves"><h3>Partidas guardadas</h3>${saves.length ? saves.map(s => `<div class="save"><i class="dot" style="background:${s.color}"></i><div class="sv"><b>${esc(s.name)}</b><small>${esc(s.party)} · ${roleLabel(s.role)} · ${fmtDate(s.t)} · guardada ${new Date(s.saved).toLocaleString('es-ES')}</small></div>${btn('Continuar', 'm-load', { id: s.id }, { cls: 'primary' })}${btn('⬇', 'm-export', { id: s.id }, { title: 'Exportar' })}${btn('🗑', 'm-del', { id: s.id }, { title: 'Borrar' })}</div>`).join('') : '<p class="muted">Aún no hay partidas. ¡Empieza una!</p>'}</div>
-    <footer class="disc">Juego de ficción. Atributos, encuestas y datos son estimaciones del videojuego, no afirmaciones sobre personas reales. Titulares, redes y escándalos son ficticios y no representan noticias auténticas.</footer></div>`;
+  const saves = S.saves, last = saves[0];
+  const item = (label, a, data = {}, sub = '', ic = 'play') => `<button class="tt-i" data-a="${a}" ${Object.entries(data).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}>${ico(ic, 20)}<span>${label}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+  const faces = ['PSOE', 'PP', 'VOX', 'SUMAR', 'ERC', 'JUNTS', 'PNV', 'BILDU'].map(id => `<img src="assets/characters/ldr_${id.toLowerCase()}_cut.webp" alt="">`).join('');
+  return `<div class="title">
+    <div class="tt-bg">${TITLE_BG.map((k, i) => `<img src="${ASSETS[k]}" alt="" style="animation-delay:${i * 7}s">`).join('')}</div><div class="tt-grade"></div><div class="tt-dust"></div>
+    <div class="tt-left">
+      <div class="tt-mark">${ico('moncloa', 46)}</div>
+      <h1 class="tt-logo">MONCLOA</h1><i class="tt-rule"></i><p class="tt-sub">Simulador político de España</p>
+      <p class="tt-pitch">Empiezas en un despacho pequeño. Llegar a la Moncloa es fácil de decir.</p>
+      <nav class="tt-menu">
+        ${last ? item('Continuar', 'm-load', { id: last.id }, `${esc(last.party)} · ${fmtDate(last.t)}`, 'play') : ''}
+        ${item('Nueva partida', 'm-new', {}, '', last ? 'spark' : 'play')}
+        ${item('Cargar o importar', 'm-import', {}, '', 'folder')}
+        ${item('Cómo se juega', 'm-tut', {}, '', 'book')}
+        ${item('Estadísticas', 'm-stats', {}, '', 'bars')}
+        ${item('Opciones', 'm-settings', {}, '', 'gear')}
+        ${item('Créditos', 'm-credits', {}, '', 'doc')}
+      </nav>
+      <input type="file" id="imp" accept="application/json" hidden>
+      ${saves.length > 1 ? `<div class="tt-saves"><small>OTRAS PARTIDAS</small>${saves.slice(1, 4).map(s => `<div><button class="tt-l" data-a="m-load" data-id="${esc(s.id)}"><i style="background:${s.color}"></i>${esc(s.name)} <em>${esc(s.party)} · ${fmtDate(s.t)}</em></button><button class="tt-x" data-a="m-export" data-id="${esc(s.id)}" title="Exportar">exportar</button><button class="tt-x" data-a="m-del" data-id="${esc(s.id)}" title="Borrar">borrar</button></div>`).join('')}</div>` : ''}
+      ${last ? `<div class="tt-saves one"><button class="tt-x" data-a="m-export" data-id="${esc(last.id)}">exportar la última partida</button><button class="tt-x" data-a="m-del" data-id="${esc(last.id)}">borrarla</button></div>` : ''}
+    </div>
+    <div class="tt-faces">${faces}</div>
+    <div class="tt-tick"><b>ÚLTIMA HORA</b><div><span>${TITLE_NEWS.concat(TITLE_NEWS).map(esc).join('<i>·</i>')}</span></div></div>
+    <footer class="tt-disc">Juego de ficción: personajes inspirados en la política española con declaraciones, encuestas, titulares y escándalos inventados. No representan hechos ni opiniones reales.</footer>
+  </div>`;
 }
 
 function slider(k, l) { const v = Math.round((S.settings[k] ?? 0.8) * 100); return `<label class="set slid"><span><b>${l}</b><small id="o-${k}">${v}%</small></span><input type="range" min="0" max="100" value="${v}" data-a="m-vol" data-k="${k}"></label>`; }

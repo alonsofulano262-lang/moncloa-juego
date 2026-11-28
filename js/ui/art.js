@@ -11,6 +11,7 @@ export const cutUrl = name => (charKey(name) ? null : FACE[name] ? `assets/chara
 export const partyLogo = (id, size = 28) => (LOGOS[id] ? `<img class="plogo" src="assets/hud/logo_${LOGOS[id]}.webp" width="${size}" height="${size}" alt="${esc(id)}">` : '');
 
 const P = {
+  moncloa: 'M3 21h18M5 21V11h14v10M4 11l8-5 8 5M12 3v3M8 14v4M12 14v4M16 14v4', check: 'M5 12l5 5 9-10', minus: 'M5 12h14', door: 'M14 3h6v18h-6M10 8l-4 4 4 4M6 12h11', target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 1v4M12 19v4M1 12h4M19 12h4', folder: 'M3 6h6l2 2h10v11H3z', doc: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h4', hand: 'M3 12l4-4 4 2 4-3 6 5-5 5-3-1-3 2z',
   home: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', flag: 'M5 21V4h11l-2 4 2 4H5', chat: 'M4 4h16v12H8l-4 4z', news: 'M4 5h13v14H4zM17 8h3v9a2 2 0 0 1-2 2M7 9h7M7 13h7',
   scale: 'M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z', mega: 'M3 10v4h4l8 4V6L7 10zM18 9a4 4 0 0 1 0 6', map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
   chart: 'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3', users: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a2.5 2.5 0 1 0 0-5M17 15c3 0 4 2 4 5',
@@ -31,6 +32,10 @@ export function portrait(name, color = '#556', { size = 64, mood = 0, ring = tru
   if (faceUrl(name)) return `<span class="pt photo" style="width:${size}px;height:${size}px;${ring ? `border:2px solid ${color}` : ''}"><img src="${faceUrl(name)}" alt="${esc(name)}" width="${size}" height="${size}"></span>`;
   if (FACE[name]) return `<span class="pt photo" style="width:${size}px;height:${size}px;${ring ? `border:2px solid ${color}` : ''}"><img src="assets/characters/${FACE[name]}.webp" alt="${esc(name)}" width="${size}" height="${size}"></span>`;
   if (NPC_COUNT > 0) return `<span class="pt photo" style="width:${size}px;height:${size}px;${ring ? `border:2px solid ${color}` : ''}"><img src="assets/characters/npc_${hash(String(name)) % NPC_COUNT}.webp" alt="" width="${size}" height="${size}"></span>`;
+  // Sin fotografía: monograma sobrio (iniciales) en lugar de una cara dibujada.
+  const ini = String(name).replace(/^(p:|adv:|press:)/, '').split(/\s+/).filter(w => w.length > 2 || /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '·';
+  return `<span class="pt mono" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.36)}px;${ring ? `box-shadow:0 0 0 2px ${color}` : ''}">${esc(ini)}</span>`;
+  // eslint-disable-next-line no-unreachable
   const h = hash(String(name));
   const skin = SKIN[h % 5], hair = HAIR[(h >> 3) % 6], st = (h >> 6) % 4, gl = (h >> 9) % 5 === 0, fem = (h >> 11) % 2 === 0 && st !== 1;
   const mouth = `M24 44 Q32 ${46 + mood * 5} 40 44`;

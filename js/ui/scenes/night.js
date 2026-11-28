@@ -8,6 +8,7 @@ import { applyFx, leaderName, rankOf } from '../../engine/model.js';
 import { hemicycle, seatItems, bar, btn, backdrop, avatar, tileMap } from '../components.js';
 import { hemiOrder } from '../../data/parties.js';
 import { fxChips } from '../shell.js';
+import { portrait } from '../art.js';
 
 let timer = null;
 const stop = () => { clearInterval(timer); timer = null; };
@@ -35,6 +36,14 @@ function tick() {
   rerenderOverlay();
 }
 const rerenderOverlay = () => rerender();
+
+/** Reacciones en las sedes: los líderes de los partidos principales según cómo les va el escrutinio. */
+function reactions(g, pa, sc) {
+  const ids = Object.keys(pa.seats).filter(k => (pa.seats[k] || 0) > 0).sort((a, b) => pa.seats[b] - pa.seats[a]).slice(0, 5);
+  if (!ids.includes(g.pid) && (pa.seats[g.pid] || 0) >= 0) ids.splice(4, 1, g.pid);
+  const mood = d => (d >= 8 ? ['euforia', 'Euforia en la sede'] : d >= 2 ? ['bien', 'Sonrisas contenidas'] : d > -3 ? ['espera', 'Expectación'] : d > -10 ? ['mal', 'Caras serias'] : ['hundido', 'Silencio en la sede']);
+  return `<div class="n-reac">${ids.map((k, i) => { const d = (pa.seats[k] || 0) - g.parties[k].seats, [m, l] = mood(d); return `<div class="nr ${m} ${k === g.pid ? 'me' : ''}" style="--c:${g.defs[k].color};animation-delay:${i * 0.08}s">${portrait(leaderName(g, k), g.defs[k].color, { size: 74, mood: Math.max(-1, Math.min(1, d / 10)) })}<div><b>${esc(g.defs[k].short)}${k === g.pid ? ' · TU SEDE' : ''}</b><small>${esc(l)}</small><em class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : ''}${d} escaños</em></div></div>`; }).join('')}</div>`;
+}
 
 export function nightView(g) {
   const sc = S.scene, res = sc.res;
@@ -69,7 +78,7 @@ export function nightView(g) {
   const sub = leader && sc.phase !== 'cierre' ? `${leaderName(g, leader)} ${maj ? 'podría gobernar en solitario' : 'podría formar gobierno'} · simulación ficticia` : 'Simulación ficticia: nada de esto es una noticia real';
   return `<div class="scene night sh">${backdrop('noche', g.defs[g.pid].color)}<div class="sc-ui"><div class="sh-top"><span class="sh-badge direct"><i></i>NOCHE ELECTORAL</span><span class="sh-venue">${fmtDate(g.t)}</span><span class="sh-r">Escrutinio: ${pctC}%</span></div>
    <div class="n-grid"><div><div class="nmap">${tileMap(g, p => (win[p.id] ? g.defs[win[p.id]].color : '#26304f'), { label: p => p.n.replace('Illes ', '').slice(0, 3).toUpperCase(), sub: () => '' })}</div></div><div>${right}${fin}<div class="n-hemi">${hemicycle(seatItems(g, pa.seats), { center: sc.phase === 'cierre' ? '350 escaños' : sc.phase === 'final' ? 'Resultado final' : 'Proyección' })}</div></div></div>
-   <div class="nlower"><h2>${esc(head)}</h2><p>${esc(sub)}</p></div></div></div>`;
+   <div class="nlower"><h2>${esc(head)}</h2><p>${esc(sub)}</p></div>${sc.phase === 'cierre' ? `<div class="n-count"><small>CIERRE DE LOS COLEGIOS</small><b>20:00</b><span>Los primeros datos llegan en segundos</span></div>` : `<div class="n-prog"><i style="width:${pctC}%"></i></div>${reactions(g, pa, sc)}`}</div></div>`;
 }
 
 Object.assign(H, {

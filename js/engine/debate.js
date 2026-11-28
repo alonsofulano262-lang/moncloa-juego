@@ -13,6 +13,13 @@ export const FORMATS = {
   entrevista: { label: 'Entrevista electoral', n: 1, viewers: 3.5, desc: 'Un entrevistador y mucho tiempo en pantalla.' },
 };
 const TONE_SC = { firme: 0.6, empatico: 0.45, ataque: 0.5, datos: 0.6, humor: 0.4, acuerdo: 0.3, contradiccion: 0.9, pregunta: 0.45, evasivo: -0.55 };
+// Ventaja / riesgo orientativo de cada tipo de intervención (ninguna es siempre la correcta: el resultado depende del tema, del rival y del azar).
+export const DTRADE = {
+  firme: { pro: 'Transmite solidez', con: 'Puede sonar a programa leído' }, datos: { pro: 'Suena riguroso', con: 'Frío si la sala está caliente' },
+  empatico: { pro: 'Conecta con quien mira en casa', con: 'Blando ante un ataque' }, ataque: { pro: 'Moviliza a los tuyos', con: 'Riesgo de abucheos y titulares' },
+  pregunta: { pro: 'Puede hacer titubear al rival', con: 'Si responde bien, te deja en evidencia' }, acuerdo: { pro: 'Atrae al votante moderado', con: 'Puntúa poco en el cara a cara' },
+  humor: { pro: 'Puede hacerse viral', con: 'Impredecible: puede salir muy mal' },
+};
 const VARI = { humor: 0.85, ataque: 0.6, contradiccion: 0.5 };
 
 const RIV = {
@@ -35,11 +42,18 @@ export function startDebate(g, r, { format = 'dos', secs = 30, rounds = 4, rival
   const hot = Object.entries(g.issues).sort((a, b) => b[1].sal - a[1].sal).map(x => x[0]);
   const topics = [...new Set([...hot.slice(0, 3), r.pick(TOPIC_IDS)])].slice(0, rounds);
   const scores = { [g.pid]: 0 }; rivals.forEach(id => (scores[id] = 0));
-  return { format, F, rivals, topics, idx: 0, step: 'q', scores, log: [], audience: 50, secs, rounds: topics.length, round: null, fx: [], contrUsed: [], viewers: F.viewers };
+  return { format, F, rivals, topics, idx: 0, step: 'q', scores, log: [], audience: 50, secs, rounds: topics.length, round: null, fx: [], contrUsed: [], viewers: F.viewers, surprise: r.chance(0.7) ? 1 + Math.floor(r.next() * Math.max(1, topics.length - 1)) : -1 };
 }
 
+const SURPRISE = [
+  'Antes de seguir, una pregunta que no estaba en el guion: ¿ha cambiado usted de opinión sobre {topic} desde la última campaña?',
+  'Fuera de bloque: un espectador nos escribe que nadie le ha explicado qué pasará con {topic} en su barrio. ¿Qué le dice, mirándole a los ojos?',
+  'Les interrumpo: acaba de llegar a la redacción un dato nuevo sobre {topic}. ¿Lo conocían? ¿Cambia algo de lo que proponen?',
+  'Pregunta rápida, sí o no, y luego explíquese: ¿pactaría con su rival en {topic}?',
+];
 export function moderatorLine(g, st) {
   const t = TOPIC[st.topics[st.idx]];
+  if (st.surprise === st.idx) return fill(SURPRISE[(st.topics.length + st.idx + (g.t % 4)) % SURPRISE.length], { topic: t.label });
   return fill(MOD[Math.min(st.idx, MOD.length - 1)], { topic: t.label, s: st.secs });
 }
 
@@ -55,7 +69,7 @@ export function debateOptions(g, st, r) {
   if (g.contr.some(c => !c.resolved) || r.chance(0.35)) opts.push({ tone: 'pregunta', label: `Le hago una pregunta directa sobre ${T.label}: ¿cuánto cuesta lo que propone y de dónde sale el dinero?`, target: st.rivals[0] });
   if (st.rivals.length) opts.push({ tone: 'acuerdo', label: `Ofrezco un pacto de Estado sobre ${T.label}: sentémonos tras las elecciones, sea cual sea el resultado.` });
   if (r.chance(0.4)) opts.push({ tone: 'humor', label: `Me van a permitir un poco de humor: sobre ${T.label} llevamos tantas promesas que ya hay un meme para cada una.` });
-  return r.shuffle(opts).slice(0, 5);
+  return r.shuffle(opts).slice(0, 4).map(o => ({ ...o, trade: DTRADE[o.tone] }));
 }
 
 function rivalLine(g, r, rid, topic, st, hint = null) {

@@ -13,6 +13,7 @@ import { cargo } from '../hud.js';
 import { openTalkScene } from '../scenes/talk.js';
 import { ADVISOR_LINES } from '../../data/content.js';
 import { TOPIC } from '../../data/topics.js';
+import { challengeNow } from '../../engine/week.js';
 
 // Cada despacho: imagen y posición del centro (%) y tamaño (% de ancho, alto) de cada objeto sobre la foto.
 const OFFICES = {
@@ -44,7 +45,9 @@ export function deskView(g) {
   const O0 = OFFICES[officeOf(g)];
   if (S.ui.intro && !S.ui.introT) S.ui.introT = setTimeout(() => { S.ui.intro = false; S.ui.introT = null; rerender(); }, 1700);
   const back = S.ui.pcMenu ? `<button class="stg-back" data-a="ob-close">${ico('home', 15)} Volver al despacho</button>` : '';
-  return `<div class="desk three">${S.ui.intro ? `<div class="deskintro"><small>${esc(cargo(g))}</small><h1>${esc(O0.n)}</h1></div>` : ''}${back}</div>`;
+  const wk = S.ui.pcMenu ? null : challengeNow(g);
+  const chip = wk ? `<div class="wkchip"><small>RETO DE LA SEMANA</small>${esc(wk.t)} <em>· ${wk.left > 1 ? `quedan ${wk.left} días` : 'último día'}</em><i style="--p:${Math.round(wk.p * 100)}%"></i></div>` : '';
+  return `<div class="desk three">${S.ui.intro ? `<div class="deskintro"><small>${esc(cargo(g))}</small><h1>${esc(O0.n)}</h1></div>` : ''}${back}${chip}</div>`;
 }
 
 /** Informes (documentos sobre la mesa): indicadores de imagen y reputación. */

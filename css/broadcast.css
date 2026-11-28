@@ -1,0 +1,92 @@
+/* ===== Realización televisiva del debate: cámara con planos, rótulos, reacciones del público ===== */
+.scene.bc{position:absolute;inset:0;overflow:hidden;background:#04060d;color:#fff;font-family:inherit}
+.bc-view{position:absolute;inset:0;overflow:hidden}
+.bc-set{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 2.41));aspect-ratio:554/230;translate:-50% -50%;
+  transform-origin:var(--ox,50%) var(--oy,50%);transform:translate(calc(50% - var(--ox,50%)),calc(50% - var(--oy,50%))) scale(var(--z,1));
+  transition:transform 1.1s cubic-bezier(.65,0,.25,1),transform-origin 1.1s cubic-bezier(.65,0,.25,1)}
+.bc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) brightness(.92);transition:filter .9s}
+.shot-close .bc-bg{filter:blur(3px) saturate(1.15) brightness(.75)}
+.shot-mid .bc-bg{filter:blur(1px) saturate(1.1) brightness(.85)}
+.bc-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 45%,#000a 100%),linear-gradient(transparent 55%,#02040bdd 100%)}
+/* candidatos tras el atril: solo se ve la parte por encima de la tapa */
+.bc-pod{position:absolute;top:0;height:57.6%;width:16%;translate:-50% 0;overflow:hidden;pointer-events:none}
+.bc-fig{position:absolute;left:50%;bottom:-42%;height:70%;translate:-50% 0;display:flex;align-items:flex-end}
+.bc-fig .char{--h:100%!important;height:100%}
+.bc-fig .char .cimg{filter:drop-shadow(0 0 1px #0008) drop-shadow(0 6px 10px #0009) brightness(.96)}
+.bc-pod.talking .bc-fig .char .cimg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 60%,transparent)) brightness(1.06)}
+.bc-noimg{height:60%;display:flex;align-items:flex-end}
+.bc-plate{position:absolute;left:50%;bottom:0;translate:-50% 0;font:800 .5vw/1 system-ui;letter-spacing:.06em;padding:.25vw .5vw;background:var(--c);border-radius:2px;opacity:.9}
+/* barra superior */
+.bc-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;padding:18px 26px;background:linear-gradient(#000c,transparent);z-index:3}
+.bc-live{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 system-ui;letter-spacing:.14em;background:#d61f2c;padding:7px 11px;border-radius:3px}
+.bc-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:bcblink 1.2s infinite}
+@keyframes bcblink{50%{opacity:.2}}
+.bc-fmt{font:600 14px/1.2 system-ui;opacity:.9;text-transform:none}
+.bc-aud{margin-left:auto;display:flex;align-items:center;gap:10px;font:700 12px system-ui}
+.bc-aud small{letter-spacing:.14em;opacity:.7}.bc-aud b{font-size:20px;min-width:52px;text-align:right}
+.bc-aud i{width:180px;height:6px;background:#ffffff22;border-radius:3px;position:relative;overflow:hidden}
+.bc-aud i:after{content:"";position:absolute;inset:0;width:var(--p);background:linear-gradient(90deg,#e5484d,#f5c542 45%,#30c46b);transition:width 1s}
+/* reacción del público */
+.bc-react{position:absolute;left:50%;top:16%;translate:-50% 0;z-index:3;font:900 clamp(18px,2.2vw,34px)/1 system-ui;letter-spacing:.12em;padding:12px 22px;border-radius:4px;background:#000a;backdrop-filter:blur(6px);animation:bcpop 2.8s ease-out forwards;white-space:nowrap}
+.bc-react.aplausos{color:#4ade80;border-bottom:3px solid #4ade80}.bc-react.aprobacion{color:#a3e635;border-bottom:3px solid #a3e635}.bc-react.silencio{color:#cbd5e1;border-bottom:3px solid #64748b}
+.bc-react.murmullos{color:#fbbf24;border-bottom:3px solid #fbbf24}.bc-react.abucheos{color:#f87171;border-bottom:3px solid #f87171;animation:bcpop 2.8s ease-out forwards,bcshake .35s 2}
+@keyframes bcpop{0%{opacity:0;scale:.8}10%{opacity:1;scale:1.05}18%{scale:1}80%{opacity:1}100%{opacity:.0;translate:-50% -14px}}
+@keyframes bcshake{25%{rotate:-1deg}75%{rotate:1deg}}
+.bc-tension{position:absolute;left:50%;top:24%;translate:-50% 0;z-index:3;font:800 13px system-ui;letter-spacing:.18em;color:#fff;background:#b91c1c;padding:7px 14px;animation:bcblink .8s 4}
+.shot-close .bc-view{animation:bccut .35s ease-out}
+@keyframes bccut{from{filter:brightness(2.2)}to{filter:none}}
+/* redes en directo */
+.bc-feed{position:absolute;right:22px;top:76px;width:300px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.bc-feed small{font:800 10px system-ui;letter-spacing:.18em;opacity:.6}
+.bc-feed p{margin:0;font:13px/1.35 system-ui;background:#0b1020cc;border-left:3px solid #64748b;padding:7px 10px;border-radius:3px;animation:bcin .5s both}
+.bc-feed p.pos{border-color:#30c46b}.bc-feed p.neg{border-color:#e5484d}.bc-feed b{color:#93c5fd;font-weight:700;margin-right:4px}
+@keyframes bcin{from{opacity:0;translate:16px 0}}
+/* parte inferior: rótulo + opciones */
+.bc-bottom{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 4vw 26px;display:flex;flex-direction:column;gap:14px}
+.bc-l3{max-width:980px;align-self:center;width:100%;background:linear-gradient(90deg,#0a0f1ef2,#0a0f1ecc);border-left:6px solid var(--c,#7c5cff);padding:12px 18px 14px;animation:bcl3 .5s cubic-bezier(.2,.9,.2,1) both}
+.bc-l3.mod{--c:#7c5cff}.bc-l3.surprise{--c:#f5c542;box-shadow:0 0 0 1px #f5c54255,0 0 40px #f5c54222}
+.bc-l3 small{font:800 11px system-ui;letter-spacing:.16em;color:color-mix(in srgb,var(--c) 70%,#fff)}
+.bc-l3 p{margin:4px 0 0;font:700 clamp(16px,1.35vw,21px)/1.35 system-ui}
+.bc-l3 .you{display:block;margin-top:8px;font:13px/1.4 system-ui;opacity:.65}
+.bc-l3 .more{display:block;margin-top:4px;font:13px/1.4 system-ui;opacity:.85;border-left:3px solid var(--c);padding-left:8px}
+@keyframes bcl3{from{opacity:0;translate:-30px 0}}
+.bc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:980px;width:100%;align-self:center}
+.bc-opts.rep h4{grid-column:1/-1;margin:0;font:800 11px system-ui;letter-spacing:.16em;opacity:.7}
+.bc-o{display:grid;grid-template-columns:28px 1fr;gap:2px 10px;text-align:left;background:#0b1224e6;border:1px solid #ffffff1c;border-radius:4px;color:#fff;padding:11px 14px;cursor:pointer;transition:background .15s,border-color .15s,translate .15s;animation:bcin .4s both}
+.bc-o:nth-child(2){animation-delay:.06s}.bc-o:nth-child(3){animation-delay:.12s}.bc-o:nth-child(4){animation-delay:.18s}
+.bc-o:hover{background:#16224a;border-color:#7c5cff;translate:0 -2px}
+.bc-o>b{grid-row:span 2;align-self:center;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#ffffff14;font:800 13px system-ui}
+.bc-o span{font:14px/1.4 system-ui}
+.bc-o em{grid-column:2;font:600 11.5px/1.3 system-ui;font-style:normal;display:inline}.bc-o em.up{color:#6ee7a0}.bc-o em.dn{color:#fca5a5}
+.bc-o em.up+em.dn{margin-left:0}
+.bc-o:has(em){grid-template-rows:auto auto auto}
+.bc-free{max-width:980px;width:100%;align-self:center;display:flex;gap:10px;align-items:center}
+.bc-free textarea{flex:1;background:#0b1224cc;border:1px solid #ffffff1c;border-radius:4px;color:#fff;padding:9px 12px;font:14px system-ui;resize:none}
+.bc-timer{width:150px;height:6px;background:#ffffff1a;border-radius:3px;position:relative}
+.bc-timer div{height:100%;background:#e5484d;border-radius:3px;transition:width .25s linear}
+.bc-timer span{position:absolute;right:0;top:9px;font:11px system-ui;opacity:.7}
+/* final: sondeo + titulares */
+.bc-end{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1100px;width:100%;align-self:center;background:#070b18e8;border-top:3px solid #7c5cff;padding:18px 22px}
+.bc-end h3{margin:0 0 10px;font:800 12px system-ui;letter-spacing:.14em;opacity:.75;text-transform:uppercase}
+.bc-pr{display:grid;grid-template-columns:200px 1fr 60px;align-items:center;gap:10px;margin:7px 0;font:600 14px system-ui;animation:bcin .5s both}
+.bc-pr i{height:12px;background:#ffffff14;border-radius:2px;position:relative;overflow:hidden}
+.bc-pr i:after{content:"";position:absolute;inset:0;width:var(--p);background:var(--c);animation:bcgrow 1.4s cubic-bezier(.2,.9,.2,1) both}
+@keyframes bcgrow{from{width:0}}
+.bc-h{border-left:4px solid var(--c);background:#ffffff08;padding:8px 12px;margin-bottom:8px;animation:bcin .5s both}
+.bc-h small{display:block;font:700 10.5px system-ui;letter-spacing:.08em;opacity:.6;text-transform:uppercase}.bc-h b{font:800 15px/1.3 Georgia,serif}
+.bc-heads .btn{margin-top:8px}
+.bc-fic{position:absolute;left:26px;bottom:6px;font:10.5px system-ui;opacity:.45;z-index:3}
+@media (max-width:900px){.bc-opts,.bc-end{grid-template-columns:1fr}.bc-feed{display:none}.bc-pr{grid-template-columns:120px 1fr 50px}}
+body.noanim .bc-set{transition:none}
+
+/* ===== Ventaja / inconveniente en respuestas de entrevistas ===== */
+.sh-o .trade{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px}
+.sh-o .trade em{font:600 11.5px/1.3 system-ui;font-style:normal}.sh-o .trade em.up{color:#6ee7a0}.sh-o .trade em.dn{color:#fca5a5}
+.sh-o span{display:block}
+.shot-close .bc-react{left:26px;top:76px;translate:none;font-size:clamp(15px,1.5vw,22px)}
+.shot-close .bc-tension{left:26px;top:130px;translate:none}
+.shot-close .bc-plate{opacity:0}
+/* figura centrada en su atril sin depender del ancho intrínseco */
+.bc-fig{left:0!important;right:0;width:auto;translate:none!important}
+.bc-fig .char,.bc-fig .char .rig{position:absolute!important;inset:0!important;width:auto!important;height:auto!important}
+.bc-fig .char .cimg{position:absolute!important;left:50%;bottom:0;height:100%!important;width:auto!important;max-width:none;translate:-50% 0}

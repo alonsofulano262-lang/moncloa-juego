@@ -15,6 +15,8 @@ import { runAgendaItem } from './shell.js';
 import { agendaView } from './views/resto.js';
 import { ico } from './art.js';
 import { RA } from './audio.js';
+import { CHALLENGES } from '../engine/week.js';
+import { fxChips } from './shell.js';
 
 const LABEL = { control: 'Acudir a la sesión de control', votacion: 'Acudir al Congreso', ejecutiva: 'Reunir a la ejecutiva', entrevista: 'Comenzar entrevista', debate: 'Participar en el debate' };
 const ICON = { control: 'scale', votacion: 'scale', ejecutiva: 'users', entrevista: 'mic', debate: 'mic' };
@@ -42,7 +44,7 @@ export function ovKind(g) {
   if (S.ui.result) return 'dec';
   if (!p) return S.ui.daily ? 'dec' : '';
   if (p.kind === 'llamada') return 'clear';
-  if (p.kind === 'capitulo' || p.kind === 'final') return 'full';
+  if (p.kind === 'capitulo' || p.kind === 'final' || p.kind === 'semana') return 'full';
   return ['evento', 'agenda', 'pacto', 'saga', 'noticia', 'guided', 'presupuestos'].includes(p.kind) ? 'dec' : '';
 }
 
@@ -82,6 +84,19 @@ export function finalModal(g, p) {
    <div class="cc-btns"><button class="cc-go" data-a="end-free">Seguir en modo libre ▸</button><button class="cc-go alt" data-a="end-new">Nueva partida</button></div><em>Resumen generado con las estadísticas reales de tu partida. Escena de ficción.</em></div></div>`;
 }
 
+// ---------- tarjeta semanal: balance, reto y lo que viene ----------
+const sgn = v => (v >= 0 ? '+' : '−') + f1(Math.abs(v)).replace('.', ',');
+export function weekModal(g, p) {
+  const C = CHALLENGES[p.ch], S0 = p.sum, R = p.res;
+  return `<div class="wkcard"><div class="wk-bg"><img src="${ASSETS.redaccion_noche || ASSETS.despacho_fp}" alt=""></div><div class="wk-in">
+    <small class="wk-n">LUNES · SEMANA ${p.n}</small><h1>${S0.dPoll >= 0.4 ? 'Vas hacia arriba' : S0.dPoll <= -0.4 ? 'La semana se te ha torcido' : 'Todo sigue en el aire'}</h1>
+    <div class="wk-row"><div><small>Encuesta</small><b>${f1(S0.poll).replace('.', ',')}%</b><em class="${S0.dPoll >= 0 ? 'up' : 'dn'}">${sgn(S0.dPoll)}</em></div><div><small>Popularidad</small><b>${Math.round(g.player.pop)}</b><em class="${S0.dPop >= 0 ? 'up' : 'dn'}">${sgn(S0.dPop)}</em></div>${S0.head ? `<div class="wk-head"><small>Lo más comentado</small><b>${esc(S0.head)}</b></div>` : ''}</div>
+    ${R ? `<div class="wk-res ${R.ok ? 'ok' : 'ko'}"><small>RETO DE LA SEMANA PASADA</small><b>${R.ok ? '✓' : '✗'} ${esc(R.t)}</b><span>${esc(R.txt)}</span><div class="fxs">${fxChips(R.fx)}</div></div>` : ''}
+    <div class="wk-cols"><div class="wk-next"><small>LA SEMANA QUE VIENE</small>${p.tz.map((x, i) => `<p style="animation-delay:${0.5 + i * 0.25}s">${ico(x.k, 16)}<span>${esc(x.t)}</span></p>`).join('') || '<p>Semana sin citas fijas: tú marcas la agenda.</p>'}</div>
+    <div class="wk-ch"><small>TU RETO PARA ESTA SEMANA</small><b>${esc(C.t(g))}</b><span>Si lo consigues: ${esc(C.winTxt.toLowerCase())}. Si no: ${esc(C.loseTxt.toLowerCase())}.</span></div></div>
+    <button class="cc-go" data-a="wk-ok">Empezar la semana ▸</button></div></div>`;
+}
+
 // ---------- vistas integradas en los objetos ----------
 export function decisionesView(g) {
   const c = chapterInfo(g), goals = goalsOf(g), pend = g.pending.filter(p => p.kind !== 'capitulo' && p.kind !== 'final');
@@ -109,6 +124,7 @@ Object.assign(H, {
     const t0 = g.t; let n = 0; while (!g.pending.length && g.t - t0 < 3 && n++ < 40) advance(g, r, 240);
   }),
   'cx-agenda': d => act((g, r) => { const it = g.agenda.find(a => a.id === d.id); if (it && !it.done) { it.done = true; runAgendaItem(g, r, it); } }),
+  'wk-ok': () => act(g => { const i = g.pending.findIndex(x => x.kind === 'semana'); if (i >= 0) g.pending.splice(i, 1); sfx('whoosh', 0.25); }),
   'ch-ok': () => act(g => { const p = g.pending.findIndex(x => x.kind === 'capitulo'); if (p >= 0) g.pending.splice(p, 1); sfx('whoosh', 0.25); }),
   'end-free': () => act(g => { const p = g.pending.findIndex(x => x.kind === 'final'); if (p >= 0) g.pending.splice(p, 1); arcOf(g).free = true; }),
   'end-new': () => H['g-exit'](),

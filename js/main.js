@@ -30,6 +30,7 @@ import { probeModels, mountModels, initParallax } from './ui/characters.js';
 import { exportJSON } from './storage.js';
 import { fmtN } from './util.js';
 import { esc } from './util.js';
+import { iconize } from './ui/icons.js';
 
 import { escenaView, actividadesView } from './ui/views/escena.js';
 import { inicioView } from './ui/views/inicio.js';
@@ -57,9 +58,10 @@ function typewriter(root) {
 
 function setHTML(el, html, keepScroll = false) {
   if (el._h === html) return false;
+  const raw = html; html = iconize(html);
   const sc = keepScroll ? el.scrollTop : 0;
   const act0 = document.activeElement, bind = act0?.dataset?.b, selS = act0?.selectionStart, selE = act0?.selectionEnd;
-  el.innerHTML = html; el._h = html;
+  el.innerHTML = html; el._h = raw;
   if (keepScroll) el.scrollTop = sc;
   if (bind) { const n = el.querySelector(`[data-b="${bind}"]`); if (n) { n.focus(); try { n.setSelectionRange(selS, selE); } catch (e) { /* no aplica */ } } }
   return true;
@@ -136,7 +138,7 @@ export function render() {
     Stage.sync(g, { office: officeOf(g), loc: loc3, guided: gwho ? { id: gpn.id, name: gwho.name, color: gwho.color, say: GUIDED[gpn.gid].title(g) } : null, zoom: pn ? pn.obj : S.ui.pcMenu ? 'pc' : null, pcMenu: S.ui.pcMenu });
     setHTML($('rail'), rail(g), true);
     let ov = '';
-    if (S.scene) { try { ov = `<div class="ov sc ${S.settings.anim ? 'in' : ''}">${SCENES[S.scene.kind](g)}</div>`; } catch (e) { console.error(e); ov = `<div class="ov"><div class="card"><h2>Error en la escena</h2><p>${esc(e.message)}</p><button class="btn" data-a="sc-abort">Cerrar escena</button></div></div>`; } }
+    if (S.scene) { const freshSc = S.ui.lastScene !== S.scene; S.ui.lastScene = S.scene; try { ov = `<div class="ov sc ${S.settings.anim && freshSc ? 'in' : 'still'}">${SCENES[S.scene.kind](g)}</div>`; } catch (e) { console.error(e); ov = `<div class="ov"><div class="card"><h2>Error en la escena</h2><p>${esc(e.message)}</p><button class="btn" data-a="sc-abort">Cerrar escena</button></div></div>`; } }
     else { const m = modal(g); if (m) ov = `<div class="ov ${ovKind(g)} ${S.settings.anim ? 'in' : ''}">${m}</div>`; }
     if (S.ui.breaking && !S.scene && !S.ui.phoneOpen) ov += breakingNews(g);
     ov += transitionOverlay();

@@ -39,7 +39,7 @@ export function toast(text, kind = 'info') {
   const box = document.getElementById('toasts');
   if (!box) return;
   const el = document.createElement('div');
-  el.className = 'toast ' + kind; el.textContent = text;
+  el.className = 'toast ' + kind; el.textContent = String(text).replace(/^[☀-➿\u{1F300}-\u{1FAFF}]️?\s*/u, '');
   box.append(el);
   setTimeout(() => el.classList.add('out'), 4200);
   setTimeout(() => el.remove(), 4800);
