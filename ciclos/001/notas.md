@@ -22,3 +22,7 @@ quedan dentro del ruido de las partidas aleatorias).
   no medido con una persona real.
 - `sg-opt` interceptado a veces por `.trans` (transición a pantalla completa): revisar que no tape botones.
 - No se ha atacado aún el % de "Continuar" (0,53): siguiente ciclo, consecuencias visibles tras decidir.
+
+## Relanzado
+check_stop.sh devolvió 0 (1 de 2 ciclos hechos), pero la herramienta fire_trigger fue DENEGADA por el clasificador de permisos
+al intentar relanzar "Ciclo autónomo · MONCLOA". No se relanzó; el siguiente ciclo debe lanzarse a mano.
