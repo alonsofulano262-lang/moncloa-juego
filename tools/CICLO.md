@@ -34,7 +34,8 @@ Escribe `ciclos/NNN/notas.md` (qué se midió, qué se cambió, resultado, pendi
 `00_menu.png`, `final.png` y `stuck.png` de cada ejecución. Commit(s) en español, `git push -u origin ciclo/NNN-...`.
 Nunca push a `main`.
 
-## 5. Siguiente ciclo
-Vuelve a ejecutar `bash tools/bot/check_stop.sh`. Solo si devuelve 0, lanza el siguiente ciclo llamando a la
-herramienta `fire_trigger` con el trigger que te ejecuta (nombre: "Ciclo autónomo · MONCLOA"; usa `list_triggers`
-para obtener su id). Si devuelve 1, termina e informa. Informe final breve: rama, veredicto y si relanzaste.
+## 5. Siguiente ciclo (dentro de la MISMA sesión)
+La plataforma deniega que un ciclo se relance a sí mismo con `fire_trigger`, así que NO lo uses. En su lugar, al terminar
+el paso 4 ejecuta otra vez `bash tools/bot/check_stop.sh`. Si devuelve 0, empieza inmediatamente el ciclo siguiente en esta
+misma sesión (vuelve al paso 0.3 partiendo de la rama del ciclo recién subido). Repite hasta que devuelva 1 (STOP o máximo
+de ciclos en `ciclos/MAX`). Si devuelve 1, termina. Informe final breve: ramas creadas, veredictos y motivo de parada.
