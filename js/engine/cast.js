@@ -165,8 +165,27 @@ export function resolveCast(g, r, p, i) {
   return { title: p.title, text: o.res, fx: o.fx || {} };
 }
 
+// Publicaciones propias: cada personaje escribe sobre algo concreto que recuerda de los últimos días, con su tono.
+const slug = n => '@' + n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]+/g, '_').replace(/^_|_$/g, '').slice(0, 18);
+function castPosts(g, r) {
+  if (!g.feed) return;
+  const fresh = people(g).filter(c => c.mem.length && g.t - c.mem[c.mem.length - 1].t <= 3 && g.t - (c.last.post ?? -99) >= 5 && c.kind !== 'adv');
+  if (!fresh.length) return;
+  const c = fresh.sort((a, b) => Math.abs(b.mem[b.mem.length - 1].d) - Math.abs(a.mem[a.mem.length - 1].d))[0];
+  const m = c.mem[c.mem.length - 1], me = g.defs[g.pid].short, P = g.player.name;
+  const quote = m.text.replace(/^Ante «(.+?)», elegiste «(.+?)»$/, '$2').replace(/^Incumpliste tu promesa: /, '');
+  let text, s;
+  if (c.kind === 'leader') {
+    if (m.d < 0) { s = -1; text = r.pick([`${P} prometió ${quote.toLowerCase()} y aquí seguimos esperando. Así no se gobierna.`, `Hay quien firma una cosa y hace otra. Lo de ${me} esta semana lo explica todo.`, `Tomamos nota. Cuando ${me} necesite nuestros votos, recordaremos esto.`]); }
+    else { s = 1; text = r.pick([`Buena reunión con ${P}. Diferencias, muchas; voluntad de acuerdo, también.`, `Cuando hay respeto se puede hablar. Seguiremos trabajando, con nuestras prioridades por delante.`]); }
+  } else if (c.kind === 'rival') { s = -1; text = r.pick([`Liderar no es mandar. El partido merece debatir el rumbo, no recibir órdenes.`, `Muchos compañeros me escriben estos días. No estamos solos.`, `Respeto a ${P}, pero los datos son tozudos. Hace falta un cambio.`]); }
+  else { s = m.d >= 0 ? 1 : 0; text = m.d >= 0 ? r.pick([`Orgullo de equipo. ${me} da la cara cuando toca.`, `Así se hace: escuchar, decidir y explicar. Seguimos.`]) : r.pick([`Hay semanas difíciles. Toca hablar menos y trabajar más.`, `En política las formas también importan. Lo hablaremos dentro.`]); }
+  c.last.post = g.t;
+  g.feed.unshift({ id: uid(), t: g.t, m: r.int(540, 1260), persona: c.kind === 'leader' ? 'rival' : 'politico', name: c.name, handle: slug(c.name), text, likes: Math.round(200 + (c.comm || 50) * 40 * (0.6 + r.next())), sentiment: s, verified: true, cast: c.id });
+}
+
 export function castTick(g, r) {
-  const C = castOf(g); absorb(g, C);
+  const C = castOf(g); absorb(g, C); castPosts(g, r);
   // la ejecutiva sigue la marea: popularidad y cohesión mueven su opinión poco a poco
   for (const c of people(g)) if (c.kind === 'exec') c.op = clamp(c.op + (g.party.coh - 55) / 60 + (g.player.pop - 50) / 80, -100, 100);
   initiative(g, r, C);

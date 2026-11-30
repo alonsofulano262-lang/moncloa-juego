@@ -22,6 +22,7 @@ import { startControl, startBill, startEjecutiva } from './scenes/parl.js';
 import { budgetVote } from '../engine/congress.js';
 import { guidedModal, chapterModal, finalModal, weekModal } from './guide.js';
 import { castModal } from './castui.js';
+import { negRoomModal } from './views/negociaciones.js';
 import { offerModal, ceremonyModal } from './ranksui.js';
 import { castOf, remember } from '../engine/cast.js';
 
@@ -80,6 +81,7 @@ export function modal(g) {
     return `<div class="mdl"><div class="card ${R.bad ? 'bad' : 'good'}"><h2>${esc(R.title)}</h2><p class="lead">${esc(R.text)}</p>${R.extra ? `<p class="extra">${esc(R.extra)}</p>` : ''}<div class="fxs">${fxChips(R.fx)}</div><div class="row end">${btn('Continuar', 'res-ok', {}, { cls: 'primary' })}</div></div></div>`;
   }
   if (S.ui.pg) return budgetModal(g);
+  if (S.ui.negRoom) return negRoomModal(g);
   if (S.ui.deskPanel) return deskPanel(g);
   if (S.ui.talkMenu) return talkMenuModal(g);
   if (S.ui.intentOpen) return intentModal(g);

@@ -251,6 +251,31 @@ export const DEMAND_TXT = {
   JUNTS: 'competencias propias y reconocimiento nacional', PNV: 'transferencias, cupo e inversiones para Euskadi', BILDU: 'políticas sociales y autogobierno', BNG: 'infraestructuras y ferrocarril para Galicia',
   CC: 'fondos para Canarias y agenda migratoria', OTROS: 'foralidad y plan de inversiones territoriales', MIO: 'tu programa',
 };
+// Líneas rojas: lo que cada partido NO acepta pedir u ofrecer. Cruzarlas hace fracasar la ronda y enfría la relación.
+export const RED = {
+  VOX: { offers: ['territorial'], ally: ['ERC', 'JUNTS', 'BILDU', 'BNG', 'PODEMOS'], txt: 'Nada que suponga ceder competencias o financiación singular a las comunidades.' },
+  PP: { offers: [], maxTerr: 1, ally: ['BILDU'], txt: 'Ningún acuerdo territorial de calado ni con Bildu en la ecuación.' },
+  PSOE: { offers: [], ally: ['VOX'], txt: 'No gobernará con apoyos de VOX.' },
+  SUMAR: { offers: [], ally: ['VOX'], txt: 'Cualquier acuerdo que dependa de VOX queda descartado.' },
+  PODEMOS: { offers: [], ally: ['VOX', 'PP'], txt: 'Ni con el PP ni con VOX.' },
+  ERC: { offers: [], ally: ['VOX'], txt: 'Sin financiación singular no hay nada que hablar; con VOX, jamás.', need: 'territorial' },
+  JUNTS: { offers: [], ally: ['VOX'], txt: 'Exige competencias propias en cualquier acuerdo; con VOX, jamás.', need: 'territorial' },
+  BILDU: { offers: [], ally: ['VOX', 'PP'], txt: 'Nunca con PP ni VOX en el Gobierno.' },
+  BNG: { offers: [], ally: ['VOX', 'PP'], txt: 'Nunca con PP ni VOX en el Gobierno.' },
+  PNV: { offers: [], ally: ['VOX'], txt: 'Inversiones para Euskadi siempre en la mesa; con VOX, no.', need: 'presupuesto' },
+  CC: { offers: [], ally: [], txt: 'Fondos para Canarias por delante de cualquier otra cosa.', need: 'presupuesto' },
+};
+/** ¿Cruza la oferta alguna línea roja? Devuelve el motivo o null. */
+export function crossesRed(g, neg) {
+  const R = RED[neg.pid]; if (!R) return null;
+  for (const k of R.offers || []) if (neg.offer[k]) return `¿${OFFERS.find(o => o.id === k).label}? Eso es inaceptable para nosotros.`;
+  if (R.maxTerr !== undefined && (neg.offer.territorial || 0) > R.maxTerr) return 'Un acuerdo territorial de ese calado cruza nuestra línea roja.';
+  const allies = [g.pid, ...(g.gov.party === g.pid ? g.gov.partners : [])];
+  const bad = (R.ally || []).find(a => allies.includes(a));
+  if (bad && ['si', 'coalicion', 'legislatura'].includes(neg.ask)) return `No apoyaremos nada que dependa de ${g.defs[bad]?.short || bad}.`;
+  if (R.need && !neg.offer[R.need] && ['si', 'coalicion', 'legislatura', 'presupuestos'].includes(neg.ask)) return `Sin ${OFFERS.find(o => o.id === R.need).label.toLowerCase()} no firmamos nada.`;
+  return null;
+}
 export const wantOf = pid => WANT[pid] || { ministerio: .5, legislativo: .6, presupuesto: .6, reforma: .6, apoyo: .5, territorial: .5 };
 
 export function newNegotiation(g, pid, ask) {
@@ -270,11 +295,11 @@ export function evaluateOffer(g, r, neg) {
   cost += neg.round * -0.15; // el cansancio ablanda
   const seatsF = Math.max(0.6, 1.2 - g.parties[g.pid].seats / 300);
   cost *= seatsF;
-  const redLine = d > 0.5 && ['si', 'coalicion'].includes(neg.ask);
+  const red = crossesRed(g, neg), redLine = !!red || (d > 0.5 && ['si', 'coalicion'].includes(neg.ask));
   const margin = value - cost + r.norm() * 0.25;
   neg.round++;
   let res;
-  if (redLine) res = { kind: 'rechazo', text: `${leaderName(g, pid)} lo descarta: «Eso cruza nuestras líneas rojas.»`, margin };
+  if (redLine) res = { kind: 'rechazo', red: true, text: `${leaderName(g, pid)} lo descarta: «${red || 'Estamos demasiado lejos: eso cruza nuestras líneas rojas.'}»`, margin };
   else if (margin >= 0) res = { kind: 'acepta', text: `${leaderName(g, pid)} acepta: «Tenemos un acuerdo.»`, margin };
   else if (margin > -1.4 && neg.round < 4) {
     const ask2 = Object.keys(w).filter(k => (neg.offer[k] || 0) < 3).sort((a, b) => w[b] * (3 - (neg.offer[b] || 0)) - w[a] * (3 - (neg.offer[a] || 0)))[0];
