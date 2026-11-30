@@ -1,12 +1,13 @@
 // Agenda, Encuestas, Equipo y Gobierno.
 import { S, act, toast, tab, rerender, field } from '../../state.js';
 import { H, go, spend } from '../core.js';
-import { esc, f1, fmtDate, fmtTime, WD, weekday, fmtK, clamp, sum } from '../../util.js';
+import { esc, f1, fmtDate, fmtTime, WD, weekday, fmtK, clamp, sum, gtitle, isFem } from '../../util.js';
 import { playerInGov, playerIsPM, applyFx, leaderName, rivalsOf, pdef } from '../../engine/model.js';
 import { addAgenda, eName } from '../../engine/time.js';
 import { projection } from '../../engine/elections.js';
 import { average } from '../../engine/pollsters.js';
-import { MINISTERS, AREA_DEF, REFORMS, REFORM, appointMinister, dismissMinister, proposeReform, legacyScore } from '../../engine/gov.js';
+import { MINISTERS, AREA_DEF, REFORMS, REFORM, appointMinister, dismissMinister, proposeReform, legacyScore, govPerformance } from '../../engine/gov.js';
+import { ico, portrait } from '../art.js';
 import { hemiOrder } from '../../data/parties.js';
 import { TOPIC } from '../../data/topics.js';
 import { AREAS } from '../../engine/model.js';
@@ -60,23 +61,31 @@ export function equipoView(g) {
 
 // ---------- GOBIERNO ----------
 export function gobiernoView(g) {
-  const pm = playerIsPM(g), ing = playerInGov(g);
-  const tb = tab('gob', 'min');
+  const pm = playerIsPM(g), ing = playerInGov(g), gp = g.defs[g.gov.party] || { name: '—', short: '—', color: '#556' };
   const avail = MINISTERS.filter(m => !Object.values(g.gov.ministers).some(x => x.id === m.id));
-  let body = '';
-  if (tb === 'min') {
-    body = `<div class="mins">${AREAS.map(a => { const m = g.gov.ministers[a], A = g.gov.areas[a]; return `<div class="min ${m.scandal ? 'scan' : ''}"><div class="mh"><span>${AREA_DEF[a].ic}</span><b>${AREA_DEF[a].n}</b></div><div class="mn">${avatar(m.name, '#556', 36)}<div><b>${esc(m.name)}</b><small>competencia ${m.skill} · riesgo ${m.risk}</small></div></div><small>Satisfacción</small>${bar(A.sat, { color: A.sat < 40 ? 'var(--bad)' : 'var(--ok)' })}${pm ? `<select data-a="gb-appoint" data-area="${a}"><option value="">Cambiar ministro…</option>${avail.map(x => `<option value="${x.id}">${esc(x.name)} (${x.skill})</option>`).join('')}</select>${btn('Destituir', 'gb-fire', { area: a })}` : ''}</div>`; }).join('')}</div>`;
-  } else if (tb === 'ref') {
-    body = panel('Reformas aprobadas', g.gov.reforms.slice().reverse().map(r => `<div class="ra"><b>${esc(REFORM[r.id].n)}</b><small>${fmtDate(r.t, true)}${r.side ? ' · ⚠ ' + esc(r.side) : ''}</small></div>`).join('') || '<p class="muted">Ninguna todavía. Preséntalas desde Congreso → Leyes.</p>') + btn('Proponer nuevas leyes', 'go', { v: 'congreso' });
-  } else {
-    body = panel('Legado presidencial', `<div class="big-n">${legacyScore(g)}</div><p class="muted">Cuanto más duren y mejor funcionen tus reformas, mayor será tu legado.</p>${stat('Desgaste del Gobierno', Math.round(g.gov.wear) + '%')}${stat('Reformas', g.gov.reforms.length)}${stat('Desde', fmtDate(g.gov.since, true))}`);
-  }
-  return `<div class="gov-h"><div><h2>${esc(g.defs[g.gov.party]?.name || '—')}</h2><p>Presidente: <b>${esc(g.gov.pm)}</b> · ${g.gov.partners.length ? 'coalición con ' + g.gov.partners.map(p => g.defs[p].short).join(', ') : 'en solitario'} · desgaste ${Math.round(g.gov.wear)}%</p></div>${pm ? '' : `<span class="tag">${ing ? 'Tu partido está en el Gobierno' : 'Estás en la oposición: gobierno en la sombra'}</span>`}</div>${tabs('gob', tb, [['min', '👔 Ministros'], ['ref', '📜 Reformas'], ['leg', '🏆 Legado']])}${body}`;
+  const perf = clamp(Math.round(50 + govPerformance(g) * 33), 0, 100), leg = legacyScore(g);
+  const kick = pm ? 'Consejo de Ministros · presides tú' : ing ? 'Consejo de Ministros · tu partido gobierna' : 'Gobierno de España · estás en la oposición';
+  const cards = AREAS.map(a => {
+    const m = g.gov.ministers[a], A = g.gov.areas[a], sat = Math.round(A.sat), me = m.name === g.player.name;
+    return `<article class="gb-m ${m.scandal ? 'scan' : ''} ${me ? 'me' : ''}">${portrait(m.name, gp.color, { size: 52, ring: false })}
+      <div class="gb-n"><small>${esc(AREA_DEF[a].n)}</small><b>${esc(m.name)}${me ? ' · tú' : ''}</b><em>competencia ${m.skill} · riesgo ${m.risk}</em></div>
+      <div class="gb-s"><small>Satisfacción</small><i><b class="${sat < 40 ? 'neg' : sat > 65 ? 'pos' : ''}" style="width:${clamp(sat, 0, 100)}%"></b></i><span>${sat}</span></div>
+      ${m.scandal ? `<p class="gb-w">${ico('alert', 13)} Bajo sospecha: un escándalo le persigue</p>` : ''}
+      ${pm && !me ? `<div class="gb-act"><select data-a="gb-appoint" data-area="${a}"><option value="">Sustituir por…</option>${avail.map(x => `<option value="${x.id}">${esc(x.name)} · comp. ${x.skill}</option>`).join('')}</select><button class="gb-f" data-a="gb-fire" data-area="${a}">Cesar</button></div>` : ''}</article>`;
+  }).join('');
+  const refs = g.gov.reforms.slice().reverse().map(r => { const R = REFORM[r.id]; return `<div class="gb-r"><time>${fmtDate(r.t, true)}</time><span><b>${esc(R.n)}</b><small>${esc(AREA_DEF[R.area]?.n || '')}${r.side ? ` · <em>${esc(r.side)}</em>` : ''}</small></span></div>`; }).join('');
+  return `<div class="sv gb">
+   <header class="sv-h" style="--c:${gp.color}"><div><small class="ds-kick">${kick}</small><h2>${[g.gov.party, ...g.gov.partners].map(p => esc(g.defs[p]?.short || p)).join(' + ')}</h2><p>${gtitle('Presidente', isFem(g.gov.pm))}: ${esc(g.gov.pm)} · ${g.gov.partners.length ? 'Gobierno de coalición' : 'Gobierno en solitario'} · desde ${fmtDate(g.gov.since, true)}</p></div>
+     <div class="sv-k"><span><small>Rendimiento</small><b class="${perf < 40 ? 'neg' : ''}">${perf}</b></span><span><small>Desgaste</small><b class="${g.gov.wear > 50 ? 'neg' : ''}">${Math.round(g.gov.wear)}%</b></span><span><small>Reformas</small><b>${g.gov.reforms.length}</b></span><span><small>Legado</small><b>${leg}</b></span></div></header>
+   <section class="gb-cab"><h3>Gabinete</h3>${pm ? '<p class="muted">Puedes sustituir o cesar a cualquier ministro. Cada cambio tiene coste interno: quien sale no lo olvida.</p>' : `<p class="muted">${ing ? 'Los nombramientos los decide la presidencia.' : 'Así está el Gobierno al que te enfrentas. Los ministros débiles o con escándalos son tus mejores blancos.'}</p>`}<div class="gb-grid">${cards}</div></section>
+   <section class="gb-refs"><h3>Reformas aprobadas</h3>${refs || '<p class="sv-empty">Ninguna todavía. Las leyes se presentan y se votan en el Congreso.</p>'}<button class="pt-a" data-a="go" data-v="congreso">${ico('scale', 18)}<span><b>Ir al Congreso</b><small>Presentar y negociar leyes</small></span><em></em><i></i></button></section>
+   <section class="gb-leg"><h3>${pm ? 'Tu legado' : 'Legado de este Gobierno'}</h3><div class="gb-big">${leg}</div><p class="muted">El legado crece con las reformas que duran y funcionan, y se resiente con el desgaste y los escándalos.</p></section>
+  </div>`;
 }
 
 Object.assign(H, {
   'ag-add': d => act((g, r) => { const t = g.t + 1; const T = { reunion: 'Reunión de partido', rueda: 'Rueda de prensa', tv: 'Entrevista en televisión', radio: 'Entrevista en radio' }[d.k]; addAgenda(g, { t, m: 11 * 60, type: d.k === 'reunion' ? 'ejecutiva' : 'entrevista', title: T, mins: 60, data: { fmt: d.k } }); toast('Añadido a la agenda de mañana.', 'good'); }),
   'eq-toggle': d => act(g => { const m = g.team.find(t => t.id === d.id); m.hired = !m.hired; if (!m.hired) applyFx(g, { coh: -0.3 }); }),
   'gb-appoint': (d, el) => act((g, r) => { if (!el.value) return; appointMinister(g, d.area, el.value); toast('Nombramiento realizado.', 'info'); }),
-  'gb-fire': d => act(g => { dismissMinister(g, d.area); toast('Ministro destituido.', 'warn'); }),
+  'gb-fire': d => act(g => { dismissMinister(g, d.area); toast('Cese comunicado.', 'warn'); }),
 });
