@@ -1,5 +1,5 @@
 // Estado de la partida y funciones núcleo: creación, efectos, encuestas.
-import { clamp, sum, uid, R, dayNum, avg } from '../util.js';
+import { clamp, sum, uid, R, dayNum, avg, gtxt } from '../util.js';
 import { PARTIES, PRESETS, SEATS0, ATTRS } from '../data/parties.js';
 import { TOPIC_IDS } from '../data/topics.js';
 import { OUTLETS } from '../data/content.js';
@@ -194,6 +194,7 @@ export const seatsTotal = g => sum(Object.values(g.parties).map(p => p.seats));
 export const teamBonus = (g, role) => { const m = g.team.find(x => x.role === role && x.hired); return m ? m.skill / 100 : 0; };
 
 export function notify(g, text, kind = 'info') {
+  text = gtxt(text, g.player?.fem);
   g.notifs.push({ id: uid(), t: g.t, m: g.m, text, kind });
   if (g.notifs.length > 80) g.notifs.shift();
 }

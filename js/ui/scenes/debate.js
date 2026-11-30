@@ -112,7 +112,7 @@ export function debateView(g) {
 const pushReact = (g, r, sc, e) => { const A = analyze(e.quote); if (!A.topics.length) A.topics = [e.topic]; sc.react = (sc.react || []).concat(makeReactions(g, r, { text: e.quote, A, sentiment: clamp(e.sc, -1, 1), virality: 0.45, polar: 0.4 }).slice(0, 2)).slice(-6); };
 Object.assign(H, {
   'db-begin': () => { const sc = S.scene; if (!sc || sc.phase !== 'intro') return; sc.phase = 'q'; sc.t0 = Date.now(); startTimer(); sound('aplausos'); rerender(); },
-  'db-opt': d => act((g, r) => { const sc = S.scene; stop(); const o = sc.opts[+d.i]; const e = debateAnswer(g, r, sc.st, { tone: o.tone, text: o.label, target: o.target }); pushReact(g, r, sc, e); sound(REACT(e.delta)[0]); sc.phase = 'replica'; sc.opts = replicaOptions(g, sc.st, r); }),
+  'db-opt': d => act((g, r) => { const sc = S.scene; if (!sc || sc.kind !== 'debate' || sc.phase !== 'q' || !sc.opts[+d.i]) return; stop(); const o = sc.opts[+d.i]; const e = debateAnswer(g, r, sc.st, { tone: o.tone, text: o.label, target: o.target }); pushReact(g, r, sc, e); sound(REACT(e.delta)[0]); sc.phase = 'replica'; sc.opts = replicaOptions(g, sc.st, r); }),
   'db-custom': () => act((g, r) => {
     const sc = S.scene, t = (S.ui.f['db.custom'] || '').trim();
     if (t.length < 4) { toast('Escribe una intervención más larga.', 'warn'); return; }
@@ -120,7 +120,7 @@ Object.assign(H, {
   }),
   'db-timeout': () => act((g, r) => { const sc = S.scene; if (!sc || sc.phase !== 'q') return; debateAnswer(g, r, sc.st, { tone: 'evasivo', text: '(Se agota tu tiempo sin una respuesta clara.)' }); sc.phase = 'replica'; sc.opts = replicaOptions(g, sc.st, r); toast('Se te acabó el tiempo.', 'warn'); }),
   'db-rep': d => act((g, r) => {
-    const sc = S.scene, st = sc.st;
+    const sc = S.scene; if (!sc || sc.phase !== 'replica' || !sc.opts[+d.i]) return; const st = sc.st;
     debateReplica(g, r, st, sc.opts[+d.i]);
     if (st.step === 'done') { sc.end = debateEnd(g, r, st); sc.phase = 'done'; sound(sc.end.winner === g.pid ? 'aplausos' : 'murmullos'); }
     else { sc.phase = 'q'; sc.opts = debateOptions(g, st, r); sc.t0 = Date.now(); startTimer(); }

@@ -8,10 +8,10 @@ import { seedWorld } from '../engine/time.js';
 import { arcTick } from '../engine/arc.js';
 import { listSaves, getSave, delSave, exportJSON, parseImport, putSave, loadAllGames } from '../storage.js';
 import { RA } from './audio.js';
-import { esc, fmtDate, f1, sum, fmtN, R } from '../util.js';
+import { esc, fmtDate, f1, sum, fmtN, R, isFem } from '../util.js';
 import { btn, bar, chip } from './components.js';
 import { ico } from './art.js';
-import { MODES, modeOf, CAREERS, STYLES, PERSONAS, HOMES, defaultProfile, applyProfile } from '../engine/profile.js';
+import { MODES, modeOf, CAREERS, STYLES, PERSONAS, HOMES, GENDERS, defaultProfile, applyProfile } from '../engine/profile.js';
 import { playIntro } from './intro.js';
 import { faceUrl, PARTY_CHAR } from '../data/characters.js';
 
@@ -108,6 +108,7 @@ const attrBar = (k, l, v) => `<div class="ab"><span>${l}</span>${bar(v, { color:
 
 function newGame() {
   const c = S.menu.cfg; c.profile ||= defaultProfile(); c.gmode ||= 'lider';
+  if (!c.profile.fem) { const nm = c.mode === 'real' && c.leaderChoice !== 'self' && c.gmode !== 'carrera' ? c.leaderChoice : c.playerName; c.profile.fem = isFem(nm) ? 'f' : 'm'; }
   const M = modeOf(c.gmode), libre = M.id === 'libre';
   if (!libre) c.role = M.role;
   const partyIds = Object.keys(PARTIES);
@@ -128,7 +129,7 @@ function newGame() {
   ${sec(3, 'Tu personaje', `${c.mode === 'real' && c.role !== 'diputado' ? `<div class="leaders">${P.leaders.map(l => `<button class="lcard ${c.leaderChoice === l.name ? 'on' : ''}" data-a="m-leader" data-v="${esc(l.name)}">${faceUrl(l.name) ? `<img class="lface" src="${faceUrl(l.name)}" alt="">` : ''}<b>${esc(l.name)}</b>${ATTRS.map(([k, lab]) => attrBar(k, lab, l.a[k])).join('')}</button>`).join('')}<button class="lcard ${c.leaderChoice === 'self' ? 'on' : ''}" data-a="m-leader" data-v="self"><b>Crear mi propio personaje</b><small>Repartes los puntos tú.</small></button></div>` : c.role === 'diputado' ? '<p class="muted">En la carrera política empiezas como diputado o diputada de base con tu propio personaje.</p>' : ''}
     ${needSelf ? `<div class="custom-char"><label>Nombre<input data-m="playerName" value="${esc(c.playerName)}"></label><p>Puntos repartidos: <b class="${pts > 520 ? 'bad' : ''}">${pts}</b> / 520</p><div class="attrs">${ATTRS.map(([k, l]) => slider('attrs.' + k, l, 20, 95, c.attrs[k])).join('')}</div></div>` : ''}
     <div class="ng-prof"><label class="ng-home">Comunidad de origen<select data-m="profile.home">${Object.entries(HOMES).map(([k, n]) => `<option value="${k}" ${c.profile.home === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><small>Más asistencia y apoyo en tus mítines allí.</small></label>
-    <div><h4>Trayectoria profesional</h4>${chips('career', CAREERS)}</div><div><h4>Estilo de comunicación</h4>${chips('style', STYLES)}</div><div><h4>Personalidad</h4>${chips('persona', PERSONAS)}</div></div>`)}
+    <div><h4>Tratamiento</h4>${chips('fem', GENDERS)}</div><div><h4>Trayectoria profesional</h4>${chips('career', CAREERS)}</div><div><h4>Estilo de comunicación</h4>${chips('style', STYLES)}</div><div><h4>Personalidad</h4>${chips('persona', PERSONAS)}</div></div>`)}
   ${sec(4, 'Contexto', `<div class="cards">${PRESETS.map(p => `<button class="card ${c.preset === p.id ? 'on' : ''}" data-a="m-preset" data-v="${p.id}"><b>${p.label}</b><small>${p.sub}</small></button>`).join('')}</div>
     ${libre ? `<h4>Cargo inicial</h4><div class="cards">${ROLES.map(([id, l, d]) => `<button class="card ${c.role === id ? 'on' : ''}" data-a="m-role" data-v="${id}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>
     <h4>Intención de voto inicial</h4><div class="polls">${Object.keys(PARTIES).map(id => `<label><span>${esc(PARTIES[id].short)}</span><input type="number" step="0.1" min="0" max="60" data-m="polls.${id}" placeholder="${f1(preset.polls[id] ?? 0)}" value="${c.polls[id] ?? ''}"></label>`).join('')}</div>` : ''}`)}
@@ -147,8 +148,8 @@ Object.assign(H, {
   'm-full': () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* no disponible */ } },
   'm-set': (d, el) => { setSetting(d.k, el.checked); rerender(); },
   'm-mode': d => { S.menu.cfg.mode = d.v; rerender(); },
-  'm-party': d => { const c = S.menu.cfg; c.partyId = d.id; c.leaderChoice = PARTIES[d.id].leaders[0].name; rerender(); },
-  'm-leader': d => { S.menu.cfg.leaderChoice = d.v; rerender(); },
+  'm-party': d => { const c = S.menu.cfg; c.partyId = d.id; c.leaderChoice = PARTIES[d.id].leaders[0].name; if (c.profile) c.profile.fem = null; rerender(); },
+  'm-leader': d => { S.menu.cfg.leaderChoice = d.v; S.menu.cfg.profile.fem = null; rerender(); },
   'm-preset': d => { S.menu.cfg.preset = d.v; rerender(); },
   'm-role': d => { S.menu.cfg.role = d.v; rerender(); },
   'm-gmode': d => { const c = S.menu.cfg; c.gmode = d.v; if (d.v === 'libre') c.advanced = true; rerender(); },

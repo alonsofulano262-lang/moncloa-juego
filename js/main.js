@@ -31,6 +31,7 @@ import { exportJSON } from './storage.js';
 import { fmtN } from './util.js';
 import { esc } from './util.js';
 import { iconize } from './ui/icons.js';
+import { gtxt } from './util.js';
 
 import { escenaView, actividadesView } from './ui/views/escena.js';
 import { inicioView } from './ui/views/inicio.js';
@@ -58,7 +59,7 @@ function typewriter(root) {
 
 function setHTML(el, html, keepScroll = false) {
   if (el._h === html) return false;
-  const raw = html; html = iconize(html);
+  const raw = html; html = iconize(html); if (S.g) html = gtxt(html, S.g.player.fem);
   const sc = keepScroll ? el.scrollTop : 0;
   const act0 = document.activeElement, bind = act0?.dataset?.b, selS = act0?.selectionStart, selE = act0?.selectionEnd;
   el.innerHTML = html; el._h = raw;

@@ -1,4 +1,5 @@
 // Gestión interna del partido: afiliados, ejecutiva, corrientes, financiación, congresos y primarias.
+import { primariesBonus } from '../../engine/ranks.js';
 import { S, act, toast } from '../../state.js';
 import { H } from '../core.js';
 import { esc, f1, fmtDate, fmtK, fmtN, clamp } from '../../util.js';
@@ -45,7 +46,7 @@ Object.assign(H, {
       case 'prim': {
         spend(COSTS.prim);
         const mine = 0.3 * par.coh + 0.25 * P.pop + 0.2 * P.cred + 0.15 * P.attrs.carisma + r.norm() * 7;
-        const theirs = P.leaderOf ? par.rival.sup + 25 : 62 + g.parties[g.pid].poll * 0.4;
+        const theirs = P.leaderOf ? par.rival.sup + 25 : 62 + g.parties[g.pid].poll * 0.4 - primariesBonus(g);
         if (mine > theirs * 0.8) {
           if (!P.leaderOf) { P.leaderOf = true; P.role = g.gov.party === g.pid ? 'presidente' : 'oposicion'; g.defs[g.pid].leader = P.name; if (g.gov.party === g.pid) g.gov.pm = P.name; career(g, 'Ganas las primarias y asumes el liderazgo del partido.', 'partido'); S.ui.result = { title: 'Primarias', text: '¡Has ganado! Eres el nuevo líder del partido.', fx: { coh: 3, pop: 2 }, bad: false }; applyFx(g, { coh: 3, pop: 2 }); delete g.flags.exLeader; }
           else { par.rival.sup = clamp(par.rival.sup - 25); applyFx(g, { coh: 4, rep: 1.5 }); S.ui.result = { title: 'Primarias', text: 'Tu militancia te respalda con claridad.', fx: { coh: 4, rep: 1.5 }, bad: false }; }

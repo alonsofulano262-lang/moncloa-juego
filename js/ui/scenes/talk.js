@@ -2,7 +2,7 @@
 // con animación de escritura, 3–5 respuestas, respuesta libre, historial, terminar y síntesis de voz genérica opcional.
 import { S, act, toast, rerender } from '../../state.js';
 import { H, spend, openScene, closeScene } from '../core.js';
-import { esc } from '../../util.js';
+import { esc, gtxt, isFem } from '../../util.js';
 import { openTalk, playMove, suggest, INTENTS } from '../../engine/talk.js';
 import { OFFERS } from '../../engine/congress.js';
 import { advance } from '../../engine/time.js';
@@ -22,7 +22,8 @@ export function openTalkScene(g, r, tg, intent) {
   const loc = S.ui.loc || 'sede';
   openScene({ kind: 'talk', T, bg: BG[loc] || 'sala_reuniones', sug: suggest(g, r, T), hist: false, offerOpen: false });
 }
-const attitude = m => (m < -40 ? 'Hostil' : m < -15 ? 'Molesto/a' : m < 15 ? 'Reservado/a' : m < 45 ? 'Receptivo/a' : 'Entusiasta');
+const attitude0 = m => (m < -40 ? 'Hostil' : m < -15 ? 'Molesto/a' : m < 15 ? 'Reservado/a' : m < 45 ? 'Receptivo/a' : 'Entusiasta');
+const attitude = (m, name) => gtxt(attitude0(m), isFem(name));
 
 export function talkView(g) {
   const sc = S.scene, T = sc.T, tg = T.tg;
@@ -40,14 +41,15 @@ export function talkView(g) {
     panel = `<div class="resp">${sc.sug.map((s, i) => `<button class="rsp" data-a="tk-sug" data-i="${i}"><b>${letters[i]}</b><span>${esc(s.text)}</span></button>`).join('')}</div>
       <div class="free"><input data-b="tk.free" value="${esc(S.ui.f['tk.free'] || '')}" placeholder="Escribe tu propia respuesta…">${btn('Decir', 'tk-free', {}, { cls: 'primary' })}${btn('Terminar la conversación', 'tk-end', {}, { cls: 'mini' })}</div>`;
   }
-  const npcText = last.who === 'npc' ? `<p class="tw" data-key="${T.id}-${lastIdx}" data-say="1" data-full="${esc(last.text)}">${S.settings.anim ? '' : esc(last.text)}</p>` : `<p>${esc(T.log.filter(l => l.who === 'npc').slice(-1)[0]?.text || '')}</p>`;
+  const fT = t => gtxt(t, isFem(tg.name));
+  const npcText = last.who === 'npc' ? `<p class="tw" data-key="${T.id}-${lastIdx}" data-say="1" data-full="${esc(fT(last.text))}">${S.settings.anim ? '' : esc(fT(last.text))}</p>` : `<p>${esc(fT(T.log.filter(l => l.who === 'npc').slice(-1)[0]?.text || ''))}</p>`;
   const hist = sc.hist ? `<div class="histbox">${T.log.map(l => `<p class="${l.who}"><b>${l.who === 'npc' ? esc(tg.name.split(' ')[0]) : 'Tú'}:</b> ${esc(l.text)}</p>`).join('')}</div>` : '';
   const sit = SIT.has(S.ui.loc || 'sede');
   const sugs = sc.sug.slice(0, 4);
   panel = panel.replace(/<div class="resp">[\s\S]*?<\/div>\s*(?=<div class="free">)/, `<div class="resp">${sugs.map((s, i) => `<button class="rsp" data-a="tk-sug" data-i="${i}"><b>${letters[i]}</b><span>${esc(s.text)}</span></button>`).join('')}</div>`);
   return `<div class="scene talkx ${sit ? 'sit' : ''}">${photoBg(sc.bg)}
    <div class="tx-who ${last.who === 'npc' ? 'speak' : ''}">${fig(tg.name, tg.color, T.mood / 100, last.who === 'npc', T.lastD || 0, sit)}${sit ? '<i class="tx-table"></i>' : ''}</div>
-   <div class="tx-top"><span class="chip">${attitude(T.mood)}</span><span class="pat" title="Paciencia">${dots}</span><button class="mini" data-a="tk-hist">${sc.hist ? 'Ocultar historial' : 'Historial'}</button></div>
+   <div class="tx-top"><span class="chip">${attitude(T.mood, tg.name)}</span><span class="pat" title="Paciencia">${dots}</span><button class="mini" data-a="tk-hist">${sc.hist ? 'Ocultar historial' : 'Historial'}</button></div>
    <div class="tx-dlg"><div class="dname"><span class="spk"></span><b>${esc(speaker)}</b><small>${last.who === 'npc' ? esc(tg.role) : esc(leaderName(g, g.pid))}</small></div>${npcText}${hist}${panel}</div></div>`;
 }
 

@@ -1,7 +1,8 @@
 // GameHUD, TimeController, SideMenu (contraíble) y EventTimeline: todos leen el estado real de la partida.
 import { S } from '../state.js';
-import { esc, f1, fmtK, fmtDate, fmtTime, weekday, WD } from '../util.js';
-import { roleLabel, playerIsPM } from '../engine/model.js';
+import { esc, f1, fmtK, fmtDate, fmtTime, weekday, WD, gtitle } from '../util.js';
+import { roleLabel, playerIsPM, playerInGov } from '../engine/model.js';
+import { postOf, postTitle } from '../engine/ranks.js';
 import { LOC } from '../engine/world.js';
 import { eName } from '../engine/time.js';
 import { ico, portrait, partyLogo } from './art.js';
@@ -9,10 +10,11 @@ import { delta } from './components.js';
 import { unreadCount } from '../engine/phone.js';
 import { objectives } from '../engine/objectives.js';
 import { arcOf } from '../engine/arc.js';
+import { average } from '../engine/pollsters.js';
 import { faceUrl } from '../data/characters.js';
 
 export const LOGO = `<svg class="logo2" viewBox="0 0 48 40" width="40" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 24 4l20 12M7 16v18M15 16v18M24 16v18M33 16v18M41 16v18M3 36h42M6 16h36"/></svg>`;
-export const cargo = g => (g.player.leaderOf ? (playerIsPM(g) ? 'Presidente del Gobierno' : g.gov.party !== g.pid && !g.gov.partners.includes(g.pid) ? 'Líder de la oposición' : 'Líder del partido') : roleLabel(g.player.role).replace(/^./, c => c.toUpperCase()));
+export const cargo = g => gtitle(postOf(g) === 'secretario' && !playerInGov(g) ? 'Líder de la oposición' : postTitle(g), g.player.fem);
 
 export function timeController(g) {
   const paused = S.clock.speed && (g.pending.length || S.scene || S.ui.breaking);
@@ -21,13 +23,13 @@ export function timeController(g) {
 
 export function hud(g) {
   const S0 = g.parties[g.pid], d = g.defs[g.pid];
-  const hist = g.pollHist, old = hist[Math.max(0, hist.length - 5)]?.p[g.pid] ?? S0.poll, dv = S0.poll - old;
+  const hist = g.pollHist, old = hist[Math.max(0, hist.length - 5)]?.p[g.pid] ?? S0.poll, pv = average(g).avg[g.pid] ?? S0.poll, dv = pv - old;
   const notif = g.notifs.filter(n => n.id !== S.ui.notifSeen).length;
   const A = arcOf(g), ch = Math.max(1, A.ch || 1);
   const place = S.scene ? SCN[S.scene.kind] || 'Escena' : S.ui.loc && LOC[S.ui.loc] ? LOC[S.ui.loc].n : 'Despacho';
   const face = faceUrl(g.player.name);
   return `<div class="dsbar"><div class="brand">${ico('moncloa', 30)}<span>MONCLOA</span></div><div class="ctx">${esc(place)}<small>${esc(d.short)}</small></div>
-    <div class="kp2"><div class="k"><small>Intención de voto</small><b>${f1(S0.poll).replace('.', ',')}%<em class="${dv >= 0 ? 'up' : 'dn'}">${dv >= 0 ? '▲' : '▼'} ${f1(Math.abs(dv)).replace('.', ',')}</em></b></div>
+    <div class="kp2"><div class="k" title="Promedio de las encuestadoras"><small>Voto (encuestas)</small><b>${f1(pv).replace('.', ',')}%<em class="${dv >= 0 ? 'up' : 'dn'}">${dv >= 0 ? '▲' : '▼'} ${f1(Math.abs(dv)).replace('.', ',')}</em></b></div>
     <div class="k"><small>Popularidad</small><b>${Math.round(g.player.pop)}%</b></div><div class="k"><small>Presupuesto</small><b class="${g.party.budget < 0 ? 'bad' : ''}">${fmtK(g.party.budget)}</b></div>
     <span class="sep"></span><span class="when">${WD[weekday(g.t)].slice(0, 3)}, ${fmtDate(g.t, true)} · <b>${fmtTime(g.m)}</b></span><span class="sep"></span>
     <div class="role"><span class="av0">${face ? `<img src="${face}" alt="">` : ico('user', 16)}</span><span>${esc(cargo(g))}</span></div>

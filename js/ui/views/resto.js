@@ -5,6 +5,7 @@ import { esc, f1, fmtDate, fmtTime, WD, weekday, fmtK, clamp, sum } from '../../
 import { playerInGov, playerIsPM, applyFx, leaderName, rivalsOf, pdef } from '../../engine/model.js';
 import { addAgenda, eName } from '../../engine/time.js';
 import { projection } from '../../engine/elections.js';
+import { average } from '../../engine/pollsters.js';
 import { MINISTERS, AREA_DEF, REFORMS, REFORM, appointMinister, dismissMinister, proposeReform, legacyScore } from '../../engine/gov.js';
 import { hemiOrder } from '../../data/parties.js';
 import { TOPIC } from '../../data/topics.js';
@@ -25,17 +26,28 @@ export function agendaView(g) {
 
 // ---------- ENCUESTAS ----------
 export function encuestasView(g) {
-  const h = g.pollHist.slice(-30);
-  const top = Object.keys(g.parties).sort((a, b) => g.parties[b].poll - g.parties[a].poll).slice(0, 6);
+  const A = average(g), me = g.pid, avg = A.avg;
+  const rows = Object.keys(avg).sort((a, b) => avg[b] - avg[a]).slice(0, 8);
+  const h = g.pollHist.slice(-30), top = rows.slice(0, 6);
   const series = top.map(id => ({ name: g.defs[id].short, color: g.defs[id].color, pts: h.map(x => ({ y: x.p[id] ?? 0 })) }));
-  const gen = projection(g);
-  const old = g.pollHist[Math.max(0, g.pollHist.length - 5)].p;
-  const rows = Object.keys(g.parties).sort((a, b) => g.parties[b].poll - g.parties[a].poll).filter(id => g.parties[id].poll > 0.5);
-  const issues = Object.entries(g.issues).sort((a, b) => b[1].sal - a[1].sal).slice(0, 7);
-  return `<div class="cols2">${panel('Evolución de la intención de voto', lineChart(series, { fmt: v => f1(v) + '%', xlab: h.map((x, i) => [i, fmtDate(x.t, true).replace(/ de /, ' ')]).filter((_, i) => i % 6 === 0) }), { right: '<small>Sondeos ficticios del juego</small>' })}
-  ${panel('Estimación hoy', `<table class="tbl"><tr><th>Partido</th><th>Voto</th><th>Δ 4 sem.</th><th>Escaños</th></tr>${rows.map(id => `<tr class="${id === g.pid ? 'me' : ''}"><td>${pchip(g, id)}</td><td>${f1(g.parties[id].poll)}%</td><td>${(g.parties[id].poll - (old[id] ?? g.parties[id].poll)) >= 0 ? '▲' : '▼'} ${f1(Math.abs(g.parties[id].poll - (old[id] ?? g.parties[id].poll)))}</td><td>${gen.seats[id] || 0}</td></tr>`).join('')}</table>`)}</div>
-  <div class="cols2">${panel('Proyección de escaños', hemicycle(seatItems(g, gen.seats), { center: 'Si hoy hubiera elecciones' }))}
-  ${panel('Qué preocupa a los españoles', issues.map(([t, v]) => `<div class="poll-row"><span>${esc(TOPIC[t].label)}</span>${bar(v.sal * 100, { color: 'var(--gold)' })}<b>${Math.round(v.sal * 100)}</b><small>${v.mood > 0.15 ? 'piden más actuación' : v.mood < -0.15 ? 'piden recortar' : 'dividido'}</small></div>`).join('') + `<h4>Valoración de líderes (estimada)</h4>${rivalsOf(g).slice(0, 3).concat([g.pid]).map(id => `<div class="poll-row"><span>${esc(leaderName(g, id))}</span>${bar(id === g.pid ? g.player.pop : clamp(g.defs[id].attrs.popularidad + (g.parties[id].poll - g.parties[id].fund) * 2), { color: g.defs[id].color })}<b>${Math.round(id === g.pid ? g.player.pop : clamp(g.defs[id].attrs.popularidad + (g.parties[id].poll - g.parties[id].fund) * 2))}</b></div>`).join('')}`)}</div>`;
+  const old = g.pollHist[Math.max(0, g.pollHist.length - 5)].p, dMe = (avg[me] ?? 0) - (old[me] ?? avg[me] ?? 0);
+  const [lo, hi] = A.spread(me), pos = rows.indexOf(me) + 1, lead = rows[0] === me ? rows[1] : rows[0], gap = (avg[me] ?? 0) - avg[lead];
+  const gen = projection(g), issues = Object.entries(g.issues).sort((a, b) => b[1].sal - a[1].sal).slice(0, 6);
+  const und = A.polls.reduce((a, x) => a + x.und, 0) / A.polls.length;
+  const pct = v => f1(v).replace('.', ',') + '%';
+  const max = Math.max(...rows.map(id => A.spread(id)[1])) * 1.08;
+  return `<div class="pl">
+   <section class="pl-hero" style="--c:${g.defs[me].color}"><small class="ds-kick">Barómetro de la semana</small>
+     <div class="pl-big"><b>${pct(avg[me] ?? 0)}</b><em class="${dMe >= 0 ? 'up' : 'dn'}">${dMe >= 0 ? '▲' : '▼'} ${f1(Math.abs(dMe)).replace('.', ',')} en 4 semanas</em></div>
+     <p>${esc(g.defs[me].short)} es la ${pos}.ª fuerza en el promedio de ${A.polls.length} encuestadoras. Según la casa, entre el ${pct(lo)} y el ${pct(hi)}. ${gap >= 0 ? `Saca ${f1(gap).replace('.', ',')} puntos a ${esc(g.defs[lead].short)}` : `A ${f1(-gap).replace('.', ',')} puntos de ${esc(g.defs[lead].short)}`}. Indecisos: en torno al ${Math.round(und)}%.</p>
+     <small class="pl-warn">Las encuestas tienen sesgos y margen de error: el resultado real de unas elecciones puede no coincidir con ninguna.</small></section>
+   <section class="pl-range"><h3>Promedio y horquilla de las encuestadoras</h3>${rows.map(id => { const [a, b] = A.spread(id); return `<div class="pl-r ${id === me ? 'me' : ''}" style="--c:${g.defs[id].color}"><span>${esc(g.defs[id].short)}</span><div class="pl-t"><i class="rg" style="left:${(a / max) * 100}%;width:${Math.max(0.6, ((b - a) / max) * 100)}%"></i><i class="av" style="left:${(avg[id] / max) * 100}%"></i></div><b>${pct(avg[id])}</b></div>`; }).join('')}</section>
+   <section class="pl-houses"><h3>Encuestadoras</h3><table><tr><th>Casa</th>${rows.slice(0, 5).map(id => `<th style="--c:${g.defs[id].color}">${esc(g.defs[id].short)}</th>`).join('')}<th>Muestra</th><th>Error</th><th>Indecisos</th></tr>
+     ${A.polls.map(x => `<tr title="${esc(x.P.note)}"><td><b>${esc(x.P.short)}</b><small>${esc(x.P.note)}</small></td>${rows.slice(0, 5).map(id => `<td class="${id === me ? 'me' : ''}">${f1(x.est[id] ?? 0).replace('.', ',')}</td>`).join('')}<td>${x.n.toLocaleString('es-ES')}</td><td>±${f1(x.moe).replace('.', ',')}</td><td>${Math.round(x.und)}%</td></tr>`).join('')}</table></section>
+   <section class="pl-trend"><h3>Evolución</h3>${lineChart(series, { fmt: v => f1(v) + '%', xlab: h.map((x, i) => [i, fmtDate(x.t, true).replace(/ de /, ' ')]).filter((_, i) => i % 6 === 0) })}</section>
+   <section class="pl-seats"><h3>Si hoy hubiera elecciones</h3>${hemicycle(seatItems(g, gen.seats), { center: 'Proyección' })}</section>
+   <section class="pl-issues"><h3>Qué preocupa</h3>${issues.map(([t, v]) => `<div class="pl-i"><span>${esc(TOPIC[t].label)}</span><i style="--p:${Math.round(v.sal * 100)}%"></i><small>${v.mood > 0.15 ? 'piden más actuación' : v.mood < -0.15 ? 'piden recortar' : 'opinión dividida'}</small></div>`).join('')}</section>
+  </div>`;
 }
 
 // ---------- EQUIPO ----------

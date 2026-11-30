@@ -1,5 +1,6 @@
 // DESPACHO: escenario permanente del juego. Los objetos (ordenador, móvil, televisión, documentos, calendario, puerta, asesores)
 // son zonas interactivas sobre la foto; al pulsarlos se abre su interfaz integrada (ver ui/office.js). Todo lee el estado real.
+import { RANKS, postOf } from '../../engine/ranks.js';
 import { S, act, rerender, toast, sfx } from '../../state.js';
 import { H, go } from '../core.js';
 import { esc, f1, fmtK, fmtTime, clamp, trunc } from '../../util.js';
@@ -22,7 +23,7 @@ const OFFICES = {
   lider: { key: 'despacho_biblioteca', n: 'Despacho del líder', hs: { pc: [16, 76, 13, 18], phone: [28, 72, 6, 11], tv: [20, 36, 12, 24], docs: [46, 70, 11, 12], agenda: [66, 40, 8, 16], staff: [62, 74, 15, 26], door: [95, 60, 7, 44] } },
   sede: { key: 'sede_interior', n: 'Sede del partido', hs: { pc: [66, 62, 13, 18], phone: [80, 70, 6, 11], tv: [60, 22, 12, 24], docs: [48, 62, 11, 12], agenda: [14, 38, 8, 16], staff: [18, 76, 15, 26], door: [95, 55, 7, 44] } },
 };
-export const officeOf = g => (playerIsPM(g) ? 'moncloa' : g.player.leaderOf && g.parties[g.pid].seats > 8 ? 'lider' : 'sede');
+export const officeOf = g => (playerIsPM(g) ? 'moncloa' : g.player.leaderOf && g.parties[g.pid].seats > 8 ? 'lider' : RANKS[postOf(g)]?.office || 'sede');
 export const hotPos = (g, id) => OFFICES[officeOf(g)].hs[id];
 const TIPS = {
   pc: ['Ordenador', 'Partido, economía, marketing y campañas'], phone: ['Teléfono móvil', 'Redes sociales, mensajes, llamadas y negociaciones'], tv: ['Televisión', 'Noticias, encuestas y acontecimientos nacionales'],

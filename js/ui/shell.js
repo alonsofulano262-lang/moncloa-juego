@@ -22,6 +22,7 @@ import { startControl, startBill, startEjecutiva } from './scenes/parl.js';
 import { budgetVote } from '../engine/congress.js';
 import { guidedModal, chapterModal, finalModal, weekModal } from './guide.js';
 import { castModal } from './castui.js';
+import { offerModal, ceremonyModal } from './ranksui.js';
 import { castOf, remember } from '../engine/cast.js';
 
 const FXL = { pop: 'Popularidad', cred: 'Credibilidad', rep: 'Reputación', mob: 'Movilización', trust: 'Confianza', press: 'Presión mediática', coh: 'Cohesión interna', poll: 'Voto' };
@@ -87,6 +88,8 @@ export function modal(g) {
   if (!p) return S.ui.daily ? dailyModal(g) : '';
   if (p.kind === 'capitulo') return chapterModal(g, p);
   if (p.kind === 'semana') return weekModal(g, p);
+  if (p.kind === 'oferta') return offerModal(g, p);
+  if (p.kind === 'cargo') return ceremonyModal(g, p);
   if (p.kind === 'cast') return `<div class="mdl cs-mdl">${castModal(g, p)}</div>`;
   if (p.kind === 'final') return finalModal(g, p);
   if (p.kind === 'guided') return S.ui.gOpen === p.id ? guidedModal(g, p) : '';

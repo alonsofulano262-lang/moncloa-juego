@@ -81,3 +81,16 @@ export const fmtN = n => {
 };
 export const fmtK = k => (Math.abs(k) >= 1000 ? (k / 1000).toFixed(2).replace('.', ',') + ' M€' : Math.round(k) + ' k€');
 export const pct = n => f1(n) + '%';
+
+// Género gramatical de los personajes (para concordancias como «dispuesto/dispuesta»). Personas reales: lista explícita;
+// personajes inventados del juego: nombres de pila femeninos de sus propias listas. El jugador lo elige al crear la partida.
+const FEM_FULL = new Set(['Yolanda Díaz', 'Ione Belarra', 'Ana Pontón', 'María Jesús Montero', 'Mertxe Aizpurua', 'Irene Montero', 'Isabel Díaz Ayuso', 'Cuca Gamarra', 'Míriam Nogueras', 'Inés Arrimadas', 'Teresa Ribera', 'Nadia Calviño', 'Margarita Robles', 'Pilar Alegría']);
+const FEM_FIRST = new Set(['Ana', 'Bea', 'Berta', 'Carlota', 'Carmen', 'Celia', 'Clara', 'Elena', 'Gloria', 'Herminia', 'Inma', 'Inés', 'Irene', 'Leocadia', 'Lidia', 'Lucía', 'Marina', 'Marta', 'Mercedes', 'Natalia', 'Noa', 'Nuria', 'Paloma', 'Rocío', 'Sofía', 'María', 'Laura', 'Paula', 'Sara', 'Elisa', 'Julia', 'Alba', 'Raquel', 'Teresa', 'Isabel', 'Pilar', 'Silvia', 'Cristina', 'Lorena', 'Aitana', 'Carla', 'Eva', 'Rosa', 'Begoña', 'Amaia', 'Ainhoa', 'Itziar', 'Montse', 'Núria', 'Mireia', 'Esther', 'Olga', 'Soledad', 'Dolores', 'Beatriz', 'Carolina', 'Victoria', 'Andrea', 'Lourdes', 'Susana', 'Marisa', 'Patricia']);
+export const isFem = name => !!name && (FEM_FULL.has(name) || FEM_FIRST.has(String(name).trim().split(/\s+/)[0]));
+/** Resuelve «o/a», «e/a», «/a» y «(a)» según el género. */
+export const gtxt = (s, fem) => String(s ?? '')
+  .replace(/([A-Za-zÁÉÍÓÚáéíóúñÑ]+?)(o|e)\/a\b/g, (m, st, e) => st + (fem ? 'a' : e))
+  .replace(/([A-Za-zÁÉÍÓÚáéíóúñÑ]+?)\/a\b/g, (m, st) => st + (fem ? 'a' : ''))
+  .replace(/([A-Za-zÁÉÍÓÚáéíóúñÑ]+)\(a\)/g, (m, st) => st + (fem ? 'a' : ''));
+/** Forma masculina o femenina de un título («Ministro» → «Ministra»). */
+export const gtitle = (t, fem) => (!fem ? t : t.replace(/\b(Diputad|Ministr|Secretari|Candidat|Presidente|Vicepresidente|Portavoz|Líder|Concejal|Alcalde|Asesor)(o|e|)\b/g, (m, st, e) => ({ Presidente: 'Presidenta', Vicepresidente: 'Vicepresidenta', Portavoz: 'Portavoz', 'Líder': 'Líder', Concejal: 'Concejala', Alcalde: 'Alcaldesa', Asesor: 'Asesora' }[st] || st + 'a')));

@@ -1,6 +1,7 @@
 // Perfil del personaje y modos de partida. Todo lo que se elige aquí tiene efectos reales en el motor:
 //  · trayectoria → atributos y relaciones de partida · estilo → multiplica el efecto de ciertos tonos en prensa y debates
 //  · personalidad → riesgo y premio de las decisiones guiadas, relaciones · comunidad → apoyo y asistencia en su territorio.
+import { isFem } from '../util.js';
 import { REGIONS } from '../data/geo.js';
 
 export const MODES = [
@@ -36,12 +37,13 @@ export const PERSONAS = {
 };
 export const HOMES = Object.fromEntries(Object.entries(REGIONS).map(([k, v]) => [k, v.n]));
 
-export const defaultProfile = () => ({ career: 'economista', style: 'cercano', persona: 'conciliador', home: 'mad' in REGIONS ? 'mad' : Object.keys(REGIONS)[0] });
+export const defaultProfile = () => ({ career: 'economista', style: 'cercano', persona: 'conciliador', home: 'mad' in REGIONS ? 'mad' : Object.keys(REGIONS)[0], fem: null });
+export const GENDERS = { m: { n: 'Él', d: 'Diputado, ministro, presidente' }, f: { n: 'Ella', d: 'Diputada, ministra, presidenta' } };
 
 /** Aplica el perfil a una partida recién creada. */
 export function applyProfile(g, prof) {
   const P = g.player, pr = { ...defaultProfile(), ...(prof || {}) };
-  P.profile = pr;
+  P.profile = pr; P.fem = pr.fem === null || pr.fem === undefined ? isFem(P.name) : pr.fem === 'f';
   const C = CAREERS[pr.career], Pe = PERSONAS[pr.persona];
   for (const [k, v] of Object.entries(C.attrs || {})) P.attrs[k] = Math.min(98, (P.attrs[k] || 50) + v);
   for (const [k, v] of Object.entries(C.fx || {})) P[k] = Math.max(0, Math.min(100, (P[k] || 50) + v));
