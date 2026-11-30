@@ -1,4 +1,5 @@
 // Ruedas de prensa, entrevistas y mítines: preguntas generadas desde la partida y respuestas con consecuencias ocultas.
+import { styleMult } from './profile.js';
 import { clamp, fmtDate, trunc, sum, uid } from '../util.js';
 import { TOPIC, TOPIC_IDS } from '../data/topics.js';
 import { JOURNALISTS, OUTLET, OUTLETS, PRESS_BEATS, HEAD } from '../data/content.js';
@@ -123,7 +124,7 @@ function toneFx(g, q, tone, r) {
   const fx = {};
   KEYS.forEach((k, i) => {
     let v = tb[i] * ctxM;
-    if (v > 0) v *= at * ora; else if (q.hostile && v < 0) v *= 1 + q.hostile * 0.35;
+    if (v > 0) v *= at * ora * styleMult(g, tone); else if (q.hostile && v < 0) v *= 1 + q.hostile * 0.35;
     v += r.norm() * (VAR[tone] ?? 0.5) * (k === 'poll' ? 0.05 : 1);
     fx[k] = v * (k === 'poll' ? 1.7 : k === 'pop' ? 0.95 : 1.35);
   });

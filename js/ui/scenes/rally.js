@@ -1,4 +1,5 @@
 // RallyScene (mitin jugable: preparación → llegada → escenario → discurso → reacción → repercusión) y CrisisOverlay (sala de crisis por fases).
+import { homeBonus } from '../../engine/profile.js';
 import { S, act, toast, rerender, sfx } from '../../state.js';
 import { H, spend, openScene, closeScene } from '../core.js';
 import { esc, clamp, fmtN, trunc, uid, f1 } from '../../util.js';
@@ -21,7 +22,7 @@ export const GUESTS = [{ id: 'ninguno', n: 'Sin invitados', boost: 0, cost: 0 },
 export function demandOf(g, p) {
   const prov = PROVS.find(x => x.id === p.prov), V = VENUES.find(v => v.id === p.venue), G = GUESTS.find(x => x.id === p.guest);
   const S0 = g.parties[g.pid], P = g.player;
-  const dem = prov.el * 1000 * (S0.poll / 100) * 0.012 * (0.5 + P.mob / 100) * (0.6 + prov.urb * 0.6) * (1 + G.boost) * (1 + (p.promo / 100) * 0.5) * (g.campaign.active ? 1.25 : 0.85) * (0.8 + P.pop / 250);
+  const dem = prov.el * 1000 * (S0.poll / 100) * 0.012 * (0.5 + P.mob / 100) * (0.6 + prov.urb * 0.6) * (1 + G.boost) * (1 + (p.promo / 100) * 0.5) * (g.campaign.active ? 1.25 : 0.85) * (0.8 + P.pop / 250) * homeBonus(g, prov.reg);
   return { demand: Math.round(dem), cap: V.cap };
 }
 

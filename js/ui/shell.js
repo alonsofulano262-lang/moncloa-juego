@@ -2,7 +2,7 @@
 import { S, act, rerender, toast, saveNow, setSetting } from '../state.js';
 import { H, NAV, go, spend, openScene } from './core.js';
 import { esc, fmtDate, fmtTime, WD, weekday, f1, fmtK, sgn, fmtN } from '../util.js';
-import { roleLabel, playerInGov, rankOf, applyFx } from '../engine/model.js';
+import { roleLabel, playerInGov, rankOf, applyFx, story } from '../engine/model.js';
 import { advance, advanceUntilEvent, sleep, eName } from '../engine/time.js';
 import { EVENT, resolveEvent } from '../engine/events.js';
 import { resolvePactItem, newNegotiation } from '../engine/congress.js';
@@ -21,10 +21,20 @@ import { startDebateScene } from './scenes/debate.js';
 import { startControl, startBill, startEjecutiva } from './scenes/parl.js';
 import { budgetVote } from '../engine/congress.js';
 import { guidedModal, chapterModal, finalModal, weekModal } from './guide.js';
+import { castModal } from './castui.js';
+import { castOf, remember } from '../engine/cast.js';
 
 const FXL = { pop: 'Popularidad', cred: 'Credibilidad', rep: 'Reputación', mob: 'Movilización', trust: 'Confianza', press: 'Presión mediática', coh: 'Cohesión interna', poll: 'Voto' };
 export const fxChips = fx => Object.entries(FXL).filter(([k]) => fx && Math.abs(fx[k] || 0) >= 0.15).map(([k, l]) => `<span class="fxc ${(k === 'press' ? -fx[k] : fx[k]) > 0 ? 'up' : 'down'}">${l} ${sgn(fx[k], k === 'poll' ? 2 : 1)}</span>`).join('');
 
+/** En quién se puede delegar un compromiso (ninguno si es un debate electoral: ahí tienes que estar tú). */
+export function delegateFor(g, it) {
+  if (it.type === 'debate') return null;
+  const ex = g.party.exec || [], team = (g.team || []).filter(t => t.hired);
+  const byRole = { entrevista: team.find(t => t.role === 'Comunicación'), control: ex[1], votacion: ex[0], ejecutiva: ex[0] }[it.type] || ex[0];
+  if (!byRole) return null;
+  return byRole.who ? { name: byRole.who, role: byRole.n, skill: byRole.skill, cid: 'x:' + byRole.who } : { name: byRole.name, role: 'Asesoría de ' + byRole.role.toLowerCase(), skill: byRole.skill, cid: 'a:' + byRole.id };
+}
 export function runAgendaItem(g, r, it) {
   const t = it.type;
   if (t === 'control') startControl(g, r);
@@ -77,6 +87,7 @@ export function modal(g) {
   if (!p) return S.ui.daily ? dailyModal(g) : '';
   if (p.kind === 'capitulo') return chapterModal(g, p);
   if (p.kind === 'semana') return weekModal(g, p);
+  if (p.kind === 'cast') return `<div class="mdl cs-mdl">${castModal(g, p)}</div>`;
   if (p.kind === 'final') return finalModal(g, p);
   if (p.kind === 'guided') return S.ui.gOpen === p.id ? guidedModal(g, p) : '';
   if (p.kind === 'llamada') return callModal(g, p);
@@ -89,7 +100,7 @@ export function modal(g) {
   }
   if (p.kind === 'agenda') {
     const it = p.item;
-    return `<div class="mdl"><div class="card"><div class="evh"><span class="tag">COMPROMISO</span>${n}</div><h2>${esc(it.title)}</h2><p class="lead">${WD[weekday(it.t)]} ${fmtDate(it.t)} · ${fmtTime(it.m)} · duración aprox. ${it.mins || 45} min</p>${it.mand ? '<p class="muted">Faltar tiene un coste en reputación.</p>' : ''}<div class="row end">${btn('Acudir', 'ag-go', {}, { cls: 'primary' })}${btn('Excusar la asistencia', 'ag-skip')}</div></div></div>`;
+    return `<div class="mdl"><div class="card"><div class="evh"><span class="tag">COMPROMISO</span>${n}</div><h2>${esc(it.title)}</h2><p class="lead">${WD[weekday(it.t)]} ${fmtDate(it.t)} · ${fmtTime(it.m)} · duración aprox. ${it.mins || 45} min</p>${it.mand ? '<p class="muted">Faltar tiene un coste en reputación.</p>' : ''}${(() => { const dl = delegateFor(g, it); return dl ? `<p class="muted">Puedes delegarlo en ${esc(dl.name)} (${esc(dl.role)}): ahorras tiempo y cansancio, pero el resultado depende de su capacidad y pierdes exposición.</p>` : ''; })()}<div class="row end">${btn('Acudir', 'ag-go', {}, { cls: 'primary' })}${delegateFor(g, it) ? btn('Delegar en ' + esc(delegateFor(g, it).name.split(' ')[0]), 'ag-del') : ''}${btn('Excusar la asistencia', 'ag-skip')}</div></div></div>`;
   }
   if (p.kind === 'pacto') {
     return `<div class="mdl"><div class="card"><div class="evh"><span class="tag">PACTO</span>${n}</div><h2>${esc(g.defs[p.party].short)} reclama lo acordado</h2><p class="lead">Se cumple el plazo del compromiso «${esc(p.text)}». Ellos recuerdan exactamente lo que prometiste.</p><div class="opts"><button class="opt" data-a="pc-do" data-c="cumplir">Cumplir el compromiso (coste político y presupuestario)</button><button class="opt" data-a="pc-do" data-c="aplazar">Pedir más tiempo (empeora la relación)</button><button class="opt" data-a="pc-do" data-c="incumplir">Incumplir: no hay votos ni dinero</button></div></div></div>`;
@@ -144,6 +155,15 @@ Object.assign(H, {
   }),
   'ag-skip': () => act(g => { const p = g.pending.shift(); if (p.item.mand) { applyFx(g, { rep: -2, pop: -1 }); toast('Excusas tu ausencia, pero se nota.', 'warn'); } }),
   'ag-go': () => act((g, r) => { const p = g.pending.shift(); runAgendaItem(g, r, p.item); }),
+  'ag-del': () => act((g, r) => {
+    const p = g.pending.shift(), it = p.item, dl = delegateFor(g, it); if (!dl) return;
+    it.done = true; const k = dl.skill / 100, good = r.chance(0.35 + k * 0.5);
+    const fx = good ? { rep: 0.6 * k, coh: 0.6, fat: -1.5, pop: -0.3 } : { press: 1, rep: -0.5, fat: -1.5, pop: -0.4 };
+    applyFx(g, fx); g.stats.delegated = (g.stats.delegated || 0) + 1;
+    const c = castOf(g).list[dl.cid]; if (c) remember(g, c, `Le confiaste «${it.title}»${good ? ' y salió bien' : ' y no salió como esperaba'}`, good ? 4 : 1);
+    story(g, `${dl.name} sustituye a ${g.player.name} en «${it.title}»`, { type: 'player', tone: good ? 0.1 : -0.2, w: 0.8, party: g.pid });
+    S.ui.result = { title: good ? `${dl.name} cumple` : `${dl.name} no convence`, text: good ? `Representa al partido con solvencia en «${it.title}». Tú ganas tiempo para otros asuntos.` : `Su intervención en «${it.title}» pasa sin pena ni gloria y algún medio subraya tu ausencia.`, fx };
+  }),
   'ag-attend': d => act((g, r) => { const it = g.agenda.find(a => a.id === d.id); if (it && !it.done) { it.done = true; runAgendaItem(g, r, it); } }),
   'pc-do': d => act((g, r) => { const p = g.pending.shift(); resolvePactItem(g, p.pactId, p.item, d.c); toast(d.c === 'cumplir' ? 'Compromiso cumplido: sube la confianza.' : d.c === 'aplazar' ? 'Pides tiempo.' : 'Has roto lo pactado.', d.c === 'incumplir' ? 'bad' : 'info'); }),
   'el-go': () => act((g, r) => {

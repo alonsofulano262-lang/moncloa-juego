@@ -11,6 +11,8 @@ import { RA } from './audio.js';
 import { esc, fmtDate, f1, sum, fmtN, R } from '../util.js';
 import { btn, bar, chip } from './components.js';
 import { ico } from './art.js';
+import { MODES, modeOf, CAREERS, STYLES, PERSONAS, HOMES, defaultProfile, applyProfile } from '../engine/profile.js';
+import { playIntro } from './intro.js';
 import { faceUrl, PARTY_CHAR } from '../data/characters.js';
 
 const ROLES = [
@@ -105,27 +107,34 @@ function settings() {
 const attrBar = (k, l, v) => `<div class="ab"><span>${l}</span>${bar(v, { color: 'var(--gold)' })}<b>${v}</b></div>`;
 
 function newGame() {
-  const c = S.menu.cfg;
+  const c = S.menu.cfg; c.profile ||= defaultProfile(); c.gmode ||= 'lider';
+  const M = modeOf(c.gmode), libre = M.id === 'libre';
+  if (!libre) c.role = M.role;
   const partyIds = Object.keys(PARTIES);
   const P = c.mode === 'real' ? PARTIES[c.partyId] : null;
   const preset = PRESETS.find(p => p.id === c.preset);
   const pts = sum(Object.values(c.attrs));
   const needSelf = c.mode === 'custom' || c.leaderChoice === 'self' || c.role === 'diputado';
-  const sec = (n, t, body) => `<section class="wsec"><h3><span>${n}</span>${t}</h3>${body}</section>`;
+  const sec = (n, t, body, sub = '') => `<section class="wsec"><h3><span>${n}</span>${t}${sub ? `<small>${sub}</small>` : ''}</h3>${body}</section>`;
   const slider = (path, l, min, max, v, out) => `<label class="sl2"><span>${l}</span><input type="range" min="${min}" max="${max}" value="${v}" data-m="${path}" data-out="o-${path}" data-re="1"><output id="o-${path}">${out ?? v}</output></label>`;
-  return `<div class="home"><div class="wizard"><div class="wtop"><h2>Nueva partida</h2>${btn('← Volver', 'm-home')}</div>
-  ${sec(1, 'Tu partido', `<div class="seg">${btn('Partido real', 'm-mode', { v: 'real' }, { cls: c.mode === 'real' ? 'on' : '' })}${btn('Crear uno desde cero', 'm-mode', { v: 'custom' }, { cls: c.mode === 'custom' ? 'on' : '' })}</div>
+  const chips = (k, dict) => `<div class="ng-chips">${Object.entries(dict).map(([id, o]) => `<button class="ng-chip ${c.profile[k] === id ? 'on' : ''}" data-a="m-prof" data-k="${k}" data-v="${id}"><b>${esc(o.n)}</b><small>${esc(o.d)}</small></button>`).join('')}</div>`;
+  const modes = `<div class="ng-modes">${MODES.map((m, i) => `<button class="ng-mode ${c.gmode === m.id ? 'on' : ''}" data-a="m-gmode" data-v="${m.id}" style="animation-delay:${i * 0.06}s"><img src="${ASSETS[m.img]}" alt=""><i></i><small>${esc(m.tag)}</small><b>${esc(m.title)}</b><span>${esc(m.text)}</span></button>`).join('')}</div>`;
+  return `<div class="home ng"><div class="wizard"><div class="wtop"><h2>Nueva partida</h2>${btn('Volver', 'm-home')}</div>
+  ${sec(1, 'Cómo empiezas', modes)}
+  ${sec(2, 'Tu partido', `<div class="seg">${btn('Partido real', 'm-mode', { v: 'real' }, { cls: c.mode === 'real' ? 'on' : '' })}${btn('Crear uno desde cero', 'm-mode', { v: 'custom' }, { cls: c.mode === 'custom' ? 'on' : '' })}</div>
     ${c.mode === 'real' ? `<div class="pgrid">${partyIds.map(id => { const p = PARTIES[id]; return `<button class="pcard ${c.partyId === id ? 'on' : ''}" style="--c:${p.color}" data-a="m-party" data-id="${id}"><i></i>${faceUrl(PARTY_CHAR[id]) ? `<img class="pface" src="${faceUrl(PARTY_CHAR[id])}" alt="">` : ''}<b>${esc(p.short)}</b><small>${esc(p.name)}</small><em>${f1(preset.polls[id] ?? 0)}%</em></button>`; }).join('')}</div>` :
     `<div class="grid2"><label>Nombre<input data-m="custom.name" value="${esc(c.custom.name)}"></label><label>Siglas<input data-m="custom.short" maxlength="8" value="${esc(c.custom.short)}"></label><label>Color<input type="color" data-m="custom.color" data-re="1" value="${c.custom.color}"></label></div>
-    ${slider('custom.ideo.0', 'Economía: izquierda ↔ derecha', -1, 1, c.custom.ideo[0]).replace('type="range"', 'type="range" step="0.05"')}${slider('custom.ideo.1', 'Social: progresista ↔ conservador', -1, 1, c.custom.ideo[1]).replace('type="range"', 'type="range" step="0.05"')}${slider('custom.ideo.2', 'Territorial: soberanista ↔ centralista', -1, 1, c.custom.ideo[2]).replace('type="range"', 'type="range" step="0.05"')}<p class="muted">Empiezas con un 2,5% de intención de voto y sin escaños: el camino largo.</p>`}`)}
-  ${sec(2, 'Tu personaje', c.mode === 'real' ? `<div class="leaders">${P.leaders.map(l => `<button class="lcard ${c.leaderChoice === l.name ? 'on' : ''}" data-a="m-leader" data-v="${esc(l.name)}">${faceUrl(l.name) ? `<img class="lface" src="${faceUrl(l.name)}" alt="">` : ''}<b>${esc(l.name)}</b>${ATTRS.map(([k, lab]) => attrBar(k, lab, l.a[k])).join('')}</button>`).join('')}<button class="lcard ${c.leaderChoice === 'self' ? 'on' : ''}" data-a="m-leader" data-v="self"><b>＋ Crear mi propio personaje</b><small>Repartes los puntos tú.</small></button></div><small class="muted">Atributos: estimaciones del videojuego, no afirmaciones objetivas sobre personas reales.</small>` : '<p class="muted">Crea tu personaje político.</p>')}
-  ${needSelf ? `<div class="custom-char"><label>Nombre del personaje<input data-m="playerName" value="${esc(c.playerName)}"></label><p>Puntos repartidos: <b class="${pts > 520 ? 'bad' : ''}">${pts}</b> / 520</p><div class="attrs">${ATTRS.map(([k, l]) => slider('attrs.' + k, l, 20, 95, c.attrs[k])).join('')}</div></div>` : ''}
-  ${sec(3, 'Fecha de inicio', `<div class="cards">${PRESETS.map(p => `<button class="card ${c.preset === p.id ? 'on' : ''}" data-a="m-preset" data-v="${p.id}"><b>${p.label}</b><small>${p.sub}</small></button>`).join('')}</div>`)}
-  ${sec(4, 'Cómo empiezas', `<div class="cards">${ROLES.map(([id, l, d]) => `<button class="card ${c.role === id ? 'on' : ''}" data-a="m-role" data-v="${id}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>`)}
-  ${sec(5, 'Dificultad y semilla', `<div class="seg">${['Fácil', 'Normal', 'Difícil'].map((l, i) => btn(l, 'm-diff', { v: i }, { cls: c.diff === i ? 'on' : '' })).join('')}</div>
-    <div class="grid2"><label>Nombre de la partida<input data-m="name" value="${esc(c.name)}"></label><label>Semilla (partida reproducible)<span class="inl"><input type="number" data-m="seed" value="${c.seed}">${btn('🎲', 'm-seed')}</span></label></div>`)}
-  <details ${c.advanced ? 'open' : ''}><summary data-a="m-adv">Avanzado: editar datos iniciales (intención de voto)</summary><div class="polls">${Object.keys(PARTIES).map(id => `<label><span>${esc(PARTIES[id].short)}</span><input type="number" step="0.1" min="0" max="60" data-m="polls.${id}" placeholder="${f1(preset.polls[id] ?? 0)}" value="${c.polls[id] ?? ''}"></label>`).join('')}</div><small class="muted">Se normalizan para sumar 100%.</small></details>
-  <div class="row end">${btn('🏁 Empezar partida', 'm-start', {}, { cls: 'primary big', dis: pts > 520 && needSelf })}</div></div></div>`;
+    ${slider('custom.ideo.0', 'Economía: izquierda ↔ derecha', -1, 1, c.custom.ideo[0]).replace('type="range"', 'type="range" step="0.05"')}${slider('custom.ideo.1', 'Social: progresista ↔ conservador', -1, 1, c.custom.ideo[1]).replace('type="range"', 'type="range" step="0.05"')}${slider('custom.ideo.2', 'Territorial: soberanista ↔ centralista', -1, 1, c.custom.ideo[2]).replace('type="range"', 'type="range" step="0.05"')}`}`)}
+  ${sec(3, 'Tu personaje', `${c.mode === 'real' && c.role !== 'diputado' ? `<div class="leaders">${P.leaders.map(l => `<button class="lcard ${c.leaderChoice === l.name ? 'on' : ''}" data-a="m-leader" data-v="${esc(l.name)}">${faceUrl(l.name) ? `<img class="lface" src="${faceUrl(l.name)}" alt="">` : ''}<b>${esc(l.name)}</b>${ATTRS.map(([k, lab]) => attrBar(k, lab, l.a[k])).join('')}</button>`).join('')}<button class="lcard ${c.leaderChoice === 'self' ? 'on' : ''}" data-a="m-leader" data-v="self"><b>Crear mi propio personaje</b><small>Repartes los puntos tú.</small></button></div>` : c.role === 'diputado' ? '<p class="muted">En la carrera política empiezas como diputado o diputada de base con tu propio personaje.</p>' : ''}
+    ${needSelf ? `<div class="custom-char"><label>Nombre<input data-m="playerName" value="${esc(c.playerName)}"></label><p>Puntos repartidos: <b class="${pts > 520 ? 'bad' : ''}">${pts}</b> / 520</p><div class="attrs">${ATTRS.map(([k, l]) => slider('attrs.' + k, l, 20, 95, c.attrs[k])).join('')}</div></div>` : ''}
+    <div class="ng-prof"><label class="ng-home">Comunidad de origen<select data-m="profile.home">${Object.entries(HOMES).map(([k, n]) => `<option value="${k}" ${c.profile.home === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select><small>Más asistencia y apoyo en tus mítines allí.</small></label>
+    <div><h4>Trayectoria profesional</h4>${chips('career', CAREERS)}</div><div><h4>Estilo de comunicación</h4>${chips('style', STYLES)}</div><div><h4>Personalidad</h4>${chips('persona', PERSONAS)}</div></div>`)}
+  ${sec(4, 'Contexto', `<div class="cards">${PRESETS.map(p => `<button class="card ${c.preset === p.id ? 'on' : ''}" data-a="m-preset" data-v="${p.id}"><b>${p.label}</b><small>${p.sub}</small></button>`).join('')}</div>
+    ${libre ? `<h4>Cargo inicial</h4><div class="cards">${ROLES.map(([id, l, d]) => `<button class="card ${c.role === id ? 'on' : ''}" data-a="m-role" data-v="${id}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>
+    <h4>Intención de voto inicial</h4><div class="polls">${Object.keys(PARTIES).map(id => `<label><span>${esc(PARTIES[id].short)}</span><input type="number" step="0.1" min="0" max="60" data-m="polls.${id}" placeholder="${f1(preset.polls[id] ?? 0)}" value="${c.polls[id] ?? ''}"></label>`).join('')}</div>` : ''}`)}
+  ${sec(5, 'Dificultad', `<div class="seg">${['Fácil', 'Normal', 'Difícil'].map((l, i) => btn(l, 'm-diff', { v: i }, { cls: c.diff === i ? 'on' : '' })).join('')}</div>
+    <div class="grid2"><label>Nombre de la partida<input data-m="name" value="${esc(c.name)}"></label><label>Semilla (partida reproducible)<span class="inl"><input type="number" data-m="seed" value="${c.seed}">${btn('Otra', 'm-seed')}</span></label></div>`)}
+  <div class="ng-go"><div><small>${esc(M.title.toUpperCase())}</small><b>${esc(c.mode === 'real' ? PARTIES[c.partyId].short : c.custom.short)} · ${esc(CAREERS[c.profile.career].n)} · ${esc(STYLES[c.profile.style].n)} · ${esc(PERSONAS[c.profile.persona].n)}</b></div>${btn('Comenzar', 'm-start', {}, { cls: 'primary big', dis: pts > 520 && needSelf })}</div></div></div>`;
 }
 
 Object.assign(H, {
@@ -142,12 +151,14 @@ Object.assign(H, {
   'm-leader': d => { S.menu.cfg.leaderChoice = d.v; rerender(); },
   'm-preset': d => { S.menu.cfg.preset = d.v; rerender(); },
   'm-role': d => { S.menu.cfg.role = d.v; rerender(); },
+  'm-gmode': d => { const c = S.menu.cfg; c.gmode = d.v; if (d.v === 'libre') c.advanced = true; rerender(); },
+  'm-prof': d => { S.menu.cfg.profile[d.k] = d.v; rerender(); },
   'm-diff': d => { S.menu.cfg.diff = +d.v; rerender(); },
   'm-seed': () => { S.menu.cfg.seed = rndSeed(); rerender(); },
   'm-adv': () => { S.menu.cfg.advanced = !S.menu.cfg.advanced; },
   'm-import': () => document.getElementById('imp').click(),
   'm-start': () => startGame(S.menu.cfg),
-  'm-load': async d => { const rec = await getSave(d.id); if (rec) enterGame(rec.game); },
+  'm-load': async d => { const rec = await getSave(d.id); if (!rec) { toast('Esta partida está dañada y no tiene copia de seguridad.', 'bad'); return; } if (rec.recovered) toast('La partida estaba dañada: se ha recuperado la copia del día anterior.', 'warn'); enterGame(rec.game); },
   'm-del': async d => { if (confirm('¿Borrar esta partida?')) { await delSave(d.id); refreshSaves(); } },
   'm-export': async d => { const rec = await getSave(d.id); if (rec) exportJSON(rec.game); },
 });
@@ -167,10 +178,13 @@ export function startGame(c) {
     if (cfg.role === 'diputado') cfg.leaderChoice = 'self';
     const pol = {}; for (const [k, v] of Object.entries(c.polls)) if (v !== '' && !isNaN(+v)) pol[k] = +v;
     cfg.polls = pol;
+    if (cfg.gmode && cfg.gmode !== 'libre') cfg.role = modeOf(cfg.gmode).role;
+    if (cfg.role === 'diputado') cfg.leaderChoice = 'self';
     const g = createGame(cfg);
+    applyProfile(g, c.profile); g.mode = cfg.gmode || 'lider';
     seedWorld(g); arcTick(g, new R(g));
     putSave(g).catch(() => {});
-    enterGame(g);
+    playIntro(g, () => enterGame(g));
   } catch (e) { console.error(e); toast('No se pudo crear la partida: ' + e.message, 'bad'); }
 }
 export async function importFile(file) {

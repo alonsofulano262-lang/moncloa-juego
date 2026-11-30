@@ -14,6 +14,7 @@ import { openTalkScene } from '../scenes/talk.js';
 import { ADVISOR_LINES } from '../../data/content.js';
 import { TOPIC } from '../../data/topics.js';
 import { challengeNow } from '../../engine/week.js';
+import { dossierView } from '../castui.js';
 
 // Cada despacho: imagen y posición del centro (%) y tamaño (% de ancho, alto) de cada objeto sobre la foto.
 const OFFICES = {
@@ -57,7 +58,7 @@ export function informesView(g) {
 /** Asesores: recomendaciones e información. */
 export function asesoresView(g) {
   const adv = g.team.filter(t => t.hired); const topic = Object.entries(g.issues).sort((a, b) => b[1].sal - a[1].sal)[0][0];
-  return `<div class="panel"><div class="pb"><h3>Asesores</h3><p class="muted">Asunto del momento: <b>${esc(TOPIC[topic].label)}</b>. No coinciden entre sí y pueden equivocarse.</p>${adv.map(a => `<div class="advr">${portrait(a.name, '#2f7bbf', { size: 54 })}<div><b>${esc(a.name)}</b> <small>${esc(a.role)} · ${esc(a.style)}</small><p>«${esc(ADVISOR_LINES[a.style][(g.t + a.id.charCodeAt(1)) % 2].replace('{topic}', TOPIC[topic].label))}»</p></div><button class="btn" data-a="dk-adv" data-id="${a.id}">Hablar</button></div>`).join('') || '<p class="muted">Sin asesores: contrátalos en la pestaña Equipo.</p>'}<div class="row"><button class="btn primary" data-a="it-open">${ico('spark', 16)} ¿Qué quieres hacer? (acción libre)</button></div></div></div>`;
+  return `<div class="panel"><div class="pb"><h3>Tu entorno</h3>${dossierView(g)}</div></div><div class="panel"><div class="pb"><h3>Asesores</h3><p class="muted">Asunto del momento: <b>${esc(TOPIC[topic].label)}</b>. No coinciden entre sí y pueden equivocarse.</p>${adv.map(a => `<div class="advr">${portrait(a.name, '#2f7bbf', { size: 54 })}<div><b>${esc(a.name)}</b> <small>${esc(a.role)} · ${esc(a.style)}</small><p>«${esc(ADVISOR_LINES[a.style][(g.t + a.id.charCodeAt(1)) % 2].replace('{topic}', TOPIC[topic].label))}»</p></div><button class="btn" data-a="dk-adv" data-id="${a.id}">Hablar</button></div>`).join('') || '<p class="muted">Sin asesores: contrátalos en la pestaña Equipo.</p>'}<div class="row"><button class="btn primary" data-a="it-open">${ico('spark', 16)} ¿Qué quieres hacer? (acción libre)</button></div></div></div>`;
 }
 
 export function deskPanel(g) {

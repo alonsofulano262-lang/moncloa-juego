@@ -1,5 +1,6 @@
 // Debates electorales y parlamentarios: rivales con memoria, réplicas, interrupciones y sondeo final.
 import { clamp, sum, fmtDate, trunc } from '../util.js';
+import { styleMult } from './profile.js';
 import { TOPIC, TOPIC_IDS } from '../data/topics.js';
 import { OUTLETS } from '../data/content.js';
 import { applyFx, rivalsOf, leaderName, shiftPoll, story, teamBonus } from './model.js';
@@ -102,7 +103,7 @@ export function debateAnswer(g, r, st, { tone, text, target }) {
     addHemeroteca(g, text, 'Debate', A, sc > 0.2 ? 'bien' : sc < -0.2 ? 'mal' : '');
   } else {
     sc = (TONE_SC[tone] ?? 0.3) + r.norm() * (VARI[tone] ?? 0.4);
-    sc *= tone === 'evasivo' ? 1 : ora * car * (1 + (g.player.prep || 0) / 220);
+    sc *= tone === 'evasivo' ? 1 : ora * car * (1 + (g.player.prep || 0) / 220) * (sc > 0 ? styleMult(g, tone) : 1);
     sc *= 0.75 + g.issues[topic].sal * 0.5;
     quote = text;
     if (tone === 'ataque' || tone === 'pregunta') { const open = g.contr.filter(c => !c.resolved && c.used); }

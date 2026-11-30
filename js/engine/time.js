@@ -11,6 +11,7 @@ import { chatTick } from './chat.js';
 import { tickPartiesAI } from './parties_ai.js';
 import { arcTick } from './arc.js';
 import { weekTick } from './week.js';
+import { castTick } from './cast.js';
 import { directorTick } from './stories.js';
 import { checkPactDue, aiInvestitureStep, randomBill, budgetVote } from './congress.js';
 
@@ -99,6 +100,7 @@ export function dayTick(g, r) {
   tickPartiesAI(g, r);
   arcTick(g, r);
   weekTick(g, r);
+  castTick(g, r);
   tickPhone(g, r);
   P.scandal = Math.max(0, (P.scandal ?? 8) - 0.12);
   if (P.scandal > 50 && r.chance((P.scandal - 40) / 400)) { g.flags.hook = 'filtracion'; P.scandal -= 12; notify(g, 'Rumores sobre tu financiación empiezan a circular.', 'warn'); }

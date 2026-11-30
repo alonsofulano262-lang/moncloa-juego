@@ -45,6 +45,7 @@ export function ovKind(g) {
   if (!p) return S.ui.daily ? 'dec' : '';
   if (p.kind === 'llamada') return 'clear';
   if (p.kind === 'capitulo' || p.kind === 'final' || p.kind === 'semana') return 'full';
+  if (p.kind === 'cast') return 'full';
   return ['evento', 'agenda', 'pacto', 'saga', 'noticia', 'guided', 'presupuestos'].includes(p.kind) ? 'dec' : '';
 }
 

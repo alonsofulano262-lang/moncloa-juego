@@ -1,5 +1,6 @@
 // MODO HISTORIA «Camino a la Moncloa»: capítulos derivados del estado real de la partida, objetivos con progreso, acontecimientos guiados
 // (asesor, llamada, entrevista, reuniones, mitin, Consejo…) y finales con evaluación de la trayectoria. Todo efecto pasa por applyFx y el resto del motor.
+import { personaOf } from './profile.js';
 import { uid, clamp, fmtDate, f1, fmtN } from '../util.js';
 import { story, notify, applyFx, playerIsPM, rivalsOf, leaderName, career } from './model.js';
 import { rollEvent } from './events.js';
@@ -133,7 +134,8 @@ export function queue(g, id, auto = false) {
 /** Resuelve una opción de un acontecimiento guiado. Devuelve texto, escena a lanzar y si salió mal. */
 export function resolveGuided(g, r, pend, idx) {
   const A = arcOf(g), d = GUIDED[pend.gid], op = d.opts[idx], who = d.who(g);
-  const bad = op.risk && r.chance(op.risk); const fx = { ...(bad ? { ...op.fx, ...op.bad } : op.fx || {}) };
+  const PE = personaOf(g), bad = op.risk && r.chance(Math.min(0.9, op.risk * PE.risk)); const fx = { ...(bad ? { ...op.fx, ...op.bad } : op.fx || {}) };
+  if (!bad && PE.gain !== 1) for (const k of Object.keys(fx)) if (typeof fx[k] === 'number' && fx[k] > 0 && k !== 'fat') fx[k] *= PE.gain;
   if (typeof fx.rel === 'string') { const [, n] = fx.rel.split(':'); fx.rel = who.pid ? { [who.pid]: +n } : {}; }
   if (Object.keys(fx).length) applyFx(g, fx);
   if (op.flag) Object.assign(A.flags, op.flag);

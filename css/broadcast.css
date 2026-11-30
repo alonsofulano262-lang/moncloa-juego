@@ -90,3 +90,14 @@ body.noanim .bc-set{transition:none}
 .bc-fig{left:0!important;right:0;width:auto;translate:none!important}
 .bc-fig .char,.bc-fig .char .rig{position:absolute!important;inset:0!important;width:auto!important;height:auto!important}
 .bc-fig .char .cimg{position:absolute!important;left:50%;bottom:0;height:100%!important;width:auto!important;max-width:none;translate:-50% 0}
+/* presentación: entrada de candidatos y rótulos de nombres */
+.bc-pod.enter .bc-fig{animation:bcenter 1s var(--ds-ease,ease) both;animation-delay:inherit}
+@keyframes bcenter{from{opacity:0;transform:translateY(12%)}}
+.bc-intro{max-width:980px;width:100%;align-self:center;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bc-cand{flex:1;min-width:180px;background:rgba(16,21,29,.88);border-left:4px solid var(--c);padding:10px 14px;animation:bcin .6s both}
+.bc-cand b{display:block;font:600 16px system-ui}.bc-cand small{color:#A1A8B2;font-size:12.5px}
+.bc-intro .btn{margin-left:auto}
+.bc-verd{margin-top:14px;border-top:1px solid #343B45;padding-top:12px}
+.bc-exp{display:flex;align-items:center;gap:18px;font-size:13.5px;color:#A1A8B2}.bc-exp b{color:#F0F1F3;font-size:16px;margin-left:4px}
+.bc-exp em{font-style:normal;font-weight:600;margin-left:auto}.bc-exp em.up{color:#7DBA96}.bc-exp em.dn{color:#D98585}
+.bc-adv{margin:10px 0 0;font:italic 14px/1.45 Georgia,serif;color:#D5D9DE}.bc-adv b{font:600 13px system-ui;font-style:normal;color:#F0F1F3}.bc-adv small{font:12px system-ui;font-style:normal;color:#A1A8B2;margin:0 6px}
